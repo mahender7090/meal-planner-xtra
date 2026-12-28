@@ -1,0 +1,8 @@
+{
+  "_comment": "Shared settings for the workspace hooks. One repo for all teams. Each person works on feature/<team>/<user>. Nobody pushes to main. 'teams' is optional: list the allowed team names (lowercase, e.g. \"team-1\") to catch typos; leave empty to accept any.",
+  "repoUrl": "https://github.com/mahender7090/meal-planner-xtra.git",
+  "defaultBranch": "main",
+  "protectedBranches": ["main", "master"],
+  "branchPrefix": "feature",
+  "teams": []
+}
