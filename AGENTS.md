@@ -6,7 +6,7 @@ Hooks in `.claude/` (Node, Windows/macOS/Linux) already do the basics: put each 
 
 ## Layout
 
-- `initiative-store/`: **everything BMad produces except code and tests** (epics, stories, PRDs, architecture, UX). BMad's `output_folder` points here via `_bmad/custom/config.toml`. The exercise brief goes in `initiative-store/exercise/`.
+- `initiative-store/`: **everything BMad produces except code and tests** (epics, stories, PRDs, architecture, UX). BMad's `output_folder` points here via `_bmad/custom/config.toml`. The exercise brief and data are already in `initiative-store/exercise/`.
 - `bff/`, `backend/`, `mobile-app/` (optional): **code and tests**, as plain folders in this same repo. Create them when first needed. Never put code or tests in `initiative-store/`.
 - `_bmad/`: BMad framework. `.claude/`: skills and hooks.
 
@@ -36,7 +36,7 @@ Each person uses the BMad agent for their role (`bmad-agent-po`, `-architect`, `
 ## PO, SA, ITA, PM, Analyst, UX
 
 - Output goes in `initiative-store/` only. Do not create `_bmad-output/` or other output folders.
-- The **Product Owner goes first**: copy the exercise zip contents into `initiative-store/exercise/`, then create the initiative and epics with `bmad-agent-po`. The others start after the PO has shared.
+- The **Product Owner goes first**: read the exercise files already loaded in `initiative-store/exercise/`, then create the initiative and epics with `bmad-agent-po`. The others start after the PO has shared.
 
 ## Developer
 
