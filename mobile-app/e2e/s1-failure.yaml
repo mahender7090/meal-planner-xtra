@@ -1,0 +1,26 @@
+# Run: maestro test -e APP_URL=<exp:// address shown by `npm start`> e2e/<flow>.yaml
+# Runs in Expo Go on a booted iOS Simulator. Start the app first with `npm start`.
+# Same date assumption as s1-journey.yaml. Needs the Tue 5 Jan meal that s1-journey.yaml saves, so run that flow first.
+appId: host.exp.Exponent
+name: S1 - forced failed save
+---
+- stopApp
+- openLink: ${APP_URL}
+- assertVisible: "Week 53 · 2026"
+- tapOn: "Next week, button"
+- assertVisible: "4 – 10 Jan"
+- assertVisible: "Pompoenrisotto met pecorino"   # earlier meal is there
+
+# REQ-10: turn on the dev switch, then try to add Hindestoofpot met vijgen en chocolade to Thursday 7 Jan
+- tapOn:
+    id: "dev-fail-switch"
+- tapOn: "Add meal on Thursday 7 January, button"
+- assertVisible: "Add to Thursday 7 Jan"
+- tapOn: "Add Hindestoofpot met vijgen en chocolade to Thursday 7 Jan"
+- assertVisible: "Problem saving the Meal. Please try again"
+- assertNotVisible: "Added to Thursday 7 Jan"
+
+# INV-3: the week is unchanged and the earlier meal is intact
+- tapOn: "Back, button"
+- assertVisible: "Pompoenrisotto met pecorino"
+- assertNotVisible: "Hindestoofpot met vijgen en chocolade"

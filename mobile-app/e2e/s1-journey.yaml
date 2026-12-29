@@ -1,0 +1,44 @@
+# Run: maestro test -e APP_URL=<exp:// address shown by `npm start`> e2e/<flow>.yaml
+# Runs in Expo Go on a booted iOS Simulator. Start the app first with `npm start`.
+# Assumes the simulator date is in week 2026-W53 (28 Dec 2026 - 3 Jan 2027): the flow asserts "Week 53 · 2026" on open, then steps once to the demo week.
+# Adds Pompoenrisotto to Tue 5 Jan, so it saves a meal in the simulator's stored plan. Run it before s1-failure.yaml.
+appId: host.exp.Exponent
+name: S1 - plan a meal and find it again
+---
+- stopApp
+- openLink: ${APP_URL}
+- assertVisible: "My week"
+- assertVisible: "Week 53 · 2026"
+
+# REQ-02: step to the demo week
+- tapOn: "Next week, button"
+- assertVisible: "4 – 10 Jan"
+- assertVisible: "Week 1 · 2027"
+
+# REQ-03: the recipe list for Tuesday 5 Jan
+- tapOn: "Add meal on Tuesday 5 January, button"
+- assertVisible: "Add to Tuesday 5 Jan"
+- assertVisible: "Pompoenrisotto met pecorino"
+- scrollUntilVisible:
+    element: "Rudolfjes"
+- assertNotVisible: ".*Buche.*"
+- scrollUntilVisible:
+    element: "Pompoenrisotto met pecorino"
+    direction: UP
+
+# REQ-04: one tap on + saves it
+- tapOn: "Add Pompoenrisotto met pecorino to Tuesday 5 Jan"
+- assertVisible: "Added to Tuesday 5 Jan"
+
+# REQ-04 show it: back on the week, meal is on Tuesday
+- tapOn: "Back, button"
+- assertVisible: "Pompoenrisotto met pecorino"
+- assertVisible: "Hoofdgerecht"
+
+# REQ-11: force-quit and reopen
+- stopApp
+- openLink: ${APP_URL}
+- assertVisible: "Week 53 · 2026"
+- tapOn: "Next week, button"
+- assertVisible: "4 – 10 Jan"
+- assertVisible: "Pompoenrisotto met pecorino"
