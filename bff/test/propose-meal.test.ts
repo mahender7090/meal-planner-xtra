@@ -125,6 +125,18 @@ test("choosing one proposal leaves the other proposals open", async () => {
   expect(savedMeals()).toEqual([risotto, chosen, cake]);
 });
 
+test("the planner can add more meals to a day after the choice", async () => {
+  const risotto = (await propose({ recipeId: RISOTTO })).body;
+  const stoofpot = (await propose({ recipeId: STOOFPOT })).body;
+  const chosen = (await choose(risotto.id)).body;
+  const dessert = await propose({ recipeId: MARMERCAKE, state: "chosen" });
+  const lunch = await propose({ recipeId: STOOFPOT, slot: "lunch", state: "chosen" });
+  expect([dessert.status, lunch.status]).toEqual([200, 200]);
+  expect(savedMeals()).toEqual([chosen, stoofpot, dessert.body, lunch.body]);
+  expect(await choose(stoofpot.id)).toEqual({ status: 200, body: { ...stoofpot, state: "chosen" } });
+  expect(savedMeals().map((meal) => meal.state)).toEqual(["chosen", "chosen", "chosen", "chosen"]);
+});
+
 test("a second choice of the same meal changes nothing", async () => {
   const { id } = (await propose({ recipeId: RISOTTO })).body;
   const first = await choose(id);
