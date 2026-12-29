@@ -11,4 +11,4 @@ const app = buildBff(
   },
   true,
 );
-await app.listen({ host: "127.0.0.1", port: Number(process.env.BFF_PORT ?? 3000) });
+await app.listen({ host: "127.0.0.1", port: Number(process.env.BFF_PORT ?? 3003) });

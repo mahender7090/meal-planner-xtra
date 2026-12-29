@@ -4,7 +4,7 @@ You need Node 22.13 or newer. Run all commands in the main folder of the reposit
 
 1. Install the packages one time: `npm install`
 2. Start the three programs: `npm start`
-3. Open the week view: <http://127.0.0.1:3000/api/weeks/2027-W01>
+3. Open the week view: <http://127.0.0.1:3003/api/weeks/2027-W01>
 
 Press Ctrl+C to stop.
 
@@ -17,7 +17,7 @@ Press Ctrl+C to stop.
 To add a meal, the user app makes a new id (a UUID in lower case) and sends a date, a slot (`breakfast`, `lunch` or `dinner`) and a recipe. If the user presses Save again, the user app sends the same id, and the plan keeps one meal. This example adds the risotto to dinner on Tuesday 5 January:
 
 ```bash
-curl -X PUT http://127.0.0.1:3000/api/weeks/2027-W01/meals/$(uuidgen | tr A-Z a-z) -H 'content-type: application/json' -d '{"date":"2027-01-05","slot":"dinner","recipeId":"urn:xtra:mealplanner:fixture:libelle-lekker-1991"}'
+curl -X PUT http://127.0.0.1:3003/api/weeks/2027-W01/meals/$(uuidgen | tr A-Z a-z) -H 'content-type: application/json' -d '{"date":"2027-01-05","slot":"dinner","recipeId":"urn:xtra:mealplanner:fixture:libelle-lekker-1991"}'
 ```
 
 | Command | What it does |
@@ -27,7 +27,7 @@ curl -X PUT http://127.0.0.1:3000/api/weeks/2027-W01/meals/$(uuidgen | tr A-Z a-
 
 | Program | Folder | Port | Task |
 |---|---|---|---|
-| BFF | `bff/` | 3000 | The only program that the user app calls |
+| BFF | `bff/` | 3003 | The only program that the user app calls |
 | Planning | `backend/planning/` | 3001 | Keeps the plans in `backend/planning/data/planning.sqlite` |
 | Mocks | `backend/mocks/` | 3002 | Stands in for the identity service and the recipe catalogue |
 
