@@ -2,6 +2,7 @@
 title: "State diagrams: Plan, Meal and Share link"
 status: draft
 created: "2026-12-29"
+updated: "2026-12-29"
 author: "Wim Luyckx (Analyst), with Mary"
 covers: "Lifecycles of the three nouns the PRD lists with states: Plan, Meal, Share link"
 sources:
@@ -9,6 +10,7 @@ sources:
   - ../solution-design-meal-planner/solution-design-meal-planner.md
   - ../exercise/03-information-model.md
   - e01-journey-sequence-diagram.md
+  - tickets/epic-plan-and-propose/epic-plan-and-propose.md
 ---
 
 # State diagrams: Plan, Meal and Share link
@@ -48,7 +50,7 @@ The PRD table gives two states: proposed, chosen. A suggestion from another logg
 
 ```mermaid
 stateDiagram-v2
-  [*] --> Proposed: planner adds a catalogue recipe to a day (INV-8, INV-11)
+  [*] --> Proposed: planner adds a catalogue recipe to a day and a slot (INV-8, INV-11, INV-28)
   [*] --> Suggested: another logged-in user suggests a meal (INV-15)
   Suggested --> Proposed: planner approves
   Suggested --> Chosen: planner approves as chosen
@@ -62,7 +64,7 @@ stateDiagram-v2
 
 | Transition | Rule | Tag |
 |---|---|---|
-| Start to Proposed | INV-8 (catalogue recipe only), INV-11 (saved means saved). The brief's first slice stops here. | PRD |
+| Start to Proposed | INV-8 (catalogue recipe only), INV-11 (saved means saved), INV-28 (a slot is required). Refused instead, with a message, if the same recipe is already in that slot of that day (INV-23). | PRD |
 | Start to Suggested | INV-15: shown in the plan only after the planner approves. Voters never see suggestions. | PRD for approval, DESIGN for "voters never see" |
 | Suggested to Proposed or Chosen | Approved suggestion becomes proposed or chosen. | DESIGN (D8) |
 | Suggested to end | Rejected suggestion is deleted. | DESIGN (D8) |
@@ -70,6 +72,8 @@ stateDiagram-v2
 | Proposed to Chosen | INV-1: the planner keeps the final choice. INV-24: deciding closes voting. INV-3a: with no votes the planner still chooses. | PRD |
 | Proposed to end (remove) | INV-17: votes discarded and voters told why, if voting is open. | PRD |
 | Chosen to Chosen (move) and Chosen to end | INV-12: only that entry changes. Next slice (R4). | PRD |
+
+**Meal slots add no state.** Breakfast, lunch or dinner is a property of a meal, not a stage in its life (INV-28). What slots change is which adds are refused (INV-23, INV-28). Whether a move keeps the slot is open: see S6.
 
 ## Share link
 
@@ -98,7 +102,7 @@ The window uses the server clock and its start and end times are stored, so a re
 
 ## What the PRD does not say yet
 
-These came out of drawing the states. Each is a transition or state that no rule covers. None is decided here.
+These came out of drawing the states. Each is a transition or state that no rule covers. None is decided here. Checked against Suresh's ticket tree by keyword search: no story answers S1 to S4 or S6 (only US-24 covers link expiry and switch-off).
 
 | # | Question | Why it matters | Who decides |
 |---|---|---|---|
@@ -107,3 +111,4 @@ These came out of drawing the states. Each is a transition or state that no rule
 | S3 | Can a Plan be productised with no chosen meals? The design says productising uses chosen meals only. | Decides whether a solo plan must mark meals chosen first, and what the first productise story needs. | PM with PO |
 | S4 | After a link expires or is turned off, can the planner share the same plan again with a new link and a new window? | INV-3 says "one vote window for the whole plan". It does not say if a second one may ever open. | PM with PO |
 | S5 | The PRD table says the link is "closed after the vote window". Should it say what INV-16 and the design say (window and link are separate)? | The table and the invariants read differently today. | PM (Rik) |
+| S6 | When a meal is moved to another day (US-10), does it keep its slot, and can a move change the slot? | US-10 only talks about days. INV-28 requires a slot for every meal. | PM with PO |
