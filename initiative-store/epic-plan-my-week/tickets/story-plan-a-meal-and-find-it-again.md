@@ -11,7 +11,7 @@ context:
   - initiative-store/epic-plan-my-week/business-rule-decisions.md
   - initiative-store/exercise/data/README.md
 after: []
-refined: false
+refined: true
 hitl: false
 risk: medium
 ---
