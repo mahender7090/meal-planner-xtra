@@ -1,20 +1,21 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useMemo } from 'react';
+import * as Crypto from 'expo-crypto';
+
+import { PlannerApp } from './src/app/planner-app';
+import { isKnownRecipe } from './src/catalogue';
+import { createPlanController } from './src/controller/plan-controller';
+import { AsyncStoragePlanStore } from './src/storage/async-storage-plan-store';
 
 export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+  const controller = useMemo(
+    () =>
+      createPlanController({
+        store: new AsyncStoragePlanStore(),
+        isKnownRecipe,
+        // Opaque and unique; never derived from the recipe or the date.
+        newId: () => Crypto.randomUUID(),
+      }),
+    []
   );
+  return <PlannerApp controller={controller} />;
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
