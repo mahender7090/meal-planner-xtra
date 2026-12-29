@@ -25,7 +25,16 @@ export default function DocInfo() {
   const data = usePluginData('doc-history');
   const key = (metadata.source || '').replace(/^@site\/\.\.\/[^/]+\//, '');
   const info = data && data.docs ? data.docs[key] : undefined;
-  if (!info) return null;
+  if (!info) {
+    // A page that was added while the site was running: the history is read when the site starts.
+    return (
+      <div className={styles.box} role="note" aria-label="Document information">
+        <p className={styles.local}>
+          Document information is not loaded yet for this page. Restart the site (stop it, then `npm start`) to load it.
+        </p>
+      </div>
+    );
+  }
 
   const { created, last, people, history, localChange, changes } = info;
   // Owner: set `owner:` in the document's front matter to override. Otherwise the person who added it.

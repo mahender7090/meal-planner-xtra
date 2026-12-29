@@ -90,3 +90,4 @@ And no other day lists this new meal
 ## Notes
 
 - Decision: approved by the PO (Suresh), 2026-12-29. The requirement IDs are the workbook's REQ numbers, because the epic has no requirement IDs of its own yet.
+- Decision: updated by the PO (Suresh), 2026-12-29, after the PM's answer to the UX team (UX-Q1): the recipe chips (All recipes, Hapje, Voorgerecht, Hoofdgerecht, Dessert) are a filter by course only. The screen keeps the course filter and the meal slot (breakfast, lunch, dinner, chosen after the user picks a day) clearly separate. Status and approval unchanged.
