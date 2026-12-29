@@ -3,7 +3,7 @@
 **From:** Suresh (Product Owner, team Santa), with Sofia
 **To:** John (`bmad-agent-pm`), in a fresh chat, with Rik (PM, PRD author)
 **Status:** DRAFT. Fill every `Answer:` line, delete what you settle yourself, then hand over.
-**Date:** 2026-12-29 (PO review of PRD v1.5.0 added the same day: questions 16 to 21, review verdict below)
+**Date:** 2026-12-29 (PO review of PRD v1.5.0 added the same day: questions 16 to 22, review verdict below; architect questions answered in section F)
 
 ## What John should do
 Settle the questions below, then complete the PRD so the Product Owner can slice it into epics. Product and UX answers are not mine to invent.
@@ -76,12 +76,23 @@ The PRD is a sound base for E01 to E04 and reads well. It is **not yet ready to 
     - Answer: Decision: confirmed. Scope first (E04 is a stub, decided by the PM), then how (Winston). OQ-3 is rewritten in that order.
 21. **Language of the shopping list.** Recipe content is Dutch and screen text is English. Is the shopping list English labels over Dutch ingredient names, and is the mock product catalogue Dutch or English?
     - Answer: Decision: English labels, Dutch ingredient and product names; the mock catalogue uses the Dutch names (INV-22).
+22. **Meal slots.** The PO's answer on the same recipe twice in one day (SD-Q4, section F) introduces meal slots such as breakfast and lunch. Which slots exist, must every planned meal have one, and may one slot hold several different recipes (starter, main and dessert at dinner)?
+    - Answer: Open: directed to Rik (PM). Raised as OQ-6 in the PRD. Needed before E01 stories.
 
 ## E. Not for John (route separately)
 - **Winston (architect), fresh chat:** a shared link with voting from other devices needs something shared between devices. The brief assumes one customer, local storage and a locked-down laptop with no installs. Decide whether sharing is real or simulated before the share-and-vote epic is written. Also the vote clock, if it must be the same for everyone.
   - Answer: Decision: sharing is real in logic and local in deployment (everything on one machine, localhost). The vote clock is the server's, so it is the same for everyone. The Voter is demonstrated in a second browser profile or tab on a real link page. Nothing is faked. See Decision D1 in the solution design. (Anand, Architect, 2026-12-29)
 - **Facilitator:** confirm the scope deviation (sharing, voting, shopping list and basket are listed as out of scope or absent in the brief).
   - Answer: Open: scope deviation confirmation. Raised as OQ-4 in the PRD for the facilitator.
+
+## F. Raised by the architect (solution design v5.0), answered by the PO
+- **SD-Q4. The same recipe twice on one day, and pressing Save twice** (exercise file 04, questions 2 and 3).
+  - Answer: Decision: the same recipe may be planned twice on one day when the two entries are in different meal slots (for example breakfast and lunch), but only once per meal slot. A second identical save creates no second entry (INV-23). (Suresh, Product Owner, 2026-12-29)
+- **SD-Q13. Are the insights context, events and dashboard wanted at all?** They have no requirement in the PRD and no PO story.
+  - Answer: Open: directed to Rik (PM) only. Raised as OQ-5 in the PRD. (Suresh, Product Owner, 2026-12-29)
+- **SD-Q18. Pack size and unit in the mock catalogue, and what is shown for an item with no matching product.**
+  - Answer: Decision: go with the architect's default (D13). Each mock product carries a pack size and unit; the basket quantity is the number of packs, rounded up; an item whose unit does not match the pack unit stays on the list unmatched. An item with no matching product stays on the list marked "no product found", is not sent to the basket, and the user is told (INV-24, INV-25). (Suresh, Product Owner, 2026-12-29)
+- The architect's other open questions (SD-Q7, SD-Q9, SD-Q10, SD-Q14 to SD-Q17, SD-Q19) are listed on the Open questions tab of the traceability workbook.
 
 ## Suggested epic order, to confirm after the answers
 E01 plan and propose (brief's first slice first), then E03 productise, then E02 share and vote, then E04 list to basket.

@@ -76,10 +76,10 @@ Built on the Xtra exercise brief ([business case](../../exercise/01-lean-busines
 **Scope deviation (decided by the PM, to flag to PO, architect and facilitator):** the exercise brief lists household sharing, real login, shopping lists and checkout as out of scope, and assumes one simulated customer. This initiative deliberately includes sharing, voting and a shopping list that goes to the existing basket.
 
 **In now**
-- Create a plan for one week, and add meals to days.
+- Create a plan for one week, and add meals to days, each meal in a meal slot of its day (for example breakfast or lunch).
 - Share a link so anyone can vote yes or no, once each, and see all votes.
 - Planning basics from the brief (R1 to R5): week view and stepping, saved meals on the right days, recipe details, and move or remove a meal.
-- Productise: choose the number of people and get a scaled shopping list, using a mock product catalogue defined by the PM and matched by ingredient name.
+- Productise: choose the number of people and get a scaled shopping list, using a mock product catalogue defined by the PM and matched by ingredient name. Each mock product carries a pack size and unit.
 - Send the list to a **stub** of the Collect and Go basket, or keep it as a list for a physical store. The real basket is not in the exercise files.
 - End-to-end testing of the whole flow, from plan to basket.
 
@@ -116,13 +116,16 @@ Built on the Xtra exercise brief ([business case](../../exercise/01-lean-busines
 - **INV-21 — Vote record:** The system shall keep each vote as its own record tied to one plan, one day, one catalogue recipe by `@id`, and one voter name, so the same recipe proposed on two days has two separate sets of votes.
 - **INV-22 — List language:** The system shall show shopping list labels in English and ingredient and product names as in the Dutch recipes, and the mock product catalogue shall use the Dutch names so a lookup by name works.
 - **INV-18 — Scaling:** The system shall leave an ingredient without a quantity as "to taste" and shall not scale it, shall scale piece-based yields in proportion and round up to whole pieces, shall merge the same units across recipes (g with g, l with l), and shall show amounts rounded to one decimal.
+- **INV-23 — Meal slots:** The system shall place each planned meal in one meal slot of its day (for example breakfast or lunch), shall allow the same recipe on the same day in different meal slots, and IF the same recipe is added twice to the same meal slot of the same day, THEN the system shall not save the second entry and shall tell the user. A second identical save therefore creates no second entry.
+- **INV-24 — No product found:** IF a shopping list item has no matching product, THEN the system shall keep it on the list marked "no product found", shall not send it to the basket, and shall tell the user.
+- **INV-25 — Pack quantities:** The system shall carry a pack size and unit on each mock product, shall set a basket line quantity to the number of packs needed, rounded up, and IF an item's unit does not match the pack unit, THEN the system shall keep the item on the list as unmatched.
 
 ## Shared nouns and seams
 
 | Noun | What it is | States | Record held by |
 |---|---|---|---|
 | Plan | A user's meals for one ISO week (Monday to Sunday) | draft, shared, productised | This initiative |
-| Meal | A catalogue recipe placed on a day | proposed, chosen | This initiative (recipe stays in the catalogue) |
+| Meal | A catalogue recipe placed on a day, in a meal slot | proposed, chosen | This initiative (recipe stays in the catalogue) |
 | Vote | One person's yes or no on a meal for a day | cast | This initiative |
 | Share link | The URL that lets anyone vote on a plan | active, closed after the vote window | This initiative |
 | Shopping list | Scaled ingredients matched to products | list mode, sent to basket | This initiative |
@@ -175,7 +178,8 @@ Epics here are provisional (E01 Plan and propose, E02 Share and vote, E03 Produc
 ### E01: Plan and propose
 CAP-1. A user creates a plan and adds meals to days, alone. It carries the brief's R1 to R5, with the first slice (one recipe on one date, saved across a restart, with recipe details) built first. Check: a user can create a plan, add 3 meals on different days and find it again. Moves CM-1. Needs nothing.
 
-Saved for this epic: none yet.
+Saved for this epic:
+- Each meal sits in a meal slot of its day. The same recipe may repeat on one day in different slots, never twice in the same slot (INV-23).
 
 ### E02: Share and vote
 CAP-2. A user shares a link and voters vote yes or no. Check: two people vote on a day's meals and all see the tally. Moves OKR-1. Needs E01.
@@ -188,7 +192,8 @@ Saved for this epic:
 CAP-3. A user sets the number of people and gets a scaled list. Check: changing the number changes the amounts. Moves OKR-2. Needs E01.
 
 Saved for this epic:
-- Uses a mock product catalogue.
+- Uses a mock product catalogue; each product carries a pack size and unit (INV-25).
+- Items with no matching product stay on the list marked "no product found" (INV-24).
 
 ### E04: List to basket stub and end-to-end tests
 CAP-4. The list goes to a basket stub, or stays a list. Check: one full run from plan to basket stub passes. Moves OKR-3. Needs E03.
@@ -204,8 +209,10 @@ Saved for this epic:
 |---|---|---|---|
 | OQ-3 | **Settled by the architect (Anand, 2026-12-29).** Sharing is real in logic and local in deployment (one machine, localhost). The vote clock is the server's, so it is the same for everyone. The Voter is shown in a second browser profile or tab on a real link page. The basket is a mock in the exercise. See Decisions D1 and D3 and the basket hand-off proposal in [the solution design](../../solution-design-meal-planner/solution-design-meal-planner.md). | Architect | Done |
 | OQ-4 | Confirm the scope deviation (sharing, voting, shopping list and basket are out of scope or absent in the brief). | Facilitator | Before E02 is written |
+| OQ-5 | Are the insights context, events and dashboard wanted at all? They have no requirement in this PRD yet and are optional and last in the build order in the solution design. If yes, which charts? Directed to the PM only (PO, 2026-12-29). | PM (Rik) | Before E01 build |
+| OQ-6 | Which meal slots exist (for example breakfast, lunch, dinner), must every planned meal have a slot, and may one slot hold several different recipes (for example starter, main and dessert at dinner)? Raised by the PO's answer on INV-23. | PM (Rik) | Before E01 stories |
 
-OQ-1 (suggestions, planner approves) and OQ-2 (household only) are settled: see INV-15 and Scope.
+OQ-1 (suggestions, planner approves) and OQ-2 (household only) are settled: see INV-15 and Scope. The architect's questions on the same recipe twice in one day and on products with no match are settled by the PO (2026-12-29): see INV-23 to INV-25.
 
 **Risks**
 - The real basket is not in the exercise files. Mitigation: E04 is a stub.
