@@ -18,3 +18,10 @@
 | Q18 | Each mock product carries a pack size and unit, and basket quantities are packs rounded up. An item with no matching product stays on the list marked "no product found" (INV-26, INV-27). |
 
 Not for the PM: Q9 and Q10 (architect, facilitator), and Q20 (the PO updating the workbook).
+
+## UX questions (Vince Van Roy, 2026-12-29)
+
+| Gap | Decision |
+|---|---|
+| Meal slots (Q22) | Already decided: breakfast, lunch, dinner; a slot is required for every meal (INV-28). |
+| "Add as: Chosen / Proposed" | Hide it in the first slice; the planner always adds a meal as Chosen. The toggle comes with sharing and voting (E02, US-11). (Rik, PM) |
