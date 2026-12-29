@@ -8,6 +8,7 @@ Raised by the Product Owner on 2026-12-29. Each role: answer the questions under
 | --- | --- | --- | --- |
 | UX-1 | What do the "already planned for that day" message (INV-8) and the "save failed" message (INV-5) say, and where do they appear? | The stories need a message in their acceptance checks; the exact wording and placement are a design call. | `epic-plan-meals-on-a-week`, Notes |
 | UX-2 | When a customer removes a planned meal, is there a confirmation step? | Changes the remove flow and its acceptance check in E02. | `epic-change-my-plans`, Notes |
+| UX-3 | How does the customer choose the new date when moving a meal, including a date in another week? | Shapes the move flow in E02. | `epic-change-my-plans`, Notes |
 
 ## Architect (Winston, `bmad-agent-architect`)
 

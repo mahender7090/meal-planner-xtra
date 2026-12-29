@@ -67,6 +67,6 @@ Verify: With the week of 4 January 2027 planned as in story 1, open the Tuesday 
 
 ## Notes
 
-- Assumption: E01-REQ-15 (recipe not found) is not in the brief; the planner tells the customer and leaves the meal unchanged. Confirm or cut. Owner: the user.
+- Decision: 2026-12-29 — E01-REQ-15 (recipe not found) stays. It is not in the brief; the user added it.
 - Open question: Wording and layout of the recipe details screen and the not-found message. Owner: Sally (UX-1).
 - Assumption: No UX design exists yet. The builder will guess layout and states unless Sally supplies them.

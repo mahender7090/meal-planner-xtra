@@ -5,12 +5,12 @@ title: "Customers change their plans"
 parent: initiative-plan-my-week
 covers: [R4]
 okrs: [OKR-3]
-invariants: [INV-1, INV-4, INV-6, INV-7, INV-8]
+invariants: [INV-1, INV-4, INV-5, INV-6, INV-7, INV-8]
 sources:
   - initiative-store/initiative-plan-my-week/initiative-plan-my-week.md
 companions: []
 after: [epic-plan-meals-on-a-week]
-refined: false
+refined: true
 risk: low
 ---
 
@@ -18,7 +18,7 @@ risk: low
 
 ## Description
 
-A customer changes their mind by moving a planned meal to another day or removing it, and the rest of the plan and the recipe stay as they were. The brief asks for the story and its acceptance criteria to be written and discussed now, and built only after E01 is verified. Scope is agreed; detail is not refined yet.
+A customer changes their mind by moving a planned meal to another day or removing it, and the rest of the plan and the recipe stay as they were. The brief asks for the story and its acceptance criteria to be written and discussed now, and built only after E01 is verified. Scope and requirements are agreed.
 
 ## Outcome
 
@@ -28,11 +28,30 @@ A customer moves or removes a planned meal without touching any other meal or th
 
 | ID | Measure | Baseline | Passable | Good | Excellent | How Measured | Owning Stories |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| OKR-3 | Week-one planners who also plan a meal for the following week | None | — | At least 4 of 10 | — | Two-week pilot count; E01 owns the measure, this epic supports | To be set at story slicing |
+| OKR-3 | Week-one planners who also plan a meal for the following week | None | — | At least 4 of 10 | — | Two-week pilot count; E01 owns the measure, this epic supports | S1 |
 
 ## Invariants
 
-Binding from the initiative: INV-1, INV-4, INV-6, INV-7, INV-8 (see `initiative-plan-my-week.md`). Moving a meal must respect the week bounds (INV-1) and the one-recipe-per-day rule (INV-8).
+Binding from the initiative: INV-1, INV-4, INV-5, INV-6, INV-7, INV-8 (see `initiative-plan-my-week.md`). Moving a meal must respect the week bounds (INV-1) and the one-recipe-per-day rule (INV-8).
+
+## Requirements
+
+<!-- Derived from R4, BR6 and the user's 2026-12-29 decisions; wording is EARS. -->
+
+- **E02-REQ-01 (OKR-3) — Move a meal:** WHEN the customer moves a planned meal to a chosen date, in the same week or in another week, the planner shall show the meal on the new date and no longer on the old date.
+- **E02-REQ-02 — Keep its identity:** WHEN a planned meal is moved, the planner shall keep the meal's identity and recipe reference unchanged.
+- **E02-REQ-03 — Move to a busy day:** WHEN the customer moves a planned meal to a day that holds a different recipe, the planner shall show both meals on that day.
+- **E02-REQ-04 — No duplicate by moving (INV-8):** IF a move would put a recipe on a date that already holds that recipe, THEN the planner shall leave the meal on its old date and shall show a message that the recipe is already planned for that day.
+- **E02-REQ-05 — Remove a meal:** WHEN the customer removes a planned meal, the planner shall remove that meal from its day.
+- **E02-REQ-06 — Only that entry (INV-6):** WHEN a planned meal is moved or removed, the planner shall leave the recipe record and every other planned meal unchanged.
+- **E02-REQ-07 — Honest saving (INV-5):** IF saving a move or a removal fails, THEN the planner shall show the plan as it was last saved and shall tell the customer the change failed.
+- **E02-REQ-08 — Changes survive a restart (INV-5):** WHEN the customer reopens the planner after fully quitting and restarting the browser or app in a normal window at the same address, the planner shall show the moved and removed meals as last saved.
+
+## Story Coverage Matrix
+
+| Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants | OKRs Moved |
+| --- | --- | --- | --- | --- |
+| **S1** | Customers move or remove a planned meal | E02-REQ-01 to E02-REQ-08 | INV-1, INV-4, INV-5, INV-6, INV-8 | OKR-3 |
 
 ## Done when
 
