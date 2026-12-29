@@ -54,10 +54,10 @@ async function mealsInWeek(week = "2027-W01"): Promise<string[]> {
   );
 }
 
-test("the recipe list has the 11 recipes with their name and category", async () => {
+test("the recipe list has the 11 recipes with their name, category and yield", async () => {
   const recipes = (await app.bff.inject("/api/recipes")).json<RecipeSummary[]>();
   expect(recipes).toHaveLength(11);
-  expect(recipes).toContainEqual({ id: RISOTTO, name: "Pompoenrisotto met pecorino", category: "Hoofdgerecht" });
+  expect(recipes).toContainEqual({ id: RISOTTO, name: "Pompoenrisotto met pecorino", category: "Hoofdgerecht", yield: "4 personen" });
   expect(recipes.filter((recipe) => /b[uû]che/i.test(recipe.name))).toEqual([]);
 });
 

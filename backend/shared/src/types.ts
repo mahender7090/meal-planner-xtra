@@ -33,6 +33,8 @@ export interface WeekViewMeal {
   recipeId: string;
   /** The Dutch name of the recipe, or null when the catalogue could not supply it. */
   recipeName: string | null;
+  /** The Dutch category of the recipe, or null when the catalogue could not supply it. */
+  category: string | null;
   state: MealState;
 }
 
@@ -64,6 +66,8 @@ export interface CatalogueEntry {
   name: string;
   /** The Dutch category, for example Hoofdgerecht. */
   recipeCategory: string;
+  /** The yield as text, for example "4 personen" or "25 stuks". */
+  recipeYield: string;
 }
 
 /** A recipe in the list from which the user chooses. */
@@ -71,12 +75,11 @@ export interface RecipeSummary {
   id: string;
   name: string;
   category: string;
+  yield: string;
 }
 
 /** A complete recipe, as the catalogue stores it. The recipe is never copied into a plan. */
 export interface CatalogueRecipe extends CatalogueEntry {
-  /** The yield as text, for example "4 personen" or "25 stuks". */
-  recipeYield: string;
   recipeIngredient: string[];
   /** The preparation steps. The position gives their order. */
   recipeInstructions: { position: number; text: string }[];
@@ -86,7 +89,6 @@ export interface CatalogueRecipe extends CatalogueEntry {
 
 /** The details of one recipe, as the user app shows them. All texts are in Dutch, as in the catalogue. */
 export interface RecipeDetails extends RecipeSummary {
-  yield: string;
   ingredients: string[];
   /** The preparation steps, in the order in which the user does them. */
   steps: string[];
