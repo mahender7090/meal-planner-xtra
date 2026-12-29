@@ -111,8 +111,8 @@ sequenceDiagram
 
 ## To confirm with the team
 
-The questions U-V1 to U-V8 in [the examples](e02-voting-rule-examples.md#still-undecided) change this diagram if answered the other way. The ones that matter most here:
+The questions U-V1 to U-V8 in [the examples](e02-voting-rule-examples.md#still-undecided) change this diagram if answered the other way. The ones that matter most here (U-V4 has since been answered by a story):
 
-- **U-V4:** what happens to the other proposed meals of a day when the planner decides one (step 6).
+- **U-V4 (answered, PM to confirm):** story US-12, test case TC-MP-24, says the other proposed meals of the day stay proposed when the planner decides one (step 6).
 - **U-V3:** whether step 5 also applies after voting closed, or to a chosen meal.
 - **U-V5:** whether an approved suggestion in step 3 becomes proposed or chosen, and who picks its slot.

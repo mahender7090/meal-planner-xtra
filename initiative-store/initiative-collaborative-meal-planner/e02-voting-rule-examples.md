@@ -19,7 +19,7 @@ sources:
 
 **Companion.** The flow behind these examples is drawn in [e02-household-vote-sequence-diagram.md](e02-household-vote-sequence-diagram.md).
 
-**What I found while writing them.** Seven rule gaps and one conflict between the PRD and the design. They have **no example outcome on purpose**: see [Still undecided](#still-undecided). Do not let an agent choose them silently.
+**What I found while writing them.** Seven rule gaps and one conflict between the PRD and the design (one of them, U-V4, has since been answered by a story). They have **no example outcome on purpose**: see [Still undecided](#still-undecided). Do not let an agent choose them silently.
 
 Tags used below: **[PRD]** = stated in the PRD. **[STORY TC-MP-nn]** = stated in the test case of that story. **[DESIGN]** = stated only in the Architect's solution design. **[ASSUMPTION]** = my reading, to confirm.
 
@@ -203,7 +203,7 @@ These are **rule gaps** and one **conflict**. None has an example outcome above.
 | **U-V1** | Two people give the **same name** (two "Jan" on two phones), or the same person writes "jan" and "Jan". Is that one voter or two? INV-2 says "enforced loosely (by name or device)". | Decides what "one vote per voter" means and whether a second "Jan" can overwrite the first. | US-15, US-16 | PM with PO |
 | **U-V2** | **Conflict.** INV-2 and INV-21 tie a vote to one **recipe and day**. INV-23 and INV-28 now allow the **same recipe twice on one day in different slots** (Risotto at lunch and at dinner on Wed). Then one vote could cover two meals. The design says one vote per **planned meal id**, which avoids it. | The PRD and the design disagree, and the PRD rule gives a wrong answer for the new slots. | US-15, US-21 | PM and Architect, PO informed |
 | **U-V3** | The planner removes or moves a meal **after** voting closed, or removes a **chosen** meal. INV-17 only covers a *proposed* meal *while voting is open*. Do the votes stay? | Decides what the planner may edit after a decision. | US-21 | PM with PO |
-| **U-V4** | The planner chooses Risotto for Wed dinner. What happens to Stoofpot and Hasselback on the same day: they stay proposed, or go? INV-13 says "a day's vote shall pick one winner while the planner may add more". | Decides what the week view shows after a decision, and whether later "add more" is another vote. | US-20 | PM with PO |
+| **U-V4** | **Answered, PM to confirm.** The planner chooses Risotto for Wed dinner. What happens to Stoofpot and Hasselback on the same day? Story US-12, test case **TC-MP-24**, says the other meal "is still shown as proposed". INV-24 already closes voting, so "add more" is not another vote. | Decides what the week view shows after a decision. | US-20 | PM to confirm |
 | **U-V5** | An approved suggestion becomes proposed or chosen (the design says either). And **who picks the slot** (INV-28) of a suggestion: the second user or the planner at approval? Can the planner approve after the window closed? | A suggestion cannot be saved without a slot, and approval changes whether voters can vote on it. | US-22, US-23 | PM with PO |
 | **U-V6** | **Exact boundaries**: a vote at exactly 19:00:00, and a link opened exactly 7 days after it was created. | A test needs a rule for the instant itself. | US-14, US-17, US-24 | PM; the Developer can propose, the PM confirms |
 | **U-V7** | The **order** of two tied meals on screen. | The tie is shown, but a screen needs an order. | US-19 | PM with UX |
@@ -220,7 +220,7 @@ These are **rule gaps** and one **conflict**. None has an example outcome above.
 | US-17 Late votes and limits | Yes (3.6, 3.7, 5.x) | U-V6 |
 | US-18 See every vote | Yes (4.1 to 4.4) | none |
 | US-19 Rank and ties | Yes (14.1 to 14.4) | U-V7 for on-screen order |
-| US-20 Close early or choose alone | Mostly (24.1 to 24.5) | **U-V4** |
+| US-20 Close early or choose alone | Yes (24.1 to 24.5) | U-V4 is answered by TC-MP-24, the PM confirms |
 | US-21 Votes follow edits | Partly (17.1, 17.2) | **U-V2, U-V3** |
 | US-22, US-23 Suggestions | Partly (15.1 to 15.5) | **U-V5** |
 | US-24 Link expiry and switch-off | Yes (16.1 to 16.6) | U-V6, U-V8 |
