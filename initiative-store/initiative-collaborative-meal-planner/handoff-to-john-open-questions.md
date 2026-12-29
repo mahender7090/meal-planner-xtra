@@ -77,7 +77,7 @@ The PRD is a sound base for E01 to E04 and reads well. It is **not yet ready to 
 21. **Language of the shopping list.** Recipe content is Dutch and screen text is English. Is the shopping list English labels over Dutch ingredient names, and is the mock product catalogue Dutch or English?
     - Answer: Decision: English labels, Dutch ingredient and product names; the mock catalogue uses the Dutch names (INV-22).
 22. **Meal slots.** The PO's answer on the same recipe twice in one day (SD-Q4, section F) introduces meal slots such as breakfast and lunch. Which slots exist, must every planned meal have one, and may one slot hold several different recipes (starter, main and dessert at dinner)?
-    - Answer: Open: directed to Rik (PM). Not yet in the PRD. Needed before E01 stories.
+    - Answer: Decision: yes, three meal slots (breakfast, lunch, dinner). Every meal must have a slot. One slot may hold several different recipes, but the same recipe only once per slot. Recorded as INV-28 and INV-23. (Rik, PM, 2026-12-29)
 
 ## E. Not for John (route separately)
 - **Winston (architect), fresh chat:** a shared link with voting from other devices needs something shared between devices. The brief assumes one customer, local storage and a locked-down laptop with no installs. Decide whether sharing is real or simulated before the share-and-vote epic is written. Also the vote clock, if it must be the same for everyone.
