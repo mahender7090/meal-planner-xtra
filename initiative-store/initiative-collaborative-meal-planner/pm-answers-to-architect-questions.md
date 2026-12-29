@@ -8,7 +8,7 @@
 | Q | Decision |
 |---|---|
 | Q2 / facilitator | Scope deviation **confirmed** as a deliberate addition (sharing, voting, shopping list, basket stub). OQ-4 is closed. |
-| Q4 | The same recipe may appear twice on one day as two separate meals. Pressing Save twice creates one meal only (INV-23). |
+| Q4 | **Updated 2026-12-29 (meal slots, Q22).** The same recipe may appear twice on one day only in different meal slots (breakfast, lunch, dinner), never twice in the same slot. Pressing Save twice creates one meal only (INV-23, INV-28). |
 | Q7 | The user app is a new standalone app for the exercise. The target view can later sit inside an existing Xtra app. |
 | Q13 | The insights dashboard is dropped. Not built in this exercise (PRD "Never"). |
 | Q14 | The mock product catalogue is generated from the 11 recipes. A draft is in [mock-product-catalogue.md](mock-product-catalogue.md) for review. Pack sizes in it are placeholders. |
