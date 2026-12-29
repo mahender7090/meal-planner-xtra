@@ -1,0 +1,116 @@
+<!doctype html><meta charset="utf-8"><title>Meal Planner architecture</title><style>body{font-family:Segoe UI,sans-serif;margin:24px;max-width:1400px}h2{margin-top:40px}</style><h1>Collaborative Meal Planner: architecture</h1><h2>Building blocks: bounded contexts, BFF, BEES and mocks</h2><pre class="mermaid">flowchart TB
+  User([User]) --> UA["User app"]
+  Voter([Voter, link]) --> VP["Voter page"]
+  UA --> BFF
+  VP --> BFF
+  BFF["BFF / API gateway<br/>roles · validation · routing"]
+
+  subgraph ARTX["ARTX bounded contexts (own data per context)"]
+    subgraph PLN["Planning"]
+      PS[plan-service]
+      SS[suggestion-service]
+    end
+    subgraph VOT["Voting"]
+      SL[share-link-service]
+      VS[vote-service]
+    end
+    subgraph PRD["Productise"]
+      SC[scaling-service]
+      SH[shopping-list-service]
+    end
+    subgraph BKT["Basket hand-off"]
+      BH[basket-handoff-service]
+    end
+  end
+
+  BFF --> PS
+  BFF --> SS
+  BFF --> SL
+  BFF --> VS
+  BFF --> SC
+  BFF --> SH
+  BFF --> BH
+
+  BFF -.-> BID
+  PS --> BREC
+  SS --> BREC
+  SC --> BREC
+  SH --> BPRO
+  BH --> BBAS
+
+  subgraph BEES["Xtra BEES APIs (existing, not ours)"]
+    BID[Identity API]
+    BREC[Recipe API]
+    BPRO[Product API]
+    BBAS[Collect and Go API]
+  end
+
+  subgraph MOCK["Mocks used in development"]
+    MID[Identity mock]
+    MREC["Recipe mock<br/>(11 JSON-LD)"]
+    MPRO[Product mock]
+    MBAS[Basket mock]
+  end
+
+  BID -. "dev: mock replaces" .-> MID
+  BREC -. "dev: mock replaces" .-> MREC
+  BPRO -. "dev: mock replaces" .-> MPRO
+  BBAS -. "dev: mock replaces" .-> MBAS
+</pre><h2>Capabilities C1 to C17 by epic</h2><pre class="mermaid">flowchart LR
+  subgraph E01["E01 Plan and propose · Planning"]
+    C1 --> C3 --> C4
+    C2 --> C3
+    C5
+    C6
+    C12
+  end
+  subgraph E02["E02 Share and vote · Voting"]
+    C7 --> C8 --> C9 --> C10
+    C9 --> C11
+  end
+  subgraph E03["E03 Productise · Productise"]
+    C13 --> C14 --> C15
+  end
+  subgraph E04["E04 List to basket · Basket hand-off"]
+    C16
+    C17
+  end
+  C4 --> C7
+  C5 --> C7
+  C11 --> C12
+  C12 --> C13
+  C4 --> C13
+  C15 --> C16
+  C15 --> C17
+</pre><h2>Happy path: share, vote, decide, productise</h2><pre class="mermaid">sequenceDiagram
+  actor U as User
+  actor V as Voter
+  participant BFF
+  participant PS as plan-service
+  participant SL as share-link-service
+  participant VS as vote-service
+  participant SC as scaling-service
+  participant SH as shopping-list-service
+  participant AD as BEES APIs (mock in dev)
+
+  U->>BFF: share plan
+  BFF->>SL: create link
+  SL->>VS: open one-hour window
+  SL-->>U: link
+  U-->>V: sends link (outside the system)
+  V->>BFF: open link, give name
+  BFF->>SL: validate link, record voter
+  V->>BFF: vote yes/no (recipe, day)
+  BFF->>VS: record vote (one per voter, recipe, day)
+  VS-->>V: all votes so far
+  Note over VS: window ends after 1 hour (server clock)
+  U->>BFF: see popularity, choose meal
+  BFF->>PS: add chosen meal
+  PS->>AD: recipe exists?
+  U->>BFF: set people, productise
+  BFF->>SC: scale amounts
+  SC->>AD: read recipe
+  BFF->>SH: build list
+  SH->>AD: match products
+  SH-->>U: shopping list
+</pre><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,flowchart:{useMaxWidth:false}});</script>
