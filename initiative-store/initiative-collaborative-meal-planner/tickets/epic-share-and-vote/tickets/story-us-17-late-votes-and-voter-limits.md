@@ -10,7 +10,7 @@ invariants: ["INV-3", "INV-5"]
 context: ["initiative-store/initiative-collaborative-meal-planner/prd-collaborative-meal-planner/prd-collaborative-meal-planner.md", "initiative-store/initiative-collaborative-meal-planner/Meal Planner - Business Requirements Traceability.xlsx"]
 after: [3]
 assignee: ""
-refined: false
+refined: true
 hitl: false
 risk: medium
 ---
@@ -49,4 +49,4 @@ Verify: AC-MP-35: When a voter votes after the window has closed, the vote is no
 
 ## Notes
 
-- Assumption: the requirement IDs are the workbook's REQ numbers, because the epic has no requirement IDs of its own yet (the epic is unrefined). To be confirmed by the PO at approval.
+- Decision: approved by the PO (Suresh), 2026-12-29. The requirement IDs are the workbook's REQ numbers, because the epic has no requirement IDs of its own yet.
