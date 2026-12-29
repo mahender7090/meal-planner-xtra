@@ -5,7 +5,7 @@ title: "Productise"
 parent: "initiative-collaborative-meal-planner"
 covers: ["CAP-3"]
 okrs: ["OKR-2"]
-invariants: ["INV-6", "INV-18", "INV-22", "INV-26", "INV-25"]
+invariants: ["INV-6", "INV-18", "INV-22", "INV-26", "INV-25", "INV-29"]
 sources: ["initiative-store/initiative-collaborative-meal-planner/prd-collaborative-meal-planner/prd-collaborative-meal-planner.md", "initiative-store/initiative-collaborative-meal-planner/Meal Planner - Business Requirements Traceability.xlsx"]
 companions: []
 after: ["epic-plan-and-propose"]
@@ -36,6 +36,7 @@ A user sets the number of people and gets a scaled shopping list matched to mock
 - **INV-22 — List language:** The system shall show shopping list labels in English and ingredient and product names as in the Dutch recipes, and the mock product catalogue shall use the Dutch names so a lookup by name works.
 - **INV-26 — Merge by product:** The system shall merge ingredient lines that match the same mock product, and IF a line matches no product, THEN the system shall keep it as a separate line and mark it "no product found".
 - **INV-25 — Piece yields:** The system shall scale a recipe yielded in pieces by pieces per person (the yield divided by the recipe's persons), and where the recipe states no persons, shall use the people count as a multiplier of the recipe, rounded up to whole pieces.
+- **INV-29 — List contents:** The system shall put only chosen meals on the shopping list. Meals in a solo plan are chosen from the start, and proposed meals stay off the list.
 
 ## Done when
 

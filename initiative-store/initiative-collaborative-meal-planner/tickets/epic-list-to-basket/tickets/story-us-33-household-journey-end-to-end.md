@@ -6,7 +6,7 @@ title: "US-33 Household journey end to end"
 parent: "epic-list-to-basket"
 covers: ["REQ-17.2"]
 okrs: []
-invariants: []
+invariants: ["INV-29", "INV-30"]
 context: ["initiative-store/initiative-collaborative-meal-planner/prd-collaborative-meal-planner/prd-collaborative-meal-planner.md", "initiative-store/initiative-collaborative-meal-planner/Meal Planner - Business Requirements Traceability.xlsx"]
 after: [2, "epic-share-and-vote"]
 assignee: ""
@@ -27,7 +27,8 @@ As Product Owner, I get one full household run to pass: plan, propose, share, vo
 
 ## Invariants & Boundaries
 
-- Binding invariants: none beyond the epic.
+- Binding invariants: `INV-29` (List contents)
+- `INV-30` (Basket coverage)
 - Must not change: the catalogue recipes, and any behaviour owned by another story in this epic.
 
 ## Verification
@@ -47,3 +48,4 @@ Verify: AC-MP-66: One full household run passes: create a plan, propose meals, s
 ## Notes
 
 - Decision: approved by the PO (Suresh), 2026-12-29. The requirement IDs are the workbook's REQ numbers, because the epic has no requirement IDs of its own yet.
+- Decision: updated by the PO (Suresh), 2026-12-29, after the PM's answers to the Analyst (U-P9 and U-P4): only chosen meals reach the list (INV-29), and lines that cannot go to the basket stay on the list (INV-30). Status and approval unchanged. The verification table still uses the earlier wording and needs the QA owner to review.
