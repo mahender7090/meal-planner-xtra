@@ -68,16 +68,25 @@ function weekOfDate(date: Date): string {
 }
 
 /**
+ * Finds the calendar date of a moment in time, seen from Brussels. The caller
+ * supplies the moment, because only the device of the user knows what "today" is.
+ *
+ * @param moment The moment in time, for example the clock of the device.
+ * @returns The date in the form YYYY-MM-DD.
+ */
+export function dateOfMoment(moment: Date): string {
+  const parts = new Map(brusselsDate.formatToParts(moment).map((part) => [part.type, part.value]));
+  return `${parts.get("year")}-${parts.get("month")}-${parts.get("day")}`;
+}
+
+/**
  * Finds the ISO year-week that contains a moment in time, seen from Brussels.
- * The caller supplies the moment, because only the device of the user knows
- * what "today" is.
  *
  * @param moment The moment in time, for example the clock of the device.
  * @returns The ISO year-week, for example 2027-W01.
  */
 export function weekOfMoment(moment: Date): string {
-  const parts = new Map(brusselsDate.formatToParts(moment).map((part) => [part.type, Number(part.value)]));
-  return weekOfDate(new Date(Date.UTC(parts.get("year")!, parts.get("month")! - 1, parts.get("day")!)));
+  return weekOfDate(new Date(dateOfMoment(moment)));
 }
 
 /**
@@ -101,4 +110,16 @@ export function datesOfWeek(week: string): string[] {
     throw new InvalidWeekError(week);
   }
   return Array.from({ length: 7 }, (_, day) => toDateText(addDays(monday, day)));
+}
+
+/**
+ * Finds the week that is a number of weeks before or after another week.
+ *
+ * @param week The ISO year-week from which to count, for example 2027-W01.
+ * @param weeks The number of weeks to add. It is negative for an earlier week.
+ * @returns The ISO year-week, for example 2026-W53.
+ * @throws InvalidWeekError when the week from which to count does not exist.
+ */
+export function weekAfter(week: string, weeks: number): string {
+  return weekOfDate(addDays(new Date(datesOfWeek(week)[0]!), weeks * 7));
 }

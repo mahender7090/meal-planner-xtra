@@ -6,7 +6,7 @@ title: "US-26 Scaled shopping list"
 parent: "epic-productise"
 covers: ["REQ-14.1", "REQ-14.2", "REQ-14.7"]
 okrs: []
-invariants: ["INV-6", "INV-18"]
+invariants: ["INV-6", "INV-18", "INV-29"]
 context: ["initiative-store/initiative-collaborative-meal-planner/prd-collaborative-meal-planner/prd-collaborative-meal-planner.md", "initiative-store/initiative-collaborative-meal-planner/Meal Planner - Business Requirements Traceability.xlsx"]
 after: [1]
 assignee: ""
@@ -23,7 +23,7 @@ As Xtra app user (planner), I get a shopping list of all meals planned in the we
 
 ## Requirements
 
-- **REQ-14.1 — Week shopping list:** The system shall build a shopping list with the ingredients of all meals planned in the week.
+- **REQ-14.1 — Week shopping list:** The system shall build a shopping list with the ingredients of the chosen meals of the week only; proposed meals stay off the list.
 - **REQ-14.2 — Scale by people:** The system shall scale each ingredient amount in proportion to the number of people against the recipe yield.
 - **REQ-14.7 — Recipe unchanged:** WHEN amounts are scaled, the system shall leave the catalogue recipe unchanged.
 
@@ -31,6 +31,7 @@ As Xtra app user (planner), I get a shopping list of all meals planned in the we
 
 - Binding invariants: `INV-6` (Recipes stay unchanged)
 - `INV-18` (Scaling)
+- `INV-29` (List contents)
 - Must not change: the catalogue recipes, and any behaviour owned by another story in this epic.
 
 ## Verification
@@ -52,3 +53,4 @@ Verify: AC-MP-53: The shopping list contains the ingredients of every meal plann
 ## Notes
 
 - Decision: approved by the PO (Suresh), 2026-12-29. The requirement IDs are the workbook's REQ numbers, because the epic has no requirement IDs of its own yet.
+- Decision: updated by the PO (Suresh), 2026-12-29, after the PM's answers to the Analyst (U-P9): only chosen meals go on the shopping list; solo meals are chosen from the start (INV-29). Status and approval unchanged. The verification table still uses the earlier wording and needs the QA owner to review.

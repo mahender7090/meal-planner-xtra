@@ -49,3 +49,4 @@ Verify: AC-MP-43: If the planner removes a proposed meal while voting is open, i
 ## Notes
 
 - Decision: approved by the PO (Suresh), 2026-12-29. The requirement IDs are the workbook's REQ numbers, because the epic has no requirement IDs of its own yet.
+- Decision: updated by the PO (Suresh), 2026-12-29, after the PM's answers to the Analyst (U-V2): votes belong to one planned meal, so they follow that meal when it is moved, and are discarded with it when it is removed (INV-21). Status and approval unchanged. The verification table still uses the earlier wording and needs the QA owner to review.

@@ -25,8 +25,8 @@ As Voter (household member with the link), I want to open the link without loggi
 
 - **REQ-8.1 — Vote without login:** WHEN a voter opens the link, the system shall let the voter vote yes or no on a proposed meal for a day without logging in.
 - **REQ-8.2 — Voter name:** WHEN a voter votes, the system shall ask for the voter's name.
-- **REQ-8.3 — One vote per recipe and day:** The system shall keep one vote per voter per recipe and day.
-- **REQ-8.7 — Vote record:** The system shall keep each vote as its own record tied to one plan, one day, one catalogue recipe by @id and one voter name.
+- **REQ-8.3 — One vote per planned meal:** The system shall keep one vote per voter per planned meal.
+- **REQ-8.7 — Vote record:** The system shall keep each vote as its own record tied to one planned meal (which holds its plan, day, slot and catalogue recipe @id) and one voter name.
 
 ## Invariants & Boundaries
 
@@ -56,3 +56,4 @@ Verify: AC-MP-30: A person with the link and no Xtra account can open it and vot
 ## Notes
 
 - Decision: approved by the PO (Suresh), 2026-12-29. The requirement IDs are the workbook's REQ numbers, because the epic has no requirement IDs of its own yet.
+- Decision: updated by the PO (Suresh), 2026-12-29, after the PM's answers to the Analyst (U-V2): a vote belongs to one planned meal, so the same recipe in two slots of one day has two separate sets of votes (INV-2, INV-21 reworded). Status and approval unchanged. The verification table still uses the earlier wording and needs the QA owner to review.

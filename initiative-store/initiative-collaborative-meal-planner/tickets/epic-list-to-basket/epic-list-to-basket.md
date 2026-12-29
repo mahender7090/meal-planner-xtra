@@ -5,7 +5,7 @@ title: "List to basket stub and end-to-end tests"
 parent: "initiative-collaborative-meal-planner"
 covers: ["CAP-4"]
 okrs: ["OKR-3"]
-invariants: ["INV-27"]
+invariants: ["INV-27", "INV-30", "INV-29"]
 sources: ["initiative-store/initiative-collaborative-meal-planner/prd-collaborative-meal-planner/prd-collaborative-meal-planner.md", "initiative-store/initiative-collaborative-meal-planner/Meal Planner - Business Requirements Traceability.xlsx"]
 companions: []
 after: ["epic-productise", "epic-share-and-vote"]
@@ -32,6 +32,8 @@ The list goes to a basket stub or stays a list for a physical store, and the who
 ## Invariants
 
 - **INV-27 — Pack size:** The system shall give each mock product a pack size and unit, and shall express basket quantities as packs rounded up.
+- **INV-30 — Basket coverage:** The system shall keep a list line that cannot go to the basket (no matching product, or a unit that does not match the pack unit) on the list, marked "no product found" or "unit does not match". About half of the recipe lines (56 of 120 with an amount, against the draft catalogue) stay on the list this way, and the PM accepts this for the exercise. OKR-3 is measured on the lines that can go.
+- **INV-29 — List contents:** The system shall put only chosen meals on the shopping list. Meals in a solo plan are chosen from the start, and proposed meals stay off the list.
 
 ## Done when
 

@@ -74,47 +74,47 @@ Writing worked examples on the real recipes and the mock catalogue showed **22 q
 **High**
 
 - **U-P1 — Piece yields.** The fallback "the people count multiplies the recipe" gives Rudolfjes (25 stuks) for 4 people **100 cookies and 900 g of butter**. Both piece-yield recipes state no persons, so the "pieces per person" branch has no real recipe. Is that intended? What should 2 people get of a "12 stuks" recipe? *Blocks:* US-27 (e03 27.3 to 27.5).
-  Answer:
+  Answer: Decision (Rik, PM, 2026-12-29): default, to review: piece-yield recipes without persons are not scaled by people; the planner sets batches (default 1). INV-25.
 - **U-P2 — What rounds up to a whole piece?** TC-MP-57 says 1.5 pieces becomes 2. Does that apply to eggs and shallots, to "teentjes" and "takjes", or only to a recipe's piece yield? *Suggestion:* round up countable lines such as eggs and shallots. *Blocks:* US-27, US-28 (e03 27.6).
-  Answer:
+  Answer: Decision (Rik, PM, 2026-12-29): accept the suggestion: round up countable lines (eggs, shallots, teentjes, takjes). INV-32.
 - **U-P5 — How a name finds a product.** Eight lines match only if a leading unit word is dropped ("takjes tijm"). "peper en zout" (4 lines) needs splitting in two. The catalogue wording "sint -jakobsvruchten" has a stray space, so that recipe line finds no product. Is "teentje" the same unit as "teentjes"? Is water marked and the user told? *Suggestion:* drop a leading unit word, split "X en Y", fix P077. *Blocks:* US-29, US-30 (e03 29.2 to 29.5).
-  Answer:
+  Answer: Decision (Rik, PM, 2026-12-29): accept the suggestion: drop a leading unit word, split "X en Y", ignore the stray space (sint -jakobsvruchten), teentje = teentjes; water stays off the list. INV-33.
 - **U-V1 — Same name, one voter or two?** Two people enter "Jan" on two phones, or "jan" and "Jan". INV-2 says "enforced loosely (by name or device)". *Suggestion:* a device token identifies the voter; the name is only a label. *Blocks:* US-15, US-16 (e02 2.x).
-  Answer:
+  Answer: Decision (Rik, PM, 2026-12-29): accept the suggestion: a device token identifies the voter; the name is only a label. INV-31.
 - **U-V4 — Confirm.** US-12's test case TC-MP-24 shows that when the planner chooses one meal, the others on that day **stay proposed**. That answers my question on what happens to the other proposed meals. Is that your decision? *Blocks:* US-20.
-  Answer:
+  Answer: Decision (Rik, PM, 2026-12-29): confirmed: the other proposed meals of that day stay proposed. INV-35.
 
 **Medium**
 
 - **U-P3 — Unit conversion.** cl, ml and l are different units, and el and kl are not grams or millilitres. 15 cl and 300 ml of the same wine stay two lines (e03 28.8, 28.9, 31.8). Is there a conversion table? *Blocks:* US-28, US-31. (With Anand.)
-  Answer:
+  Answer: Decision (Rik, PM, 2026-12-29): default, to review: convert within a family only (ml, cl, dl, l; g, kg); no el or kl conversion. Anand decides where the rule lives. INV-33.
 - **U-P6 — "To taste" lines.** Are they matched to a product, sent to the basket, and with what quantity? Does "boter, to taste" merge with "20 g boter"? *Blocks:* US-28, US-31.
-  Answer:
+  Answer: Decision (Rik, PM, 2026-12-29): default, to review: "to taste" lines stay on the list without quantity, do not merge, do not go to the basket. INV-33.
 - **U-P7 — People count.** The default before the planner chooses one, and the limits (0, negative, 2.5, 1000, text). *Blocks:* US-25.
-  Answer:
+  Answer: Decision (Rik, PM, 2026-12-29): default, to review: default 4, whole numbers 1 to 20, invalid values refused with a message. INV-34.
 - **U-P8 — Rounding.** Half up or half even (1.25 l as 1.3 or 1.2)? Round after merging or before? Count packs from the exact amount or the rounded one? *Blocks:* US-28, US-31. (With Anand.)
-  Answer:
+  Answer: Decision (Rik, PM, 2026-12-29): default, to review: round half up to one decimal, after merging; count packs from the exact amount. Anand decides where the rule lives. INV-32.
 - **U-V3 — Edits after voting closed, or to a chosen meal.** INV-17 covers only a proposed meal while voting is open. Do the votes stay if the planner removes or moves a meal later? *Blocks:* US-21.
-  Answer:
+  Answer: Decision (Rik, PM, 2026-12-29): default, to review: votes freeze when the window closes; removing a meal discards its votes; moving keeps them. INV-35.
 - **U-V5 — Suggestions.** Does an approved suggestion become proposed or chosen? Who picks its slot (INV-28): the suggester or the planner? Can the planner approve after the window closed? *Blocks:* US-22, US-23.
-  Answer:
+  Answer: Decision (Rik, PM, 2026-12-29): default, to review: an approved suggestion becomes proposed; the planner picks the slot; the planner may approve after the window closed. INV-36.
 - **S1 — After the link ends, is the plan still "shared"?** The plan has no way back from shared. *Blocks:* the plan lifecycle.
-  Answer:
+  Answer: Decision (Rik, PM, 2026-12-29): default, to review: the plan stays "shared" after the link ends. INV-37.
 - **S2 — Can a chosen meal go back to proposed?** INV-24 closes voting on a decision, so an undo would need the window to reopen or stay shut.
-  Answer:
+  Answer: Decision (Rik, PM, 2026-12-29): default, to review: a chosen meal does not go back to proposed; remove it and add it again. INV-37.
 
 **Low**
 
 - **U-V6 — Exact boundaries.** A vote at exactly 19:00:00 when the window opened at 18:00, and a link opened exactly 7 days after it was created. *Blocks:* tests for US-14, US-17, US-24. (The Developer can propose, you confirm.)
-  Answer:
+  Answer: Decision (Rik, PM, 2026-12-29): default, to review: a vote at exactly the closing time is refused; a link works up to, not including, 7 days. INV-3, INV-37.
 - **U-V7 — Order of tied meals on screen.** (With UX.) *Blocks:* US-19.
-  Answer:
+  Answer: Decision (Rik, PM, 2026-12-29): default, to review: tied meals show in the order they were proposed. INV-37.
 - **U-V8 and S4 — Can the same plan be shared again** after its link expired or was turned off, with a new link and a new window? INV-3 says "one window for the whole plan". *Blocks:* US-14, US-24.
-  Answer:
+  Answer: Decision (Rik, PM, 2026-12-29): default, to review: yes, the plan can be shared again with a new link and a new vote window. INV-3, INV-37.
 - **S5 — PRD wording.** The shared-nouns table says the link is "closed after the vote window". INV-16 and the design say the window and the link are separate things (one hour, 7 days). Align the table?
-  Answer:
+  Answer: Decision (Rik, PM, 2026-12-29): done: the shared-nouns table now separates the 7-day link from the one-hour window.
 - **S6 — Does a moved meal keep its slot?** US-10 only mentions days. Can a move change the slot?
-  Answer:
+  Answer: Decision (Rik, PM, 2026-12-29): default, to review: a move may change the day and the slot; INV-23 still applies. INV-37.
 
 ## Product Owner (Suresh)
 
