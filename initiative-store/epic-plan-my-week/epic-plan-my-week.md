@@ -68,12 +68,13 @@ The targets are proposed product validation targets for a fictional case, not cu
 - **REQ-15 — Move a meal (R4, BR6):** WHEN the customer moves a planned meal to another date, the planner shall change that meal's date only.
 - **REQ-16 — Remove a meal (R4, BR6):** WHEN the customer removes a planned meal, the planner shall delete that meal only.
 - **REQ-17 — Invalid move (R4, BR1):** IF the chosen new date is invalid, THEN the planner shall leave the meal on its saved date and tell the customer why.
+- **REQ-19 — Recipe photos (PO decision 2026-12-29):** WHEN the planner shows a recipe on a card, in a list or in its details, the planner shall show that recipe's photo, and IF no photo is available or it fails to load, THEN the planner shall show the photo-fallback tile with the recipe's category and name instead. Photo files are kept outside the catalogue (INV-2).
 
 ## Story Coverage Matrix
 
 | Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants | OKRs Moved |
 | --- | --- | --- | --- | --- |
-| **S1** | Plan a meal and find it again | REQ-01 to REQ-14 | INV-1 to INV-6 | OKR-1, OKR-2 |
+| **S1** | Plan a meal and find it again | REQ-01 to REQ-14, REQ-19 | INV-1 to INV-6 | OKR-1, OKR-2 |
 | **S2** | Change my mind | REQ-15 to REQ-17 | INV-1 to INV-6 | none |
 
 ## Done when
@@ -109,6 +110,6 @@ The targets are proposed product validation targets for a fictional case, not cu
 - Open question: KR3 (OKR-3) has no owning story. Owner: Sofia. Parked: it needs a two-week pilot outside the exercise.
 - Assumption: a locked-down work laptop may block installs, so design and architecture prefer a solution needing none (brief, working assumptions).
 - Design: UX design exists for both stories (Sally, 2026-12-29). Builders follow `EXPERIENCE.md` and `DESIGN.md` in the design folder. Architecture design (Winston) does not exist yet.
-- Decision: 2026-12-29 — recipe photos are included in the design (UX team decision, Sofia informed). The catalogue has no image field; where the photo files come from and whether Xtra may use them are open. REQ-03 and REQ-14 do not mention photos yet; Sofia to decide whether to add a requirement.
+- Decision: 2026-12-29 — recipe photos are included in the design (UX team decision, Sofia informed). The catalogue has no image field; where the photo files come from and whether Xtra may use them are open. PO decision 2026-12-29: photos are in scope for story 1 and are covered by REQ-19 (REQ-15 to REQ-17 are move, remove and invalid move; REQ-18 is the proposed confirm-and-undo). Still open: where the photo files come from and whether Xtra may use them (OQ-6); until answered the photo-fallback tile is shown.
 - Decision: 2026-12-29 — the product is a native app for iOS and Android, built with React Native. There is no web or installable-PWA version (UX team decision, Sofia informed). Some wording in the brief and tickets assumes a browser (REQ-12 "browser or app", "same address", "normal window", a locked-down laptop). Sofia to align the wording and say how the team will run the app.
 - Decision: 2026-12-29 — removing a meal asks for confirmation and then offers Undo for a few seconds (UX team decision, Sofia informed). Not yet written as a requirement.
