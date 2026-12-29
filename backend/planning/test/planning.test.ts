@@ -15,6 +15,7 @@ const RISOTTO: NewMeal = {
   plannerId: "planner-1",
   week: "2027-W01",
   date: "2027-01-05",
+  slot: "dinner",
   recipeId: "urn:xtra:mealplanner:fixture:libelle-lekker-1991",
   state: "chosen",
 };
@@ -44,7 +45,7 @@ test("a saved meal is still on its date after a restart of the service", async (
   after.close();
 
   expect(response.json()).toEqual([
-    { id: saved.id, date: "2027-01-05", recipeId: RISOTTO.recipeId, state: "chosen" },
+    { id: saved.id, date: "2027-01-05", slot: "dinner", recipeId: RISOTTO.recipeId, state: "chosen" },
   ]);
 });
 
@@ -56,7 +57,7 @@ test("a stored meal holds only the recipe reference and no recipe content", () =
   const database = new DatabaseSync(file);
   const row = database.prepare("SELECT * FROM planned_meal").get();
   database.close();
-  expect(Object.keys(row ?? {}).sort()).toEqual(["date", "id", "plan_id", "recipe_id", "sequence", "state"]);
+  expect(Object.keys(row ?? {}).sort()).toEqual(["date", "id", "plan_id", "recipe_id", "sequence", "slot", "state"]);
   expect(row?.recipe_id).toBe(RISOTTO.recipeId);
 });
 
@@ -117,7 +118,7 @@ test("the user gets a plain message when the database cannot be read during a sa
   const response = await planning.inject({
     method: "PUT",
     url: `/planners/planner-1/weeks/2027-W01/meals/${RISOTTO.id}`,
-    payload: { date: RISOTTO.date, recipeId: RISOTTO.recipeId },
+    payload: { date: RISOTTO.date, slot: RISOTTO.slot, recipeId: RISOTTO.recipeId },
   });
   expect(response.statusCode).toBe(500);
   expect(response.json()).toEqual({
@@ -138,7 +139,7 @@ test("a save succeeds when the same save finished while the catalogue failed", a
   const response = await buildPlanning(store, { recipesUrl, timeoutMs: 1000 }).inject({
     method: "PUT",
     url: `/planners/planner-1/weeks/2027-W01/meals/${RISOTTO.id}`,
-    payload: { date: RISOTTO.date, recipeId: RISOTTO.recipeId },
+    payload: { date: RISOTTO.date, slot: RISOTTO.slot, recipeId: RISOTTO.recipeId },
   });
   catalogue.closeAllConnections();
   catalogue.close();
@@ -146,4 +147,20 @@ test("a save succeeds when the same save finished while the catalogue failed", a
 
   expect(response.statusCode).toBe(200);
   expect(response.json<{ id: string }>().id).toBe(RISOTTO.id);
+});
+
+test("a database file from before the meal slots is refused and stays as it is", () => {
+  new PlanStore(file).close();
+  const old = new DatabaseSync(file);
+  old.exec("ALTER TABLE planned_meal RENAME TO planned_meal_with_slots");
+  old.exec("CREATE TABLE planned_meal (id TEXT, plan_id TEXT, date TEXT, recipe_id TEXT, state TEXT)");
+  old.exec("INSERT INTO planned_meal VALUES ('meal-1', 'plan-1', '2027-01-05', 'recipe-1', 'chosen')");
+  old.close();
+
+  expect(() => new PlanStore(file)).toThrow(`The database file ${file} is from an older version`);
+
+  const after = new DatabaseSync(file);
+  const meals = after.prepare("SELECT id FROM planned_meal").all();
+  after.close();
+  expect(meals).toHaveLength(1);
 });

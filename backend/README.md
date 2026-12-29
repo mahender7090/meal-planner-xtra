@@ -10,14 +10,14 @@ Press Ctrl+C to stop.
 
 | Call | What it does |
 |---|---|
-| `GET /api/weeks/2027-W01` | Shows the seven days of a week with the planned meals |
+| `GET /api/weeks/2027-W01` | Shows the seven days of a week, with the meals at breakfast, lunch and dinner |
 | `GET /api/recipes` | Lists the recipes with their name and category |
-| `PUT /api/weeks/2027-W01/meals/{id}` | Adds a meal to a day |
+| `PUT /api/weeks/2027-W01/meals/{id}` | Adds a meal to a slot of a day |
 
-To add a meal, the user app makes a new id (a UUID in lower case) and sends a date and a recipe. If the user presses Save again, the user app sends the same id, and the plan keeps one meal. This example adds the risotto to Tuesday 5 January:
+To add a meal, the user app makes a new id (a UUID in lower case) and sends a date, a slot (`breakfast`, `lunch` or `dinner`) and a recipe. If the user presses Save again, the user app sends the same id, and the plan keeps one meal. This example adds the risotto to dinner on Tuesday 5 January:
 
 ```bash
-curl -X PUT http://127.0.0.1:3000/api/weeks/2027-W01/meals/$(uuidgen | tr A-Z a-z) -H 'content-type: application/json' -d '{"date":"2027-01-05","recipeId":"urn:xtra:mealplanner:fixture:libelle-lekker-1991"}'
+curl -X PUT http://127.0.0.1:3000/api/weeks/2027-W01/meals/$(uuidgen | tr A-Z a-z) -H 'content-type: application/json' -d '{"date":"2027-01-05","slot":"dinner","recipeId":"urn:xtra:mealplanner:fixture:libelle-lekker-1991"}'
 ```
 
 | Command | What it does |
@@ -32,3 +32,5 @@ curl -X PUT http://127.0.0.1:3000/api/weeks/2027-W01/meals/$(uuidgen | tr A-Z a-
 | Mocks | `backend/mocks/` | 3002 | Stands in for the identity service and the recipe catalogue |
 
 `backend/shared/` holds the week calculation and the types that all programs use.
+
+If the program says that the database file is from an older version, delete that file and start again. That file has no meal slots, so the new version cannot use it. The planned meals in it are lost.

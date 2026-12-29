@@ -8,7 +8,7 @@ import {
   type PlannedMeal,
 } from "@meal-planner/shared";
 import { InvalidMealError, readNewMeal } from "./meal-input.ts";
-import { MealIdConflictError, type PlanStore } from "./store.ts";
+import { DuplicateMealError, MealIdConflictError, type PlanStore } from "./store.ts";
 
 /** The address of the recipe catalogue and the longest time to wait for it. */
 export interface PlanningSettings {
@@ -31,7 +31,7 @@ export function buildPlanning(store: PlanStore, settings: PlanningSettings, logg
     if (error instanceof InvalidWeekError || error instanceof InvalidMealError) {
       return reply.code(400).send({ message: error.message });
     }
-    if (error instanceof MealIdConflictError) {
+    if (error instanceof MealIdConflictError || error instanceof DuplicateMealError) {
       return reply.code(409).send({ message: error.message });
     }
     if (error instanceof ServiceUnavailableError) {
@@ -90,7 +90,7 @@ export function buildPlanning(store: PlanStore, settings: PlanningSettings, logg
       try {
         return store.saveMeal(meal);
       } catch (error) {
-        if (error instanceof MealIdConflictError) {
+        if (error instanceof MealIdConflictError || error instanceof DuplicateMealError) {
           throw error;
         }
         request.log.error(error);

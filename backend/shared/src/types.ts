@@ -4,11 +4,18 @@
  */
 export type MealState = "suggested" | "proposed" | "chosen";
 
+/** The three meal slots of a day, in the order in which the week view shows them. */
+export const MEAL_SLOTS = ["breakfast", "lunch", "dinner"] as const;
+
+/** The part of the day for which a meal is planned. */
+export type MealSlot = (typeof MEAL_SLOTS)[number];
+
 /** A decision to cook one recipe on one date. It points to the recipe and holds no recipe content. */
 export interface PlannedMeal {
   id: string;
   /** Calendar date in the form YYYY-MM-DD. */
   date: string;
+  slot: MealSlot;
   /** The @id of the recipe in the recipe catalogue. */
   recipeId: string;
   state: MealState;
@@ -23,10 +30,16 @@ export interface WeekViewMeal {
   state: MealState;
 }
 
-/** One day of the week view. A day without planned meals has an empty list. */
+/** One meal slot of a day. A slot without planned meals has an empty list. */
+export interface WeekViewSlot {
+  slot: MealSlot;
+  meals: WeekViewMeal[];
+}
+
+/** One day of the week view. It always has the three slots: breakfast, lunch and dinner. */
 export interface WeekViewDay {
   date: string;
-  meals: WeekViewMeal[];
+  slots: WeekViewSlot[];
 }
 
 /** The seven days of one week, Monday to Sunday. */

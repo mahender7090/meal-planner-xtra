@@ -108,12 +108,12 @@ export function buildBff(settings: BffSettings, logger = false): FastifyInstance
     const { week, mealId } = request.params;
     const options = { correlationId: request.id, timeoutMs: settings.timeoutMs };
     const planner = await plannerAddress(settings, options);
-    // Only these two fields go to the planning service, so the client cannot set a planner or a state.
-    const { date, recipeId } = (request.body ?? {}) as { date?: unknown; recipeId?: unknown };
+    // Only these three fields go to the planning service, so the client cannot set a planner or a state.
+    const { date, slot, recipeId } = (request.body ?? {}) as { date?: unknown; slot?: unknown; recipeId?: unknown };
     let answer: ServiceAnswer;
     try {
       const url = `${planner}/weeks/${encodeURIComponent(week)}/meals/${encodeURIComponent(mealId)}`;
-      answer = await callService("PUT", url, options, { date, recipeId });
+      answer = await callService("PUT", url, options, { date, slot, recipeId });
     } catch (error) {
       request.log.error(error);
       return reply.code(503).send({
