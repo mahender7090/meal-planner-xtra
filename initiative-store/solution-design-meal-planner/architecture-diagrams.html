@@ -82,7 +82,7 @@
   BH -. events .-> IS
 
   subgraph EX["Exercise data, served by mocks"]
-    MID["Identity mock<br/>one simulated User"]
+    MID["Identity mock<br/>two simulated Users"]
     MREC["Recipe mock<br/>11 JSON-LD recipes, read-only"]
     MPRO["Product mock<br/>covers the 11 recipes"]
     MBAS["Basket mock<br/>records product lines"]
@@ -103,6 +103,7 @@
   subgraph E02["E02 Share and vote · CAP-2"]
     C7 --> C8 --> C9 --> C10
     C9 --> C11
+    C5
   end
   subgraph E03["E03 Productise · CAP-3"]
     C13 --> C14 --> C15
@@ -112,9 +113,10 @@
     C17
     C19
   end
-  C18["C18 Record insight events (all epics)"]
-  C20["C20 Insights dashboard (exercise)"]
+  C18["C18 Record insight events (optional)"]
+  C20["C20 Insights dashboard (optional)"]
   C18 --> C20
+  C4 --> C5
   C4 --> C7
   C11 --> C12
   C4 --> C13
