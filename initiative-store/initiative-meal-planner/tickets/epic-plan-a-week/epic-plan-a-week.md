@@ -80,4 +80,5 @@ Binding from the initiative: INV-1 reference never copy, INV-2 catalogue read-on
 
 ## Notes
 
-- Decision: 2026-12-29 (PO-Prasad) Sally (UX) checks the screens for this epic in a fresh chat (`ux-epic`) before story 2 is detailed. Winston (architecture) is not requested.
+- Decision: 2026-12-29 (PO-Prasad) Sally (UX) checks the screens for this epic in a fresh chat (`ux-epic`) before story 2 is detailed. Winston (architecture) was first not requested; this is superseded by the next note.
+- Decision: 2026-12-29 (PO-Prasad) Architecture for this epic is in place: [arch-epic-plan-a-week](arch-epic-plan-a-week/arch-epic-plan-a-week.md), under the initiative's [architecture spine](../../arch-spine-meal-planner/arch-spine-meal-planner.md). It settles the GraphQL and backend contracts, the SQLite `planned_meal` table and the validation order for add. Story 2's repeat prompt and snack limit use the contract fields that story 1 already carries. Builders follow these documents instead of choosing storage themselves.

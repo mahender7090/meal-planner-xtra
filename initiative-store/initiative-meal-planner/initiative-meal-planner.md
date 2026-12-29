@@ -90,6 +90,7 @@ These are proposed validation targets for the fictional case, not current Xtra r
 - Decision: 2026-12-29 (PO-Prasad) A day holds at most 3 snacks.
 - Decision: 2026-12-29 (PO-Prasad) The customer must choose a slot for every planned meal.
 - Decision: 2026-12-29 (PO-Prasad) Removing a planned meal asks the customer to confirm first.
-- Decision: 2026-12-29 (PO-Prasad) Sally (UX) checks the screens in a fresh chat before the remaining stories are detailed. No architecture companion is requested; the builder chooses storage within the requirements.
+- Decision: 2026-12-29 (PO-Prasad) Sally (UX) checks the screens in a fresh chat before the remaining stories are detailed. An architecture spine now exists (see the next note), which supersedes the earlier "no architecture companion; the builder chooses storage" decision.
+- Decision: 2026-12-29 (PO-Prasad) Architecture (Winston) is in place: [arch-spine-meal-planner](arch-spine-meal-planner/arch-spine-meal-planner.md). Stack: GraphQL BFF on Node.js, TypeScript and Fastify in `bff/`, Node.js backend in `backend/`, React Native with Expo in `mobile-app/`. Storage is SQLite through Node's built-in `node:sqlite`, settled by the spine (AD-6), so the builder no longer chooses it. The backend reads the catalogue directly from `initiative-store/exercise/data/recipes/`. The demo runs in a browser and on a phone with Expo Go.
 - Decision: 2026-12-29 (PO-Prasad) Moving a planned meal triggers the same-day repeat prompt and the 3-snack limit, like adding one.
 - Parked: KR3 needs a two-week pilot that the exercise does not build; no instrumentation owner. E02 owns OKR-3 on paper only.

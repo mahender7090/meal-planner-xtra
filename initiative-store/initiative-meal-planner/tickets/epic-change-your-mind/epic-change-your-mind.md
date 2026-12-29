@@ -70,3 +70,5 @@ Binding from the initiative: INV-2 catalogue read-only, INV-3 valid recipe only,
 ## Notes
 
 - Decision: 2026-12-29 (PO-Prasad) Moving a planned meal triggers the same-day repeat prompt and the 3-snack limit. Sally (UX) checks the screens in a fresh chat before the story is detailed.
+- Decision: 2026-12-29 (PO-Prasad) Architecture for this epic is in place: [arch-epic-change-your-mind](arch-epic-change-your-mind/arch-epic-change-your-mind.md), under the initiative's [architecture spine](../../arch-spine-meal-planner/arch-spine-meal-planner.md). It adds move, remove and restore calls, reuses the add rules for moves, and needs no new table.
+- Open: Sally's UX notes say this epic has no Undo requirement. The PO must add one (suggested E02-REQ-09) and decide whether Undo of a removal still respects the 3-snack limit. The design suggests: yes, and if blocked the meal stays removed.
