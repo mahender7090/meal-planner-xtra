@@ -14,7 +14,7 @@ Meal Planner exercise, built with the BMad Method. Single (mono) repo. You do no
 
 Your facilitator has already installed the tools and set your access key. Do these steps in order. You only need this README.
 
-1. **Download the project.** Press the Windows key, type `cmd`, press Enter, then run these two commands:
+1. **Download the project.** Press the Windows key, type `cmd`, press Enter, then run these two commands :
 
    ```
    cd %USERPROFILE%
