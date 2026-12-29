@@ -23,8 +23,8 @@ Single-surface React Native phone app (iOS and Android). One simulated customer,
 
 | Surface | Reached from | Purpose | Covers |
 |---|---|---|---|
-| Week | App open | Seven days of one ISO week, the selected day's meals | E01-REQ-01, 02, 03 |
-| Recipe list | "Choose recipe" or "Add another meal" | All 11 catalogue recipes by name | E01-REQ-04 |
+| Week | App open | Seven days of one ISO week, each with its planned meals under it | E01-REQ-01, 02, 03 |
+| Recipe list | "+ Add meal" on a day | All 11 catalogue recipes by name | E01-REQ-04 |
 | Day sheet | Tap a recipe | Choose the day and save | E01-REQ-05 to 11 |
 | Recipe details | Tap a meal card | Read the recipe | E01-REQ-13, 14, 15 |
 | Actions sheet | "⋯" on Recipe details | Move or Remove | E02-REQ-01, 05 |
@@ -39,8 +39,8 @@ No bottom tab bar: shopping, lists and profile are out of scope. Sheets stack on
 
 ### Plan a meal (the customer opens the app on Wednesday 6 January)
 
-1. The Week screen opens on 4 – 10 January with Wednesday selected. Wednesday is empty. (E01-REQ-01, 03)
-2. The customer taps Tuesday 5. The day's meals show. The customer taps "Add another meal". (E01-REQ-06)
+1. The Week screen opens on 4 – 10 January. All seven days are listed, each with its meals under it; Wednesday is selected and empty. (E01-REQ-01, 03)
+2. The customer taps the Tu tile. The list scrolls to Tuesday 5, which already holds a meal. The customer taps "+ Add meal" in that day's heading. (E01-REQ-06)
 3. The Recipe list opens, headed "For Tuesday 5 January". The customer taps *Pompoenrisotto met pecorino*. (E01-REQ-04)
 4. The Day sheet opens with Tuesday 5 chosen. The customer taps "Add to Tuesday 5 January".
 5. The sheet closes. A short notice says "Added to Tuesday 5 January." The Week screen shows the meal on Tuesday and a dot under Tu. (E01-REQ-05)
@@ -52,7 +52,7 @@ Recovery: already planned, save failed and outside-the-week branches are in [Sta
 ### Find the plan again (OKR-2)
 
 1. After a full restart the app opens on the current week. (E01-REQ-12)
-2. The customer taps the day in question. The meals appear. Dots under the days show which days hold meals.
+2. Every day already lists its meals. Dots under the day tiles show which days hold meals, and a tap on a tile jumps to that day.
 
 ### Read the recipe
 
@@ -77,8 +77,8 @@ Recovery: already planned, save failed and outside-the-week branches are in [Sta
 | State | Surface | Treatment |
 |---|---|---|
 | Loading | Week | Title and the week label show. Body says "Loading your plan…". The empty-day message never shows before the plan has loaded. |
-| Empty day | Week | Icon, "Nothing planned for *Wednesday 6 January*", primary button "Choose recipe". (E01-REQ-03) |
-| Day with meals | Week | Meal cards, then a secondary button "Add another meal". |
+| Empty day | Week, inside that day | The text "Nothing planned". The day heading keeps its "+ Add meal" button. (E01-REQ-03) |
+| Day with meals | Week, inside that day | Meal cards under the heading. The heading keeps its "+ Add meal" button. (E01-REQ-01) |
 | Already planned | Day sheet, Move sheet | Warning message at the top of the sheet: "*Recipe* is already planned for *Tuesday 5 January*." Sheet stays open. Nothing saved or moved. Covers a double Save. (E01-REQ-08, E02-REQ-04) |
 | Save failed (add) | Day sheet | Error message: "Couldn't save. Your plan has not changed." Primary button changes to "Try again". The meal does not show on the Week screen. (E01-REQ-11) |
 | Change failed (move, remove) | Move sheet, Remove sheet | Error message: "Couldn't save the change. Your plan is as it was." Primary button "Try again". (E02-REQ-07) |
@@ -97,7 +97,9 @@ Message rules: show a message inside the sheet where the action happened. Keep i
 | Component | Use | Behaviour |
 |---|---|---|
 | Week label with arrows | Week | "‹" and "›" step one ISO week. The label reads "Week 2027-W01 · 4 – 10 Jan 2027". After stepping, the selected day is today when today is in that week, else Monday. Demo week is reachable by stepping; never hard-code it. (E01-REQ-02) |
-| Day tile | Week | Seven tiles Mo to Su, always Monday to Sunday. Tap selects. Selected tile is tinted. Today's date is underlined and the heading adds a "Today" badge. A dot under the date means one or more meals. Spoken label: "*Tuesday 5 January*, 2 planned". |
+| Day tile | Week | Seven tiles Mo to Su, always Monday to Sunday. Tap selects the day and scrolls the list to it. Scrolling the list moves the selection: the day whose heading is nearest the top of the list is the selected tile, and at the end of the list Sunday is selected. A tile tap does not get overridden while its scroll animation runs. Selected tile is tinted. Today's date is underlined and the heading adds a "Today" badge. A dot under the date means one or more meals. Spoken label: "*Tuesday 5 January*, 2 planned". |
+| Add-meal button | Week, in every day heading | Text button "+ Add meal", accent colour, at least 48 by 48 points. Same on empty and filled days. Opens the Recipe list for that day. Spoken label: "Add a meal on *Tuesday 5 January*". |
+| Day section | Week | One section per day of the week, in order, each with a day heading (with the add-meal button) and its meal cards. The selected day is highlighted. Opening, stepping a week or saving scrolls to the selected day. (E01-REQ-01) |
 | Meal card | Week | Recipe name (Dutch), then category and yield as written. Tap opens Recipe details. |
 | Recipe row | Recipe list | Name, category and yield. Tap opens the Day sheet. List is not searchable (11 items). Shows only catalogue recipes; the pending bûche is never listed. |
 | Day chips | Day sheet, Move sheet | Radio group of seven days. Exactly one chosen. The primary button names the chosen day. |
@@ -112,8 +114,8 @@ Message rules: show a message inside the sheet where the action happened. Keep i
 |---|---|
 | "Pompoenrisotto met pecorino is already planned for Tuesday 5 January." | "Duplicate entry." |
 | "Couldn't save. Your plan has not changed." | "Error 500." |
-| "Nothing planned for Wednesday 6 January" | "No data" |
-| "Choose recipe" | "Submit" |
+| "Nothing planned" | "No data" |
+| "+ Add meal" | "Submit" |
 | Name the day in full. Use short, complete sentences. | Exclamation marks, emoji, jokes. |
 
 Dates read "Tuesday 5 January" in sentences and "Tue 5" or "Tu 5" in tiles. Week label uses ISO year-week. Recipe content is never translated or reworded.

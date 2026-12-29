@@ -42,8 +42,8 @@ Covers epic [E01 plan meals on a week](../epic-plan-meals-on-a-week.md) (stories
 
 | Surface | Reached from | Purpose | Covers |
 |---|---|---|---|
-| Week | App open | Week strip and the selected day's meals | E01-REQ-01, 02, 03 |
-| Recipe list | Choose recipe, Add another meal | Browse 11 recipes | E01-REQ-04 |
+| Week | App open | Day strip for navigation; all seven days listed with their meals under each | E01-REQ-01, 02, 03 |
+| Recipe list | "+ Add meal" on a day | Browse 11 recipes | E01-REQ-04 |
 | Day sheet | Tap a recipe | Choose the day, save | E01-REQ-05 to 11 |
 | Recipe details | Tap a meal | Read the recipe | E01-REQ-13 to 15 |
 | Actions, Move, Remove sheets | "⋯" on Recipe details | Change a plan | E02-REQ-01 to 07 |
@@ -76,7 +76,7 @@ The exact wording for UX-1 (already planned, save failed, outside the week) and 
 | Outside the week | "*Sunday 3 January* is not in this week (*4 – 10 Jan*). Pick a day from this week." |
 | Recipe not in catalogue | "That recipe is not in the catalogue." |
 | Recipe not found | "We can't find this recipe any more. It is still on your plan." |
-| Empty day | "Nothing planned for *Wednesday 6 January*" |
+| Empty day | "Nothing planned" |
 
 Placement: inside the sheet, above the choices, where the action happened. Accessibility defaults (48-point targets, 4.5:1 contrast, spoken day labels, large text, reduced motion) are in [EXPERIENCE.md](EXPERIENCE.md#accessibility).
 
