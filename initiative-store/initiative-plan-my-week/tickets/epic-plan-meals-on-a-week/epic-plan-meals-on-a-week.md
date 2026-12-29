@@ -86,7 +86,7 @@ Binding from the initiative: INV-1, INV-2, INV-3, INV-4, INV-5, INV-7, INV-8 (se
 ## Notes
 
 - Decision: 2026-12-29 — UX and architecture questions go to Sally and Winston through `open-questions-by-role.md` and are answered when they start their work; the user chose not to hold story slicing for them.
-- Assumption: E01-REQ-15 (recipe not found when opening a planned meal) is a failure path the brief does not state; the planner tells the customer and leaves the meal unchanged. Confirm or cut.
+- Decision: 2026-12-29 — keep E01-REQ-15: when a planned meal's recipe cannot be found in the catalogue, the planner tells the customer and leaves the meal unchanged. The brief does not state it; the user added it.
 - Open question: Wording and placement of the already-planned message and the save-failure message. Owner: Sally or the team.
 - Open question: UI and local storage approach, undecided; the team settles it in design and architecture (Winston), since persistence across restart and the catalogue lookup shape the first story.
 - Decision: 2026-12-29 — story 1 is not a bare tracer. It includes several meals per day, the duplicate rule and message (INV-8), the same recipe on different dates (INV-4), and invalid or failed saves (INV-2, INV-5), besides one recipe on one date saved, reloaded and opened. Answers PO-2.
