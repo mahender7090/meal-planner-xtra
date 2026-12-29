@@ -1,6 +1,6 @@
 # DESIGN: visual system of the meal planner (v4)
 
-Source of truth for the look of the user app. Applies to [prototype-v4.html](prototype-v4.html). Behaviour, states and wording are in [UX-SOLUTIONS.md](UX-SOLUTIONS.md), which also gives the reasoning behind the choices.
+Source of truth for the look of the user app. Applies to [prototype-v5.html](prototype-v5.html) (v4 is kept as the previous version). Behaviour, states and wording are in [UX-SOLUTIONS.md](UX-SOLUTIONS.md), which also gives the reasoning behind the choices.
 
 **Status of the values.** The look follows the Xtra app reference (`meal-slots-prototype-v2.html`). The colours were estimated from that screenshot; no official Xtra token set was supplied. The primary teal was darkened for contrast (see Colour). No Xtra logo is used. Treat every value below as a token to swap when brand tokens arrive.
 
@@ -97,6 +97,10 @@ Names match the class names in the prototype so developers can map them.
 | Empty state | `.empty` | Illustration, title, one sentence, one button. Variants: empty week, empty day, no recipes. |
 | Skeleton | `.skel` | Grey shimmer blocks while loading; no shimmer if reduced motion is on. |
 | Toast | `.toast` | Dark pill with a short confirmation. Also read through a polite live region. |
+| Sheet actions | `.sheet-actions`, `.btnrow` | Fixed footer of a sheet or pane with the actions of that view. Recipe details: **Choose this meal** (primary, only on a proposed meal, with the hint "Other proposed meals on this day stay proposed."), then **Move** (secondary) and **Remove** (danger outline) side by side. |
+| Danger button | `.btn.danger`, `.btn.danger.solid` | Outlined red (`#8a1c14` on white, 8.1:1) for the entry point "Remove"; solid red with white text only on the confirmation button "Remove meal". Never the first or default action. |
+| Move sheet | `movePart()` | Card with the recipe and "Now: Thursday 7 January, dinner"; **New day** (day pills) and **Meal time** (segmented control), both prefilled with the current values; hint "Only this meal moves. Your other meals stay as they are."; Move meal is disabled until something changes. |
+| Remove sheet | `removePart()` | Title "Remove this meal?", card with the meal and where it is, one sentence ("This takes the meal out of your plan. The recipe stays in the catalogue, and your other meals stay as they are."), solid red "Remove meal" and "Keep it". |
 | Tab bar | `.tabs` | Home, Shop, Lists, Profile. Reference chrome only; not part of this slice, hidden from assistive tech in the prototype. |
 | Details | `.facts`, `.fact`, `.ing`, `.steps`, `.source` | Fact tiles (Planned for, Status, Category, Portions), bulleted ingredients, numbered steps, source line "Based on: <url>". Missing parts show "Not provided". |
 
