@@ -9,6 +9,9 @@ okrs: [OKR-1, OKR-2]
 invariants: [INV-1, INV-2, INV-3, INV-4, INV-5, INV-6]
 context:
   - initiative-store/epic-plan-my-week/business-rule-decisions.md
+  - initiative-store/epic-plan-my-week/ux-epic-meal-planner/EXPERIENCE.md
+  - initiative-store/epic-plan-my-week/ux-epic-meal-planner/DESIGN.md
+  - initiative-store/epic-plan-my-week/ux-epic-meal-planner/mockups/meal-planner-xtra.html
   - initiative-store/exercise/data/README.md
 after: []
 refined: false
@@ -49,7 +52,7 @@ The worked examples in the decisions companion are the test data. Moving and rem
 
 - Binding invariants: `INV-1` (details read, not copied), `INV-2` (catalogue untouched), `INV-3` (failed save is not shown as saved), `INV-4` (week and day rules), `INV-5` (language), `INV-6` (no source fetching).
 - Must not change: catalogue files, and the `pending/` record, which stays out of the recipe list.
-- Out: move and remove (next story), images (the catalogue has none).
+- Out: move and remove (next story). Recipe photos are in (decision 2026-12-29); the catalogue has no image field, so the photo files come from outside it.
 
 ## Verification
 
@@ -78,8 +81,12 @@ Verify: With the demo week 2027-W01 reached by stepping weeks, plan Pompoenrisot
 - parent — initiative-store/epic-plan-my-week/epic-plan-my-week.md, section Requirements
 - companion — initiative-store/epic-plan-my-week/business-rule-decisions.md, section Worked examples
 - data — initiative-store/exercise/data/README.md
+- design — initiative-store/epic-plan-my-week/ux-epic-meal-planner/EXPERIENCE.md (Week, Add a meal, Recipe details; states and exact messages for REQ-01 to REQ-14)
+- design — initiative-store/epic-plan-my-week/ux-epic-meal-planner/DESIGN.md (tokens, components, motion)
+- design — initiative-store/epic-plan-my-week/ux-epic-meal-planner/mockups/meal-planner-xtra.html (clickable prototype)
 
 ## Notes
 
-- Assumption: no UX design exists. The builder will choose layout and states unless Sally supplies a design first.
+- Design: build the screens, states and messages as described in `EXPERIENCE.md` and `DESIGN.md` (context above). `EXPERIENCE.md` wins over the prototype if they differ.
+- Decision (UX, 2026-12-29): each recipe shows a photo, but the catalogue has no image field. Photos are decided (2026-12-29). Show the photo-fallback tile described in `EXPERIENCE.md` where no photo is available. Do not change catalogue files.
 - Risk medium: it builds the whole first journey and its storage. Extra check beyond the criteria: run the restart check in a normal, not private, window.
