@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meal Planner: three moods</title>
+<style>
+body{margin:0;padding:24px;font-family:system-ui,sans-serif;background:#eee;color:#222}
+h1{font-size:20px;margin:0 0 4px}p.s{margin:0 0 20px;color:#555}
+.row{display:flex;gap:24px;flex-wrap:wrap}
+.card{width:320px}
+.card h2{font-size:16px;margin:0}.card .r{font-size:13px;color:#555;margin:2px 0 8px}
+.sw{display:flex;gap:4px;margin-bottom:8px}.sw span{flex:1;height:28px;border-radius:4px;font-size:10px;display:flex;align-items:end;padding:2px;box-sizing:border-box}
+.ph{border-radius:24px;border:6px solid #111;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--f);height:560px;display:flex;flex-direction:column}
+.top{padding:14px 16px 8px;background:var(--bg)}
+.top .t{font-size:12px;color:var(--mut)}.top .w{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:18px;font-family:var(--fh)}
+.nav{border:1px solid var(--bd);background:var(--sf);color:var(--ink);border-radius:var(--r);width:44px;height:44px;font-size:16px}
+.days{display:flex;gap:4px;padding:4px 12px 8px}.d{flex:1;text-align:center;font-size:11px;padding:6px 0;border-radius:var(--r);color:var(--mut)}
+.d b{display:block;font-size:15px;color:var(--ink)}.d.on{background:var(--pr);color:#fff}.d.on b{color:#fff}
+.day{padding:0 16px;overflow:hidden;flex:1}
+.day h3{font-size:14px;margin:6px 0;font-family:var(--fh)}
+.slot{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:10px 0 4px}
+.meal{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:12px;font-size:14px;min-height:20px}
+.empty{border:1.5px dashed var(--bd);border-radius:var(--r);padding:12px;font-size:13px;color:var(--mut);min-height:20px}
+.fab{margin:8px 16px 14px;background:var(--pr);color:#fff;border-radius:var(--r);height:48px;display:flex;align-items:center;justify-content:center;font-weight:600}
+.a{--bg:#FBF7F0;--sf:#fff;--ink:#2B2A26;--mut:#7A7568;--bd:#E4DCCB;--pr:#B5482C;--r:12px;--f:Georgia,serif;--fh:Georgia,serif}
+.b{--bg:#F6FAF4;--sf:#fff;--ink:#17301F;--mut:#5C7364;--bd:#D3E3D2;--pr:#2F7D4F;--r:16px;--f:system-ui,sans-serif;--fh:system-ui,sans-serif}
+.c{--bg:#14171C;--sf:#1E232B;--ink:#F2F4F7;--mut:#9AA4B2;--bd:#2D3440;--pr:#E8A33D;--r:8px;--f:system-ui,sans-serif;--fh:system-ui,sans-serif}
+.c .d.on,.c .fab{color:#14171C}.c .d.on b{color:#14171C}
+</style></head><body>
+<h1>Meal Planner: three moods</h1><p class="s">Same week view (Tuesday 5 January 2027, dinner = Pompoenrisotto met pecorino), three different feelings. Pick one, mix, or say "none".</p>
+<div class="row">
+<div class="card"><h2>A. Warm kitchen</h2><div class="r">Cookbook, cosy, a bit editorial. Terracotta on cream, serif headings.</div>
+<div class="sw"><span style="background:#FBF7F0;border:1px solid #ccc">bg</span><span style="background:#2B2A26;color:#fff">ink</span><span style="background:#B5482C;color:#fff">primary</span><span style="background:#E4DCCB">border</span></div>
+<div class="ph a"><div class="top"><div class="t">Week 1 · 4 – 10 Jan 2027</div><div class="w"><button class="nav">‹</button>This week<button class="nav">›</button></div></div>
+<div class="days"><div class="d">Mo<b>4</b></div><div class="d on">Tu<b>5</b></div><div class="d">We<b>6</b></div><div class="d">Th<b>7</b></div><div class="d">Fr<b>8</b></div><div class="d">Sa<b>9</b></div><div class="d">Su<b>10</b></div></div>
+<div class="day"><h3>Tuesday 5 January</h3><div class="slot">Breakfast</div><div class="empty">Nothing planned</div><div class="slot">Lunch</div><div class="empty">Nothing planned</div><div class="slot">Dinner</div><div class="meal">Pompoenrisotto met pecorino</div><div class="slot">Snack</div><div class="empty">Nothing planned</div></div>
+<div class="fab">+ Add a meal</div></div></div>
+
+<div class="card"><h2>B. Fresh market</h2><div class="r">Light, friendly, supermarket-fresh. Green, rounder corners.</div>
+<div class="sw"><span style="background:#F6FAF4;border:1px solid #ccc">bg</span><span style="background:#17301F;color:#fff">ink</span><span style="background:#2F7D4F;color:#fff">primary</span><span style="background:#D3E3D2">border</span></div>
+<div class="ph b"><div class="top"><div class="t">Week 1 · 4 – 10 Jan 2027</div><div class="w"><button class="nav">‹</button>This week<button class="nav">›</button></div></div>
+<div class="days"><div class="d">Mo<b>4</b></div><div class="d on">Tu<b>5</b></div><div class="d">We<b>6</b></div><div class="d">Th<b>7</b></div><div class="d">Fr<b>8</b></div><div class="d">Sa<b>9</b></div><div class="d">Su<b>10</b></div></div>
+<div class="day"><h3>Tuesday 5 January</h3><div class="slot">Breakfast</div><div class="empty">Nothing planned</div><div class="slot">Lunch</div><div class="empty">Nothing planned</div><div class="slot">Dinner</div><div class="meal">Pompoenrisotto met pecorino</div><div class="slot">Snack</div><div class="empty">Nothing planned</div></div>
+<div class="fab">+ Add a meal</div></div></div>
+
+<div class="card"><h2>C. Evening planner</h2><div class="r">Dark, calm, focused. Amber accent, tighter corners.</div>
+<div class="sw"><span style="background:#14171C;color:#fff">bg</span><span style="background:#F2F4F7">ink</span><span style="background:#E8A33D">primary</span><span style="background:#2D3440;color:#fff">border</span></div>
+<div class="ph c"><div class="top"><div class="t">Week 1 · 4 – 10 Jan 2027</div><div class="w"><button class="nav">‹</button>This week<button class="nav">›</button></div></div>
+<div class="days"><div class="d">Mo<b>4</b></div><div class="d on">Tu<b>5</b></div><div class="d">We<b>6</b></div><div class="d">Th<b>7</b></div><div class="d">Fr<b>8</b></div><div class="d">Sa<b>9</b></div><div class="d">Su<b>10</b></div></div>
+<div class="day"><h3>Tuesday 5 January</h3><div class="slot">Breakfast</div><div class="empty">Nothing planned</div><div class="slot">Lunch</div><div class="empty">Nothing planned</div><div class="slot">Dinner</div><div class="meal">Pompoenrisotto met pecorino</div><div class="slot">Snack</div><div class="empty">Nothing planned</div></div>
+<div class="fab">+ Add a meal</div></div></div>
+</div></body></html>

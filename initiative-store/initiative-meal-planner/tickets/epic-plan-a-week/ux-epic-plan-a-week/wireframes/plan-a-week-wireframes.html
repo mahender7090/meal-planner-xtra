@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plan a week: lo-fi wireframes</title>
+<style>
+body{margin:0;padding:24px;font-family:system-ui,sans-serif;background:#f2f2f2;color:#222}
+h1{font-size:20px}.row{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+figure{margin:0;width:260px}figcaption{font-size:13px;margin-top:6px;color:#444}
+.s{width:260px;height:480px;border:2px solid #333;border-radius:14px;background:#fff;padding:10px;box-sizing:border-box;font-size:12px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.b{border:1.5px solid #555;border-radius:6px;padding:8px}.d{border:1.5px dashed #999;border-radius:6px;padding:8px;color:#777}
+.h{display:flex;justify-content:space-between;align-items:center;font-weight:700}.bt{border:1.5px solid #333;border-radius:6px;padding:10px;text-align:center;font-weight:600}.bt.p{background:#333;color:#fff}
+.r{display:flex;gap:6px}.r>*{flex:1}.m{color:#777;font-size:11px;text-transform:uppercase}.err{border:1.5px solid #b00;color:#b00;border-radius:6px;padding:8px}
+.dim{background:rgba(0,0,0,.08);flex:1;margin:-10px;padding:10px;display:flex;align-items:flex-end}.sheet{background:#fff;border:2px solid #333;border-radius:12px;padding:10px;width:100%;display:flex;flex-direction:column;gap:6px}
+</style></head><body><h1>Plan a week and find it again: lo-fi wireframes (mobile)</h1><div class="row">
+
+<figure><div class="s"><div class="h"><span>‹</span><span>This week<br><small>4 – 10 Jan 2027</small></span><span>›</span></div>
+<div class="r"><div class="b">Mo 4</div><div class="b" style="background:#ddd">Tu 5</div><div class="b">We 6</div><div class="b">Th 7</div></div>
+<div class="m">Tuesday 5 Jan</div><div class="d">Breakfast · empty</div><div class="d">Lunch · empty</div><div class="b">Dinner<br>Pompoenrisotto met pecorino</div><div class="d">Snack · empty</div><div style="flex:1"></div><div class="bt p">+ Add a meal</div></div>
+<figcaption>1 · Week view (REQ-01, 02, 03, 07)</figcaption></figure>
+
+<figure><div class="s"><div class="h"><span>✕</span><span>Choose a recipe</span><span></span></div><div class="b">Search recipes</div>
+<div class="b">Camembertkroketjes</div><div class="b">Gevulde nestjes van geitenkaas en zalm</div><div class="b">Groentetaartje met drie kazen…</div><div class="b">Hasselbackaardappelen met…</div><div class="b">Hindestoofpot met vijgen…</div><div class="m">… 11 recipes in total</div></div>
+<figcaption>2 · Browse recipes (REQ-04)</figcaption></figure>
+
+<figure><div class="s"><div class="h"><span>‹</span><span>Plan this meal</span><span></span></div><div class="b">Pompoenrisotto met pecorino</div>
+<div class="m">Day (Mon 4 – Sun 10 Jan)</div><div class="r"><div class="b">Mo</div><div class="b" style="background:#ddd">Tu</div><div class="b">We</div><div class="b">Th</div></div>
+<div class="m">Slot</div><div class="r"><div class="b">Breakfast</div><div class="b">Lunch</div></div><div class="r"><div class="b">Dinner</div><div class="b">Snack</div></div>
+<div style="flex:1"></div><div class="bt p">Add to plan</div></div>
+<figcaption>3 · Pick day and slot (REQ-05, 06, 14)</figcaption></figure>
+
+<figure><div class="s"><div class="h"><span>‹</span><span>Plan this meal</span><span></span></div><div class="b">Pompoenrisotto met pecorino</div><div class="m">Slot</div><div class="r"><div class="b">Breakfast</div><div class="b">Lunch</div></div><div class="r"><div class="b">Dinner</div><div class="b">Snack</div></div>
+<div class="err">Choose a slot: breakfast, lunch, dinner or snack.</div><div style="flex:1"></div><div class="bt p">Add to plan</div></div>
+<figcaption>4 · No slot chosen (REQ-06)</figcaption></figure>
+
+<figure><div class="s"><div class="dim"><div class="sheet"><b>Already planned on Tuesday</b><span>Pompoenrisotto met pecorino is already planned on Tue 5 Jan (dinner). Add it again?</span><div class="bt">Don't add</div><div class="bt p">Add again</div></div></div></div>
+<figcaption>5 · Same recipe, same day (story 2, REQ-08/09)</figcaption></figure>
+
+<figure><div class="s"><div class="h"><span>‹</span><span>Plan this meal</span><span></span></div><div class="b">Marmercake met chocoladeglazuur</div><div class="err">A day holds at most 3 snacks. Choose another day or slot.</div><div style="flex:1"></div><div class="bt p">Add to plan</div></div>
+<figcaption>6 · Snack limit (story 2, REQ-10)</figcaption></figure>
+
+<figure><div class="s"><div class="h"><span>‹</span><span>Pompoenrisotto met pecorino</span><span></span></div><div class="m">Dinner · Tuesday 5 Jan</div><div class="b">Category · Hoofdgerecht<br>Serves · 4 personen</div><div class="b"><b>Ingredients</b><br>• …<br>• …</div><div class="b"><b>Steps</b><br>1. …<br>2. …</div><div class="m">Source: text only</div></div>
+<figcaption>7 · Planned meal details (REQ-12)</figcaption></figure>
+
+<figure><div class="s"><div class="h"><span>‹</span><span>This week</span><span>›</span></div><div class="err">Couldn't save your meal. Your plan hasn't changed. Try again.</div><div class="d">Tuesday dinner · empty</div><div style="flex:1"></div><div class="bt p">+ Add a meal</div></div>
+<figcaption>8 · Save failed (REQ-13)</figcaption></figure>
+</div></body></html>
