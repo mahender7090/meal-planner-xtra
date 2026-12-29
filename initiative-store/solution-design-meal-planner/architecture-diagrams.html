@@ -20,9 +20,6 @@
     subgraph BKT["Basket hand-off"]
       BH[basket-handoff-service]
     end
-    subgraph INS["Insights"]
-      IS[insights-service]
-    end
   end
 
   BFF --> PS
@@ -31,11 +28,6 @@
   BFF --> SC
   BFF --> SH
   BFF --> BH
-  PS -. events .-> IS
-  VS -. events .-> IS
-  SL -. events .-> IS
-  SH -. events .-> IS
-  BH -. events .-> IS
 
   subgraph BEES["Xtra BEES APIs (existing, same team eventually)"]
     BID[Identity]
@@ -49,13 +41,11 @@
   SC --> BREC
   SH --> BPRO
   BH --> BBAS
-</pre><h2>Exercise architecture: all backend data is exercise data (mocks), with the insights dashboard</h2><pre class="mermaid">flowchart TB
+</pre><h2>Exercise architecture: all backend data is exercise data (mocks)</h2><pre class="mermaid">flowchart TB
   User([User]) --> UA["User app"]
   Voter([Voter, link]) --> VP["Voter page"]
-  PMPO([PM / PO]) --> DASH["Insights dashboard<br/>web page, read-only"]
   UA --> BFF
   VP --> BFF
-  DASH --> BFF
   BFF["BFF / API gateway"]
 
   subgraph ARTX["ARTX bounded contexts (same as target)"]
@@ -65,7 +55,6 @@
     SC[scaling-service]
     SH[shopping-list-service]
     BH[basket-handoff-service]
-    IS[insights-service]
   end
 
   BFF --> PS
@@ -74,12 +63,6 @@
   BFF --> SC
   BFF --> SH
   BFF --> BH
-  BFF --> IS
-  PS -. events .-> IS
-  VS -. events .-> IS
-  SL -. events .-> IS
-  SH -. events .-> IS
-  BH -. events .-> IS
 
   subgraph EX["Exercise data, served by mocks"]
     MID["Identity mock<br/>two simulated Users"]
@@ -113,9 +96,6 @@
     C17
     C19
   end
-  C18["C18 Record insight events (optional)"]
-  C20["C20 Insights dashboard (optional)"]
-  C18 --> C20
   C4 --> C5
   C4 --> C7
   C11 --> C12
