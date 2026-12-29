@@ -87,6 +87,6 @@ Verify: With the demo week 2027-W01 reached by stepping weeks, plan Pompoenrisot
 
 ## Notes
 
-- Design: build the screens, states and messages as described in `EXPERIENCE.md` and `DESIGN.md` (context above). `EXPERIENCE.md` wins over the prototype if they differ.
+- Design: the product is a native iOS and Android app (React Native); build the screens, states and messages as described in `EXPERIENCE.md` and `DESIGN.md` (context above). The restart check above says "browser"; for the native app read it as "fully close the app and open it again". `EXPERIENCE.md` wins over the prototype if they differ.
 - Decision (UX, 2026-12-29): each recipe shows a photo, but the catalogue has no image field. Photos are decided (2026-12-29). Show the photo-fallback tile described in `EXPERIENCE.md` where no photo is available. Do not change catalogue files.
 - Risk medium: it builds the whole first journey and its storage. Extra check beyond the criteria: run the restart check in a normal, not private, window.
