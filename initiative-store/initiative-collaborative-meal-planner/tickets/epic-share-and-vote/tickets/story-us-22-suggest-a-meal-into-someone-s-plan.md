@@ -6,7 +6,7 @@ title: "US-22 Suggest a meal into someone's plan"
 parent: "epic-share-and-vote"
 covers: ["REQ-11.1", "REQ-11.2"]
 okrs: []
-invariants: ["INV-15"]
+invariants: ["INV-15", "INV-36"]
 context: ["initiative-store/initiative-collaborative-meal-planner/prd-collaborative-meal-planner/prd-collaborative-meal-planner.md", "initiative-store/initiative-collaborative-meal-planner/Meal Planner - Business Requirements Traceability.xlsx"]
 after: [1]
 assignee: ""
@@ -30,6 +30,7 @@ As Xtra app user (not the planner), I want to suggest a meal into someone else's
 
 - Binding invariants: `INV-15` (Suggestions)
 - Must not change: the catalogue recipes, and any behaviour owned by another story in this epic.
+- `INV-36` (Suggestions): an approved suggestion becomes a proposed meal, the planner picks its slot, and may approve after the window closes
 
 ## Verification
 
@@ -49,3 +50,4 @@ Verify: AC-MP-45: A logged-in Xtra user who is not the planner can suggest a cat
 ## Notes
 
 - Decision: approved by the PO (Suresh), 2026-12-29. The requirement IDs are the workbook's REQ numbers, because the epic has no requirement IDs of its own yet.
+- Decision: updated by the PO (Suresh), 2026-12-29, after the PRD gained INV-36. Status and approval unchanged.

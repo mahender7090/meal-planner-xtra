@@ -6,7 +6,7 @@ title: "US-24 Link expiry, switch-off and privacy"
 parent: "epic-share-and-vote"
 covers: ["REQ-12.1", "REQ-12.2", "REQ-12.3"]
 okrs: []
-invariants: ["INV-16"]
+invariants: ["INV-16", "INV-37"]
 context: ["initiative-store/initiative-collaborative-meal-planner/prd-collaborative-meal-planner/prd-collaborative-meal-planner.md", "initiative-store/initiative-collaborative-meal-planner/Meal Planner - Business Requirements Traceability.xlsx"]
 after: [1]
 assignee: ""
@@ -31,6 +31,7 @@ As Xtra app user (planner), I get the share link to be impossible to guess, to e
 
 - Binding invariants: `INV-16` (Link)
 - Must not change: the catalogue recipes, and any behaviour owned by another story in this epic.
+- `INV-37` (Plan lifecycle): a plan stays shared after the link ends, can be shared again with a new link and window, ties show in proposal order, a link works for under 7 days
 
 ## Verification
 
@@ -51,3 +52,4 @@ Verify: AC-MP-48: Links created for two plans show no predictable pattern, and a
 ## Notes
 
 - Decision: approved by the PO (Suresh), 2026-12-29. The requirement IDs are the workbook's REQ numbers, because the epic has no requirement IDs of its own yet.
+- Decision: updated by the PO (Suresh), 2026-12-29, after the PRD gained INV-37. Status and approval unchanged.

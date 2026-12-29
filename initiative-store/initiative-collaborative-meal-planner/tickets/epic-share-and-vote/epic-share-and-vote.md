@@ -5,7 +5,7 @@ title: "Share and vote"
 parent: "initiative-collaborative-meal-planner"
 covers: ["CAP-2"]
 okrs: ["OKR-1"]
-invariants: ["INV-2", "INV-3", "INV-4", "INV-5", "INV-14", "INV-15", "INV-16", "INV-17", "INV-20", "INV-21", "INV-24"]
+invariants: ["INV-2", "INV-3", "INV-4", "INV-5", "INV-14", "INV-15", "INV-16", "INV-17", "INV-20", "INV-21", "INV-24", "INV-31", "INV-35", "INV-36", "INV-37"]
 sources: ["initiative-store/initiative-collaborative-meal-planner/prd-collaborative-meal-planner/prd-collaborative-meal-planner.md", "initiative-store/initiative-collaborative-meal-planner/Meal Planner - Business Requirements Traceability.xlsx"]
 companions: []
 after: ["epic-plan-and-propose"]

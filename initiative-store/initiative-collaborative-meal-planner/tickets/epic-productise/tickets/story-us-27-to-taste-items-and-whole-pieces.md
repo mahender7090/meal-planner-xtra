@@ -6,7 +6,7 @@ title: "US-27 To-taste items and whole pieces"
 parent: "epic-productise"
 covers: ["REQ-14.3", "REQ-14.4"]
 okrs: []
-invariants: ["INV-18", "INV-25"]
+invariants: ["INV-18", "INV-25", "INV-33"]
 context: ["initiative-store/initiative-collaborative-meal-planner/prd-collaborative-meal-planner/prd-collaborative-meal-planner.md", "initiative-store/initiative-collaborative-meal-planner/Meal Planner - Business Requirements Traceability.xlsx"]
 after: [2]
 assignee: ""
@@ -31,6 +31,7 @@ As Xtra app user (planner), I get an ingredient without a quantity to stay 'to t
 - Binding invariants: `INV-18` (Scaling)
 - `INV-25` (Piece yields)
 - Must not change: the catalogue recipes, and any behaviour owned by another story in this epic.
+- `INV-33` (Matching and units): matching and unit-family rules; 'to taste' lines stay on the list, never merge, never go to the basket
 
 ## Verification
 
@@ -51,3 +52,4 @@ Verify: AC-MP-56: An ingredient without a quantity, such as 'peper', stays as 't
 
 - Decision: approved by the PO (Suresh), 2026-12-29. The requirement IDs are the workbook's REQ numbers, because the epic has no requirement IDs of its own yet.
 - Decision: updated by the PO (Suresh), 2026-12-29, after the PM's answers (pm-answers-to-architect-questions.md): Q16 answered: piece yields scale by pieces per person, with the people count as the fallback (INV-25). Status and approval unchanged.
+- Decision: updated by the PO (Suresh), 2026-12-29, after the PRD gained INV-33. Status and approval unchanged. INV-25 was reworded in the PRD: a recipe yielded in pieces without persons is not scaled by the people count; the planner sets batches (default 1). REQ-14.4 and TC-MP-57 still carry the earlier wording and need the PM/QA to confirm which applies.

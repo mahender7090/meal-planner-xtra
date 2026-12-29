@@ -6,7 +6,7 @@ title: "US-29 Match items to mock products"
 parent: "epic-productise"
 covers: ["REQ-15.1", "REQ-15.2", "REQ-15.4"]
 okrs: []
-invariants: ["INV-22", "INV-26"]
+invariants: ["INV-22", "INV-26", "INV-33"]
 context: ["initiative-store/initiative-collaborative-meal-planner/prd-collaborative-meal-planner/prd-collaborative-meal-planner.md", "initiative-store/initiative-collaborative-meal-planner/Meal Planner - Business Requirements Traceability.xlsx"]
 after: [2]
 assignee: ""
@@ -32,6 +32,7 @@ As Xtra app user (planner), I get each list item matched to a product from a moc
 - Binding invariants: `INV-22` (List language)
 - `INV-26` (Merge by product)
 - Must not change: the catalogue recipes, and any behaviour owned by another story in this epic.
+- `INV-33` (Matching and units): matching and unit-family rules; 'to taste' lines stay on the list, never merge, never go to the basket
 
 ## Verification
 
@@ -53,3 +54,4 @@ Verify: AC-MP-60: Each list item whose ingredient name is in the mock product ca
 
 - Decision: approved by the PO (Suresh), 2026-12-29. The requirement IDs are the workbook's REQ numbers, because the epic has no requirement IDs of its own yet.
 - Decision: updated by the PO (Suresh), 2026-12-29, after the PM's answers (pm-answers-to-architect-questions.md): Q14 answered: the mock product catalogue is generated from the 11 recipes (draft in mock-product-catalogue.md); its pack sizes are placeholders until the PM reviews them. Status and approval unchanged.
+- Decision: updated by the PO (Suresh), 2026-12-29, after the PRD gained INV-33. Status and approval unchanged.

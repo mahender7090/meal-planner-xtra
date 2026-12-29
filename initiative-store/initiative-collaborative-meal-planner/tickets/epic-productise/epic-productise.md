@@ -5,7 +5,7 @@ title: "Productise"
 parent: "initiative-collaborative-meal-planner"
 covers: ["CAP-3"]
 okrs: ["OKR-2"]
-invariants: ["INV-6", "INV-18", "INV-22", "INV-26", "INV-25", "INV-29"]
+invariants: ["INV-6", "INV-18", "INV-22", "INV-26", "INV-25", "INV-29", "INV-32", "INV-33", "INV-34"]
 sources: ["initiative-store/initiative-collaborative-meal-planner/prd-collaborative-meal-planner/prd-collaborative-meal-planner.md", "initiative-store/initiative-collaborative-meal-planner/Meal Planner - Business Requirements Traceability.xlsx"]
 companions: []
 after: ["epic-plan-and-propose"]

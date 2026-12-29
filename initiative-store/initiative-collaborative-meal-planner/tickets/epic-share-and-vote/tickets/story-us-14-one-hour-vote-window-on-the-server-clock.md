@@ -6,7 +6,7 @@ title: "US-14 One-hour vote window on the server clock"
 parent: "epic-share-and-vote"
 covers: ["REQ-7.3", "REQ-7.4"]
 okrs: []
-invariants: ["INV-3"]
+invariants: ["INV-3", "INV-37"]
 context: ["initiative-store/initiative-collaborative-meal-planner/prd-collaborative-meal-planner/prd-collaborative-meal-planner.md", "initiative-store/initiative-collaborative-meal-planner/Meal Planner - Business Requirements Traceability.xlsx"]
 after: [1]
 assignee: ""
@@ -30,6 +30,7 @@ As Xtra app user (planner), I get one vote window of one hour to open for the wh
 
 - Binding invariants: `INV-3` (Vote window)
 - Must not change: the catalogue recipes, and any behaviour owned by another story in this epic.
+- `INV-37` (Plan lifecycle): a plan stays shared after the link ends, can be shared again with a new link and window, ties show in proposal order, a link works for under 7 days
 
 ## Verification
 
@@ -49,3 +50,4 @@ Verify: AC-MP-28: When the link is shared, one vote window of one hour opens for
 ## Notes
 
 - Decision: approved by the PO (Suresh), 2026-12-29. The requirement IDs are the workbook's REQ numbers, because the epic has no requirement IDs of its own yet.
+- Decision: updated by the PO (Suresh), 2026-12-29, after the PRD gained INV-37. Status and approval unchanged. INV-3 wording now: window opens when the link is created; a vote at exactly the closing time is refused.
