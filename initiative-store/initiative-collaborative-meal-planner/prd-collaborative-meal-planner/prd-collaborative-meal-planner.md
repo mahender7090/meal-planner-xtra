@@ -9,6 +9,10 @@ updated: "2026-12-29"
 sources:
   - ../../exercise/01-lean-business-case.md
   - ../../exercise/02-scope-and-requirements.md
+  - ../../exercise/03-information-model.md
+  - ../../exercise/04-business-rules.md
+  - ../../exercise/05-customer-journey.md
+  - handoff-to-john-open-questions.md
 ---
 
 # Collaborative Meal Planner
@@ -34,10 +38,10 @@ Built on the Xtra exercise brief ([business case](../../exercise/01-lean-busines
 **What this is.** A meal planner that works alone or together. A user plans meals for a few days or a week. They can share a link so others vote on meals. The planner sees which meals are most popular and decides. They then productise the plan: set how many people will eat, and get a scaled shopping list.
 
 **Who it serves.** Two kinds of person, split by what they may do:
-- **User** (an Xtra app user). Creates plans, adds meals, suggests meals for a day, and productises. Plans alone, or shares the link to get votes and see what is popular.
+- **User** (an Xtra app user). Creates plans, adds meals, and productises. Plans alone, or shares the link to get votes and see what is popular. A user who is not the planner may suggest a meal into someone else's plan; it appears only after the planner approves it.
 - **Voter** (anyone with the link, no account needed). Votes yes or no on meals for a day, and sees everyone's votes. Cannot add or suggest meals, and cannot productise.
 
-**Non-users.** [ASSUMPTION: groups outside a household, such as event or office planning. See OQ-2.]
+**Non-users.** Groups outside a household, such as events or offices (decided, closes OQ-2). In the exercise, one real planner is used and voters are simulated named people the demo can switch to.
 
 ## OKRs
 
@@ -49,7 +53,7 @@ Built on the Xtra exercise brief ([business case](../../exercise/01-lean-busines
 |---|---|---|---|---|---|---|
 | OKR-1 | **Household input.** Share of shared plans with votes from at least 2 people. | 40% | 60% | 80% | Weekly: shared plans with 2 or more distinct voters, divided by shared plans. | E02 |
 | OKR-2 | **Plan to list.** Share of plans with 3 or more meals that are productised. | 30% | 50% | 70% | Weekly: productised plans divided by plans with 3 or more meals. | E03 |
-| OKR-3 | **List to basket.** Share of productised lists sent to the Collect and Go basket. | 20% | 35% | 50% | Weekly: lists handed to the basket divided by productised lists. | E04 |
+| OKR-3 | **List to basket.** Share of productised lists sent to the Collect and Go basket (a stub in the exercise). | 20% | 35% | 50% | Weekly: lists handed to the basket divided by productised lists. | E04 |
 
 **Counter-metric CM-1 — first plan stays fast.** At least 8 of 10 testers schedule three meals on different days within three minutes without help (the brief's KR1). It keeps OKR-1 and OKR-2 honest: new features must not slow the basics. Measured in a first-use task.
 
@@ -60,26 +64,40 @@ Built on the Xtra exercise brief ([business case](../../exercise/01-lean-busines
 **In now**
 - Create a plan for a few days or a week, and add meals to days.
 - Share a link so anyone can vote yes or no, once each, and see all votes.
-- Productise: choose the number of people and get a scaled shopping list, using a mock product catalogue.
-- Hand the list to Xtra's **existing** Collect and Go basket, or keep it as a list for a physical store.
+- Planning basics from the brief (R1 to R5): week view and stepping, saved meals on the right days, recipe details, and move or remove a meal.
+- Productise: choose the number of people and get a scaled shopping list, using a mock product catalogue defined by the PM and matched by ingredient name.
+- Send the list to a **stub** of the Collect and Go basket, or keep it as a list for a physical store. The real basket is not in the exercise files.
 - End-to-end testing of the whole flow, from plan to basket.
 
 **Later**
-- Users suggesting meals into someone else's plan (OQ-1). [ASSUMPTION: later, not in the first release.]
+- The real Collect and Go basket handoff. The exercise uses a stub (E04).
 
-**Never** [ASSUMPTION: the PM has not yet confirmed these]
-- Building a new basket, checkout or payment. The existing basket is reused.
-- Groups outside a household (see OQ-2).
+**Never**
+- Checkout or payment, and a real basket in this exercise.
+- Groups outside a household (events, offices).
 - Real login for voters.
 
 ## Invariants
 
 - **INV-1 — Votes advise:** The planner shall keep the final choice for every meal, whatever the votes are.
-- **INV-2 — One vote each:** The system shall accept one vote per person per recipe and day. Without a login, this is enforced loosely (by name or device).
-- **INV-3 — No votes:** IF nobody votes within the one-hour vote window, THEN the system shall let the planner choose without votes.
+- **INV-2 — One vote each:** The system shall count one vote per person per recipe and day, and a person may change it until the vote window closes. Without a login, this is enforced loosely (by name or device).
+- **INV-3 — Vote window:** The system shall open one vote window of one hour for the whole plan when the link is shared, and shall close it after one hour or when the planner decides, using the server clock.
+- **INV-3a — No votes:** IF nobody votes within the vote window, THEN the system shall let the planner choose without votes.
 - **INV-4 — Votes are visible:** The system shall show every vote to everyone who has the plan link.
 - **INV-5 — Voters only vote:** IF a person without an Xtra account opens the plan link, THEN the system shall allow voting only, and shall not allow adding, suggesting or productising.
 - **INV-6 — Recipes stay unchanged:** The system shall not change a catalogue recipe when it scales ingredient amounts for a number of people.
+- **INV-7 — Week:** The system shall treat a week as Monday to Sunday, and a meal's date shall belong to the week it is added to (BR1).
+- **INV-8 — Catalogue recipes only:** IF a meal does not refer to a catalogue recipe, THEN the system shall not save, propose or accept votes on it, and shall tell the user (BR2).
+- **INV-9 — Empty days:** The system shall allow days with no meals (BR3).
+- **INV-10 — Repeat recipes:** The system shall allow the same recipe on different dates, each planned meal having its own identity (BR4).
+- **INV-11 — Saved means saved:** The system shall show a saved meal on its saved date when the week is reopened, and IF saving fails, THEN the system shall not show the meal as saved (BR5).
+- **INV-12 — Edits stay local:** The system shall apply moving or removing a planned meal to that entry only (BR6).
+- **INV-13 — Several meals per day:** The system shall allow several meals on one day, and a day's vote shall pick one winner while the planner may add more.
+- **INV-14 — Popular:** The system shall rank meals by yes votes minus no votes, and IF two meals tie, THEN the system shall show them as tied and leave the choice to the planner.
+- **INV-15 — Suggestions:** IF a logged-in user who is not the planner suggests a meal, THEN the system shall show it in the plan only after the planner approves it.
+- **INV-16 — Link:** The system shall make the share link unguessable, shall expire it after 7 days, and shall let the planner turn it off. Votes are shown by voter name.
+- **INV-17 — Edits during voting:** IF the planner removes a proposed meal while voting is open, THEN the system shall discard its votes and tell voters why; IF the planner moves it, THEN the system shall keep its votes.
+- **INV-18 — Scaling:** The system shall leave an ingredient without a quantity as "to taste" and shall not scale it, shall scale piece-based yields in proportion and round up to whole pieces, shall merge the same units across recipes (g with g, l with l), and shall show amounts rounded to one decimal.
 
 ## Shared nouns and seams
 
@@ -91,7 +109,7 @@ Built on the Xtra exercise brief ([business case](../../exercise/01-lean-busines
 | Share link | The URL that lets anyone vote on a plan | active, closed after the vote window | This initiative |
 | Shopping list | Scaled ingredients matched to products | list mode, sent to basket | This initiative |
 | Product | A mock catalogue item that matches an ingredient | n/a | Mock catalogue (this initiative) |
-| Basket | The existing Collect and Go basket | n/a | Xtra's existing basket |
+| Basket | A stub of the Collect and Go basket | n/a | Stub (this initiative) |
 
 ```mermaid
 flowchart LR
@@ -99,13 +117,13 @@ flowchart LR
   Plan --> Votes[Share link and votes]
   Plan --> List[Shopping list]
   Mock[Mock product catalogue] --> List
-  List --> Basket[Existing Collect and Go basket]
+  List --> Basket[Basket stub]
 ```
 
 | Seam | What crosses | Other side owned by |
 |---|---|---|
 | Recipe catalogue | Recipe by `@id`, read at display time | Exercise data (read-only) |
-| Existing basket | Product lines and quantities | Xtra's existing basket (owner to confirm, see OQ-3) |
+| Basket (stub) | Product lines and quantities | A stub in this exercise; the real basket is not in the exercise files |
 
 ## Journeys
 
@@ -132,12 +150,12 @@ Epics here are provisional (E01 Plan and propose, E02 Share and vote, E03 Produc
 | CAP-1 | Plan meals by day | E01 | CM-1 |
 | CAP-2 | Share a plan and vote | E02 | OKR-1 |
 | CAP-3 | Productise a plan into a scaled list | E03 | OKR-2 |
-| CAP-4 | Hand a list to the existing basket, tested end to end | E04 | OKR-3 |
+| CAP-4 | Send a list to a basket stub, tested end to end | E04 | OKR-3 |
 
 ## Epic map
 
 ### E01: Plan and propose
-CAP-1. A user creates a plan and adds meals to days, alone. Check: a user can create a plan, add 3 meals on different days and find it again. Moves CM-1. Needs nothing.
+CAP-1. A user creates a plan and adds meals to days, alone. It carries the brief's R1 to R5, with the first slice (one recipe on one date, saved across a restart, with recipe details) built first. Check: a user can create a plan, add 3 meals on different days and find it again. Moves CM-1. Needs nothing.
 
 Saved for this epic: none yet.
 
@@ -154,24 +172,24 @@ CAP-3. A user sets the number of people and gets a scaled list. Check: changing 
 Saved for this epic:
 - Uses a mock product catalogue.
 
-### E04: List to basket and end-to-end tests
-CAP-4. The list goes to the existing basket, or stays a list. Check: one full run from plan to basket passes. Moves OKR-3. Needs E03.
+### E04: List to basket stub and end-to-end tests
+CAP-4. The list goes to a basket stub, or stays a list. Check: one full run from plan to basket stub passes. Moves OKR-3. Needs E03.
 
 Saved for this epic:
 - End-to-end testing of the whole flow.
 
-**First epic: E01**, because every other epic needs a plan. The PM is least sure of E02 and E04, which depend on open questions and on the existing basket.
+**Build order: E01, E03, E02, E04.** E01 comes first because every other epic needs a plan. Productise (E03) comes before share and vote (E02), so the solo flow works before anything needs a shared backend.
 
 ## Deferred decisions and risks
 
 | ID | Decision or question | Owner | Needed by |
 |---|---|---|---|
-| OQ-1 | Can a user suggest a meal into someone else's plan? If yes, the planner must approve or ignore suggestions. | PM (Rik), with the team | Before E02 is written |
-| OQ-2 | Are groups outside a household (events, offices) users? Working assumption: no, household only. | PM (Rik), with the team | Before scope is final |
-| OQ-3 | How does the list reach the existing basket, and who owns it? | Architect | Before E04 |
+| OQ-3 | Is sharing across devices real or simulated, given the brief's local storage and locked-down laptop? Also the shared vote clock. | Architect (Winston) | Before E02 is written |
+| OQ-4 | Confirm the scope deviation (sharing, voting, shopping list and basket are out of scope or absent in the brief). | Facilitator | Before E02 is written |
 
-OQ-1 and OQ-2 were deferred by the PM until the team is onboarded.
+OQ-1 (suggestions, planner approves) and OQ-2 (household only) are settled: see INV-15 and Scope.
 
 **Risks**
+- The real basket is not in the exercise files. Mitigation: E04 is a stub.
 - This initiative goes beyond the exercise brief (sharing, voting, basket). Mitigation: flag it to the PO, architect and facilitator.
 - Loose vote enforcement without a login can be gamed. Mitigation: accepted for household use.
