@@ -10,7 +10,7 @@ invariants: ["INV-22", "INV-26"]
 context: ["initiative-store/initiative-collaborative-meal-planner/prd-collaborative-meal-planner/prd-collaborative-meal-planner.md", "initiative-store/initiative-collaborative-meal-planner/Meal Planner - Business Requirements Traceability.xlsx"]
 after: [2]
 assignee: ""
-refined: false
+refined: true
 hitl: false
 risk: medium
 ---
@@ -51,4 +51,5 @@ Verify: AC-MP-60: Each list item whose ingredient name is in the mock product ca
 
 ## Notes
 
-- Assumption: the requirement IDs are the workbook's REQ numbers, because the epic has no requirement IDs of its own yet (the epic is unrefined). To be confirmed by the PO at approval.
+- Decision: approved by the PO (Suresh), 2026-12-29. The requirement IDs are the workbook's REQ numbers, because the epic has no requirement IDs of its own yet.
+- Decision: updated by the PO (Suresh), 2026-12-29, after the PM's answers (pm-answers-to-architect-questions.md): Q14 answered: the mock product catalogue is generated from the 11 recipes (draft in mock-product-catalogue.md); its pack sizes are placeholders until the PM reviews them. Status and approval unchanged.

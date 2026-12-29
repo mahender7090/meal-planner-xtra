@@ -91,4 +91,4 @@ Households decide what to eat together and shop for it in one flow, measured by 
 
 - Decision: tree created from the PRD and the requirements workbook, 2026-12-29 (Suresh, PO). Epic order is the PRD build order: E01, E03, E02, E04. Stories keep the workbook's US numbers in their titles.
 - Decision: US-33 (household journey end to end) also waits on epic-share-and-vote, because the shared journey needs sharing and voting (added by the PO; the workbook lists only US-32).
-- Open question: insights dashboard wanted at all (SD-Q13), directed to Rik (PM). No epic yet.
+- Decision: the insights dashboard is dropped for this exercise (Rik, PM, 2026-12-29; SD-Q13, PRD "Never" list). No epic.
