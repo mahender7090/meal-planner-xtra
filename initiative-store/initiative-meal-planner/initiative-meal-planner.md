@@ -85,6 +85,7 @@ IDs are the brief's requirement IDs, kept verbatim.
 - Decision (2026-12-29, user): A day may hold more than one planned meal. In scope.
 - Decision (2026-12-29, user): The same recipe may be planned twice on the same day. In scope.
 - Decision (2026-12-29, user): Epic split approved: plan-and-revisit first (R1, R2, R3, R5), change-the-plan second (R4). Epic 1 is cut into two stories.
+- Decision (2026-12-29, user): Epic 2 scope: a meal moves to any day of the same week only; removing acts at once with Undo and no confirmation question.
 - Open question: What does a double press on Save store, and how does the product tell it apart from an intentional same-day duplicate (BR4, brief question 3 and 4)? Owner: analyst with the team.
 - Open question: Who decides the tie-break between a double Save and an intentional duplicate? Owner: the team.
 - Assumption: "Same recipe twice on the same day" is read as allowed on purpose; each is its own planned meal (INV-4).

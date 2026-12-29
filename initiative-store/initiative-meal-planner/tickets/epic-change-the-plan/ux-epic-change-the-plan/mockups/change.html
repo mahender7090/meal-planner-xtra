@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xtra Meal Planner — change the plan (mockup)</title>
+<!-- Governing sections: EXPERIENCE.md#information-architecture, #key-flows, #state-patterns, #component-patterns; tokens from ../../../epic-plan-and-revisit-a-week/ux-epic-plan-and-revisit-a-week/DESIGN.md. The spine wins on conflict. -->
+<style>
+:root{--surface-base:#F4F4F2;--surface-raised:#fff;--surface-today:#FFF1E8;--ink-primary:#2B2622;--ink-secondary:#645C53;--border-hairline:#E6E2DA;--brand:#F26B21;--brand-ink:#2B1A10;--accent:#C2410C;--accent-ink:#fff;--danger:#A3321F;--danger-bg:#FBEDEA;--r-sm:8px;--r-md:16px;--r-full:9999px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px}
+*{box-sizing:border-box}
+body{margin:0;background:#d9d6cf;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink-primary)}
+button{font:inherit;color:inherit;cursor:pointer}
+.proto{position:sticky;top:0;z-index:50;background:#2B2622;color:#fff;display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;padding:var(--s2) var(--s4);font-size:13px}
+.proto button{background:#4a423a;border:0;color:#fff;padding:6px 10px;border-radius:var(--r-sm)}
+.proto button[aria-pressed=true]{background:#fff;color:#2B2622}
+.stage{display:flex;justify-content:center;padding:var(--s5) var(--s3)}
+.device{width:100%;max-width:400px;height:780px;background:var(--surface-base);border-radius:28px;box-shadow:0 10px 40px rgba(0,0,0,.25);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.xtrabar{background:var(--brand);color:var(--brand-ink);padding:var(--s3) var(--s4);display:flex;align-items:baseline;gap:var(--s3)}
+.xtrabar .logo{font-size:30px;font-weight:900;letter-spacing:-1px;color:#fff;line-height:1}.xtrabar .product{font-weight:700}
+.scroll{flex:1;overflow:auto;padding:var(--s4)}
+h1{font-size:22px;margin:0 0 var(--s1)}.sub{color:var(--ink-secondary);font-size:14px;margin:0}
+.weekbar{display:flex;align-items:center;gap:var(--s2);margin:var(--s4) 0 var(--s3)}
+.weekbar .label{flex:1;text-align:center}.weekbar .label strong{display:block;font-size:17px}.weekbar .label span{font-size:13px;color:var(--ink-secondary)}
+.iconbtn{min-width:48px;min-height:48px;border:1px solid var(--border-hairline);background:#fff;border-radius:var(--r-full);font-size:20px;color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.summary{font-size:14px;color:var(--ink-secondary);margin:0 0 var(--s3)}
+.day{background:#fff;border:1px solid var(--border-hairline);border-radius:var(--r-md);padding:var(--s3) var(--s4);margin-bottom:var(--s3);box-shadow:0 1px 2px rgba(43,38,34,.06)}
+.day.today{background:var(--surface-today);border-color:#F6C2A3}
+.dayhead{display:flex;align-items:baseline;justify-content:space-between}.dayname{font-weight:650}.daydate{color:var(--ink-secondary);font-size:14px;margin-left:var(--s2)}
+.tag{font-size:12px;font-weight:700;background:var(--brand);color:var(--brand-ink);border-radius:var(--r-full);padding:2px 8px;margin-left:var(--s2)}
+.add{min-height:48px;min-width:48px;border:0;background:none;color:var(--accent);font-weight:600}
+.empty{color:var(--ink-secondary);font-size:14px;margin:var(--s1) 0 0}
+.mealrow{display:flex;gap:var(--s2);margin-top:var(--s2)}
+.meal{flex:1;min-width:0;display:flex;justify-content:space-between;align-items:center;text-align:left;min-height:52px;padding:var(--s2) var(--s3);background:#FAFAF8;border:1px solid var(--border-hairline);border-radius:var(--r-sm)}
+.meal small{display:block;color:var(--ink-secondary)}.meal.moved{animation:flash 1.6s ease-out}
+@keyframes flash{from{background:#FFE1CC}to{background:#FAFAF8}}
+@media (prefers-reduced-motion:reduce){.meal.moved{animation:none;background:#FFE1CC}}
+.changebtn{flex:none;min-width:48px;min-height:52px;border:1px solid var(--border-hairline);background:#FAFAF8;border-radius:var(--r-sm);font-size:20px;line-height:1}
+.toast{position:absolute;left:var(--s4);right:var(--s4);bottom:var(--s4);background:#2B2622;color:#fff;padding:var(--s2) var(--s4);border-radius:var(--r-sm);font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);z-index:30;min-height:56px}
+.undo{min-height:48px;min-width:48px;border:0;background:none;color:#fff;font-weight:700;text-decoration:underline}
+.timer{position:absolute;left:0;bottom:0;height:3px;background:var(--brand);border-radius:0 0 var(--r-sm) var(--r-sm);animation:drain 8s linear forwards}
+.paused .timer{animation-play-state:paused}
+@keyframes drain{from{width:100%}to{width:0}}
+@media (prefers-reduced-motion:reduce){.timer{animation:none;width:100%}}
+.sheet{position:absolute;inset:0;background:var(--surface-base);display:flex;flex-direction:column;z-index:10}
+.scrim{position:absolute;inset:0;background:rgba(43,38,34,.45);z-index:9}
+.bottom{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:var(--s4) var(--s4) var(--s5);z-index:10}
+.sheethead{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) var(--s4);border-bottom:1px solid var(--border-hairline);background:#fff}
+.sheethead h2{font-size:18px;margin:0;flex:1}.sheetbody{flex:1;overflow:auto;padding:var(--s4)}
+.meta{color:var(--ink-secondary);font-size:15px;margin:var(--s1) 0}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:6px;padding:var(--s2) 0}
+.chip{min-height:56px;border:1px solid var(--border-hairline);background:#fff;border-radius:var(--r-md);text-align:center;font-size:13px;line-height:1.2}
+.chip b{display:block;font-size:17px}.chip small{display:block;font-size:11px}
+.chip[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sheetfoot{padding:var(--s3) var(--s4) var(--s4);border-top:1px solid var(--border-hairline);background:#fff}
+.btn{width:100%;min-height:52px;border:0;border-radius:var(--r-full);background:var(--accent);color:#fff;font-weight:650;font-size:17px}
+.btn[disabled]{background:#E3C3B2;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.btn.ghost.danger{color:var(--danger);border-color:var(--danger)}
+.btn+.btn{margin-top:var(--s3)}
+.err{background:var(--danger-bg);color:var(--danger);border-radius:var(--r-sm);padding:var(--s3);margin-bottom:var(--s3);font-size:15px}
+.note{max-width:400px;margin:0 auto var(--s5);padding:0 var(--s3);font-size:13px;color:#4a423a}
+</style>
+</head>
+<body>
+<div class="proto" role="toolbar" aria-label="Prototype controls"><b>Show:</b>
+<button data-s="week">My week</button><button data-s="change">Change sheet</button><button data-s="move">Move sheet</button><button data-s="movefail">Move fails</button><button data-s="removed">Removed + Undo</button><button data-s="empty">Day left empty</button><button data-s="gone">Meal already gone</button></div>
+<div class="stage"><div class="device" id="device"></div></div>
+<p class="note" id="note"></p>
+<script>
+const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const DATES=[4,5,6,7,8,9,10];
+const R={risotto:['Pompoenrisotto met pecorino','Hoofdgerecht','4 personen'],kroket:['Camembertkroketjes','Hapje','4 personen'],rudolf:['Rudolfjes','Dessert','6 stuks']};
+let plan=[{d:1,r:'risotto'},{d:3,r:'kroket'},{d:3,r:'rudolf'}];
+let scene='week', pick=3, justMoved=null;
+const notes={
+ week:'My week: every meal row has a ⋯ button beside it. The row still opens the recipe.',
+ change:'Change meal: two actions. [ASSUMPTION: a bottom sheet is lighter than a full-screen sheet for two buttons and keeps the week visible behind the scrim; the built app uses a full-screen sheet, so this is a recommended refinement, not a blocker.]',
+ move:'Move meal: only the seven days of the meal\'s own week; its current day is marked "now"; the button stays disabled until another day is chosen and then names the day.',
+ movefail:'Move fails: sheet stays open, choice kept, plan unchanged.',
+ removed:'Removed: no confirmation question. The row is gone at once; a toast offers Undo for 8 seconds. It pauses while hovered or focused, survives stepping to another week, and focus moves to Undo.',
+ empty:'Removing the only meal leaves a valid empty day.',
+ gone:'The meal was removed in another tab while the sheet was open: the sheet closes and says so.'};
+function day(i){
+ const meals=plan.map((m,idx)=>({...m,idx})).filter(m=>m.d===i);
+ const rows=meals.map(m=>`<div class="mealrow"><button class="meal${justMoved===m.idx?' moved':''}"><span>${R[m.r][0]}<small>${R[m.r][1]} · ${R[m.r][2]}</small></span><span aria-hidden="true">›</span></button><button class="changebtn" aria-label="Change ${R[m.r][0]} on ${DAYS[i]} ${DATES[i]} Jan">⋯</button></div>`).join('');
+ return `<section class="day${i===2?' today':''}" aria-label="${DAYS[i]} ${DATES[i]} Jan"><div class="dayhead"><span><span class="dayname">${DAYS[i]}</span><span class="daydate">${DATES[i]} Jan</span>${i===2?'<span class="tag">Today</span>':''}</span><button class="add">+ Add meal</button></div>${rows||'<p class="empty">No meal yet</p>'}</section>`;
+}
+function week(inert){
+ const n=plan.length;
+ return `<div class="scroll"${inert?' inert':''}><h1>Plan my week</h1><p class="sub">Decide what to cook, then find it again.</p><div class="weekbar"><button class="iconbtn" aria-label="Previous week">‹</button><div class="label"><strong>4 Jan – 10 Jan 2027</strong><span>Week 1, 2027</span></div><button class="iconbtn" aria-label="Next week">›</button></div><p class="summary">${n?n+' meal'+(n>1?'s':'')+' planned this week.':'Nothing planned yet.'}</p>${[0,1,2,3,4,5,6].map(day).join('')}</div>`;
+}
+const head='<div class="xtrabar"><span class="logo" aria-hidden="true">xtra</span><span class="product">Meal planner</span></div>';
+function changeSheet(){return `<div class="scrim"></div><div class="bottom" role="dialog" aria-modal="true" aria-label="Change meal"><h2 style="margin:0 0 4px;font-size:18px"><span lang="nl">Pompoenrisotto met pecorino</span></h2><p class="meta">Planned for Tuesday 5 Jan</p><div style="margin-top:12px"><button class="btn" data-go="move">Move to another day</button><button class="btn ghost danger" data-go="removed">Remove from plan</button></div></div>`}
+function moveSheet(fail){
+ const chips=DAYS.map((d,i)=>`<button class="chip" data-pick="${i}" aria-pressed="${i===pick}">${d.slice(0,3)}<b>${DATES[i]}</b>${i===1?'<small>now</small>':''}</button>`).join('');
+ const same=pick===1;
+ return `<div class="sheet" role="dialog" aria-modal="true" aria-label="Move meal"><div class="sheethead"><button class="iconbtn" data-go="week" aria-label="Close without moving">✕</button><h2>Move meal</h2></div><div class="sheetbody">${fail?'<div class="err" role="alert">We couldn\'t save this change. Your plan has not changed. Try again.</div>':''}<p class="meta"><span lang="nl">Pompoenrisotto met pecorino</span></p><p class="meta">Now planned for Tuesday 5 Jan</p><strong>Which day?</strong><div class="chips" role="group" aria-label="Day of this week">${chips}</div></div><div class="sheetfoot"><button class="btn" id="go"${same?' disabled':''}>${same?'Choose another day':'Move to '+DAYS[pick]+' '+DATES[pick]+' Jan'}</button></div></div>`;
+}
+function toastUndo(text){return `<div class="toast" role="status" id="t">${text}<button class="undo" data-go="restore">Undo</button><span class="timer"></span></div>`}
+function paint(){
+ const dev=document.getElementById('device');
+ document.querySelectorAll('.proto [data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===scene));
+ document.getElementById('note').textContent=notes[scene];
+ let body='';
+ if(scene==='week'){body=week()+(justMoved!==null?'<div class="toast" role="status">Moved to Friday 8 Jan.</div>':'')}
+ else if(scene==='change'){body=week(true)+changeSheet()}
+ else if(scene==='move'||scene==='movefail'){body=week(true)+moveSheet(scene==='movefail')}
+ else if(scene==='removed'){body=week()+toastUndo('Removed <span lang="nl">Pompoenrisotto met pecorino</span> from Tuesday 5 Jan.')}
+ else if(scene==='empty'){body=week()+toastUndo('Removed <span lang="nl">Pompoenrisotto met pecorino</span> from Tuesday 5 Jan.')}
+ else if(scene==='gone'){body=week()+'<div class="toast" role="status">That meal is no longer in your plan.</div>'}
+ dev.innerHTML=head+body;
+}
+function setScene(s){
+ plan=[{d:1,r:'risotto'},{d:3,r:'kroket'},{d:3,r:'rudolf'}];justMoved=null;pick=3;scene=s;
+ if(s==='removed'){plan=[{d:1,r:'kroket'},{d:3,r:'kroket'},{d:3,r:'rudolf'}]}
+ if(s==='empty'){plan=[{d:3,r:'kroket'}]; /* Tuesday emptied */}
+ if(s==='gone'){plan=[{d:3,r:'kroket'},{d:3,r:'rudolf'}]}
+ paint();
+}
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[data-s]');if(s){setScene(s.dataset.s);return}
+ if(e.target.closest('.changebtn')){scene='change';paint();return}
+ const pk=e.target.closest('[data-pick]');if(pk){pick=+pk.dataset.pick;paint();return}
+ const g=e.target.closest('[data-go]');
+ if(g){const v=g.dataset.go;if(v==='restore'){setScene('week');return}if(v==='removed'){setScene('removed');return}scene=v;paint();return}
+ if(e.target.id==='go'&&!e.target.disabled){plan=[{d:pick,r:'risotto'},{d:3,r:'kroket'},{d:3,r:'rudolf'}];justMoved=0;scene='week';paint()}
+});
+document.addEventListener('mouseover',e=>{const t=e.target.closest('#t');if(t)t.classList.add('paused')});
+document.addEventListener('mouseout',e=>{const t=e.target.closest('#t');if(t)t.classList.remove('paused')});
+setScene('week');
+</script>
+</body>
+</html>

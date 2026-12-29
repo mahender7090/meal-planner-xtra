@@ -1,0 +1,25 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Customers move a planned meal to another day of its week"
+description = "A customer opens the change options of a planned meal and moves it to another day of the same week; only that meal changes and the change survives a restart."
+verify = "In week 2027-W01 move Pompoenrisotto met pecorino from Tuesday 5 January to Friday 8 January: it shows only on Friday, other meals and the recipe are unchanged, and it is still there after a full quit and reopen."
+covers = ["E02-REQ-01", "E02-REQ-02", "E02-REQ-03", "E02-REQ-04", "E02-REQ-08", "E02-REQ-10", "E02-REQ-11"]
+invariants = ["INV-1", "INV-4", "INV-5", "INV-6"]
+after = ["epic-plan-and-revisit-a-week"]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Customers remove a planned meal and undo it"
+description = "A customer removes a planned meal at once, sees the day without it and an Undo message, and can restore it; only that meal changes."
+verify = "Remove one of two meals of the same recipe on Tuesday 5 January 2027: only that one disappears, an Undo message names it, Undo restores it with its identity, and a full quit and reopen keeps the final state."
+covers = ["E02-REQ-05", "E02-REQ-06", "E02-REQ-07", "E02-REQ-08", "E02-REQ-09", "E02-REQ-10", "E02-REQ-11"]
+invariants = ["INV-3", "INV-4", "INV-5", "INV-6"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true

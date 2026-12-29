@@ -1,16 +1,18 @@
 ---
-name: Plan my week
-description: Warm, calm, text-first weekly planner for Xtra customers. One accent, large touch targets, no images.
+name: Xtra Meal Planner
+description: Xtra-branded, calm, text-first weekly planner. Orange brand bar, deep-orange actions, white rounded cards, large touch targets, no images.
 colors:
-  surface-base: '#FBF8F3'
+  surface-base: '#F4F4F2'
   surface-raised: '#FFFFFF'
-  surface-today: '#EEF5F0'
+  surface-today: '#FFF1E8'
+  brand: '#F26B21'
+  brand-ink: '#2B1A10'
   ink-primary: '#2B2622'
   ink-secondary: '#645C53'
-  border-hairline: '#E6DFD4'
-  accent: '#2F6B4F'
+  border-hairline: '#E6E2DA'
+  accent: '#C2410C'
   accent-ink: '#FFFFFF'
-  accent-disabled: '#B8C9BF'
+  accent-disabled: '#E3C3B2'
   danger: '#A3321F'
   danger-surface: '#FBEDEA'
 typography:
@@ -31,7 +33,7 @@ typography:
     fontSize: 14px
 rounded:
   sm: 8px
-  md: 14px
+  md: 16px
   full: 9999px
 spacing:
   '1': 4px
@@ -55,8 +57,12 @@ components:
   button-primary:
     backgroundColor: '{colors.accent}'
     textColor: '{colors.accent-ink}'
-    rounded: '{rounded.md}'
+    rounded: '{rounded.full}'
     height: 52px
+  brand-bar:
+    backgroundColor: '{colors.brand}'
+    textColor: '{colors.brand-ink}'
+    height: 56px
   day-chip:
     backgroundColor: '{colors.surface-raised}'
     rounded: '{rounded.md}'
@@ -65,15 +71,16 @@ components:
 
 ## Brand & Style
 
-A kitchen-table planner: calm, warm and quick to read. The week is the hero; the screen never asks for more than one decision at a time. Text-first because the catalogue has no images. Screen text is English; recipe names and content show exactly as the catalogue has them (Dutch).
+Xtra look, restyled from the Xtra customer app as remembered by the team; [ASSUMPTION: exact Xtra palette, logo and type are not available, so values are close but not official. Replace the `brand` tokens when brand files arrive.] A sticky orange brand bar with the white "xtra" wordmark and "Meal planner" sits above a light canvas of white rounded cards. The week is the hero; the screen never asks for more than one decision at a time. Text-first because the catalogue has no images. Screen text is English; recipe names and content show exactly as the catalogue has them (Dutch). The installed app is named "Xtra Meal Planner" (home-screen label "Xtra Meals").
 
 ## Colors
 
-- **Warm white `{colors.surface-base}`** is the canvas; white cards (`{colors.surface-raised}`) sit on it.
-- **Basil `{colors.accent}`** is the only chromatic color: primary action, selected day or recipe, today tag. Never decoration.
-- **Soft green `{colors.surface-today}`** marks today's card.
-- **Danger `{colors.danger}`** on `{colors.danger-surface}` appears only in the save-failed message.
-- Contrast: accent on white and ink on canvas are well above 4.5:1. Formal WCAG compliance is not opted in; the floor below still applies.
+- **Light canvas `{colors.surface-base}`** with white cards (`{colors.surface-raised}`).
+- **Xtra orange `{colors.brand}`** is the brand bar and the "Today" tag only, always with dark ink `{colors.brand-ink}` (white on this orange is about 3:1, so white is used only for the large bold wordmark).
+- **Deep orange `{colors.accent}`** is the action colour: primary buttons, links such as "+ Add meal", selected day or recipe, focus outline. White on it is about 5.2:1. It replaces the earlier basil green.
+- **Peach `{colors.surface-today}`** marks today's card and the selected recipe row.
+- **Danger `{colors.danger}`** on `{colors.danger-surface}` appears only in failure messages and the destructive "Remove from plan" button.
+- Formal WCAG compliance is not opted in; the floor in EXPERIENCE.md still applies.
 
 ## Typography
 
@@ -85,14 +92,15 @@ Single column on phone, one card per day, Monday to Sunday, top to bottom. On wi
 
 ## Elevation & Depth
 
-No shadows on content. Cards separate by a hairline `{colors.border-hairline}` and tone only. Add-meal and recipe detail open as a full-screen sheet over the week.
+Day cards carry a very soft shadow plus a hairline `{colors.border-hairline}`; nothing else floats except the brand bar (sticky) and the toast. Add-meal and recipe detail open as a full-screen sheet over the week.
 
 ## Shapes
 
-`{rounded.md}` for cards, chips and buttons; `{rounded.sm}` for meal rows and recipe rows; `{rounded.full}` for the previous/next buttons and the today tag.
+`{rounded.md}` (16px) for cards and chips; `{rounded.full}` for buttons (pill), the previous/next buttons and the today tag; `{rounded.sm}` for meal rows and recipe rows.
 
 ## Components
 
+- **Brand bar** — `{components.brand-bar}`: sticky, full width, wordmark `xtra` (30px, weight 900, white) then "Meal planner" (16px bold, dark ink). Decorative; not announced.
 - **Week bar** — previous and next round buttons, centered date range (`heading`) and "Week N, year" (`meta`). A "Back to this week" text button appears only off the current week.
 - **Day card** — `{components.day-card}`: day name, date, optional "Today" tag, "+ Add meal" on the right, then meal rows or "No meal yet".
 - **Meal row** — `{components.meal-row}`: recipe name, then category and yield in `meta`; chevron right. Whole row is tappable.

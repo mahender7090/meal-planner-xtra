@@ -1,9 +1,10 @@
 ---
-title: "Plan my week — epic UX design"
+title: "Xtra Meal Planner — epic UX design (epic 1)"
 template: ux-epic
 status: final
 created: 2026-12-29
 updated: 2026-12-29
+restyled: Xtra look
 sources:
   - ../epic-plan-and-revisit-a-week.md
   - ../tickets/story-customers-plan-meals-in-a-week-and-see-them-after-a-restart.md
@@ -55,7 +56,7 @@ Voice table in [EXPERIENCE.md](EXPERIENCE.md#voice-and-tone); keyboard, screen r
 
 ## System impact and deferred
 
-None for a parent system. Deferred: move and remove controls on the meal row (epic-change-the-plan).
+None for a parent system. Restyled to the Xtra look after the build (orange brand bar, deep-orange actions); tokens in DESIGN.md. Move and remove controls were designed in epic-change-the-plan's UX run.
 
 ## Open questions
 

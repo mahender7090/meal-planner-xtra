@@ -15,6 +15,7 @@ companions:
   - initiative-store/initiative-meal-planner/tickets/epic-plan-and-revisit-a-week/ux-epic-plan-and-revisit-a-week/EXPERIENCE.md
   - initiative-store/initiative-meal-planner/tickets/epic-plan-and-revisit-a-week/ux-epic-plan-and-revisit-a-week/DESIGN.md
 after: []
+status: done
 refined: true
 risk: medium
 ---
@@ -91,5 +92,6 @@ OKR-1 and OKR-2 are measured by observing people, not by in-product instrumentat
 - Decision (2026-12-29, user): Story split approved: S1 plan and persist, S2 recipe details.
 - Open question: What does a double press on Save store, given same-day duplicates are allowed? Owner: analyst with the team. Not covered by a requirement until answered.
 - Assumption: Pressing previous or next week is the way to reach the demo week; no date picker (brief, working assumptions).
+- Decision (2026-12-29, user): Epic 1 confirmed complete after both stories were built and verified (49 unit tests at the time of story 1, 56 later, 28 and 11 live checks, 15 end-to-end journeys). Known bug: day chips are 42 px wide on 360 px screens (spec: 48 px), tracked as the expected-failure journey J15; Sally fixes it in epic 2's design.
 - Parked: OKR-3 belongs to epic-change-the-plan and the pilot; not built here.
 - Decision (2026-12-29): UX design done in ux-epic-plan-and-revisit-a-week/ (DESIGN.md, EXPERIENCE.md, mockups/planner.html).

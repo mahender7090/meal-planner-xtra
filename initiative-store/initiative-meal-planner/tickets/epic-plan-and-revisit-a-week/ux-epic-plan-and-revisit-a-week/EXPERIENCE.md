@@ -1,15 +1,16 @@
 ---
-name: Plan my week — Experience Spine
+name: Xtra Meal Planner — Experience Spine
 status: final
 sources:
   - ../epic-plan-and-revisit-a-week.md
   - ./DESIGN.md
 updated: 2026-12-29
+restyled: Xtra look (DESIGN.md) applied after the app build; behavior unchanged
 ---
 
-# Plan my week — Experience Spine
+# Xtra Meal Planner — Experience Spine
 
-Mobile-first web planner, usable on a wide screen. One simulated customer, no login. Visual identity is in [DESIGN.md](DESIGN.md). Where this spine and the mockup differ, this spine wins.
+Mobile-first web planner, installable as an app (PWA) and usable on a wide screen. One simulated customer, no login. Visual identity is in [DESIGN.md](DESIGN.md). Where this spine and the mockup differ, this spine wins.
 
 ## Foundation
 
@@ -71,8 +72,8 @@ K0 My week → K1 Add-meal sheet (day preselected, button disabled) → K2 Recip
 
 ## Interaction Primitives
 
-- Tap to act. No swipe, long-press or drag in this epic; moving and removing belong to epic-change-the-plan.
-- Meal rows leave room at the right for a later "more" action, without reserving a control now.
+- Tap to act. No swipe, long-press or drag; moving and removing are in epic-change-the-plan.
+- Meal rows carry a "⋯" change control beside them, added in epic-change-the-plan (see its UX run).
 - No auto-advance. Nothing saves until the customer presses the confirm button.
 - **Banned:** carousels, auto-playing motion, badge counts, streaks, reminders, images of recipes.
 
@@ -81,7 +82,7 @@ K0 My week → K1 Add-meal sheet (day preselected, button disabled) → K2 Recip
 Formal WCAG compliance is not opted in. This floor applies:
 
 - Every control is at least 48px high and wide (day chips 56px).
-- Keyboard: Tab follows reading order; Enter or Space activates; Escape closes a sheet; focus returns to the control that opened it. Focus shows a 3px accent outline.
+- Keyboard: Tab follows reading order; Enter or Space activates; Escape closes a sheet; focus returns to the control that opened it. Focus shows a 3px deep-orange (`accent`) outline.
 - Screen reader: day cards are labeled with weekday and date; "+ Add meal" is labeled with the day; the summary line and toast use polite live regions; selected day chips and recipe rows expose their selected state.
 - Reduce Motion: no flash on the new row; the row is tinted instead.
 - Dutch recipe text carries `lang="nl"`; all other text is English.
