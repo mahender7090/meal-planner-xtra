@@ -1,0 +1,68 @@
+# Screen API contract (BFF). One query per screen view, one mutation per action.
+# Dates are "YYYY-MM-DD", weeks are "YYYY-Www" strings; no Date object crosses the API (AD-6).
+# Failures arrive as GraphQL errors with extensions.code and an English, customer-ready message (AD-10).
+
+type Query {
+  "Week view: the week with this id, e.g. 2026-W53."
+  week(id: ID!): Week!
+  "Week view for the week that contains this calendar date (the screen passes today's date)."
+  weekContaining(date: String!): Week!
+  "Recipes screen: every catalogue recipe."
+  recipes: [RecipeSummary!]!
+  "Recipe detail, read live from the catalogue by @id. Null when the recipe is not in the catalogue."
+  recipe(id: ID!): Recipe
+}
+
+type Mutation {
+  "Schedule a recipe on a day. Retrying with the same idempotencyKey returns the same planned meal."
+  addPlannedMeal(input: AddPlannedMealInput!): PlannedMeal!
+}
+
+input AddPlannedMealInput {
+  "Week being viewed, e.g. 2026-W53."
+  week: ID!
+  date: String!
+  recipeId: ID!
+  "Client-generated, one per Add press."
+  idempotencyKey: String!
+}
+
+type Week {
+  id: ID!
+  isoYear: Int!
+  weekNumber: Int!
+  previousWeek: ID!
+  nextWeek: ID!
+  "Always seven days, Monday to Sunday."
+  days: [Day!]!
+}
+
+type Day {
+  date: String!
+  "Zero or more planned meals; an empty list is a normal state."
+  meals: [PlannedMeal!]!
+}
+
+type PlannedMeal {
+  id: ID!
+  date: String!
+  recipeId: ID!
+  "Null when the recipe has left the catalogue."
+  recipe: RecipeSummary
+}
+
+type RecipeSummary {
+  id: ID!
+  name: String!
+  category: String!
+  yield: String!
+}
+
+type Recipe {
+  id: ID!
+  name: String!
+  category: String!
+  yield: String!
+  ingredients: [String!]!
+  steps: [String!]!
+}
