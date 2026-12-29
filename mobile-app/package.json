@@ -1,0 +1,13 @@
+{
+  "name": "xtra-meal-planner",
+  "private": true,
+  "type": "module",
+  "description": "Plan my week. Plain HTML, CSS and JavaScript; no dependencies to install.",
+  "scripts": {
+    "start": "python3 serve.py",
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "test:results": "node tests/run-unit-tests.mjs",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "test:journeys": "node tests/run-journeys.mjs"
+  }
+}

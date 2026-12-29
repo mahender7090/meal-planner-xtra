@@ -1,0 +1,13 @@
+PASS  the add sheet offers 11 recipes
+PASS  11 meals planned on Tuesday
+PASS  E01-REQ-11 all 11 planned recipes open with name, category, yield, every ingredient and every step exactly as in their files
+PASS  E01-REQ-12 source shows as text, is not a link, and no request went to it
+PASS  Dutch recipe text is marked lang="nl"
+PASS  E01-REQ-13 storage holds only id, date and recipe id for each of the 11 meals
+PASS  E01-REQ-11 after editing the recipe file and reloading, the opened meal shows the edited ingredient and yield
+PASS  E01-REQ-13 the stored plan is byte-for-byte unchanged by the recipe edit
+PASS  E01-REQ-11 failure: a meal whose recipe left the catalogue shows "We couldn't load this recipe." and the meal stays in the week
+PASS  the Back button returns to the week with the meal still planned
+PASS  no runtime or console errors
+
+11 passed, 0 failed

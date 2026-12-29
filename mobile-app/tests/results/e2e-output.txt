@@ -1,0 +1,30 @@
+PASS  E01-REQ-01 opens on the week of the device date (4 Jan - 10 Jan 2027, Week 1)
+PASS  E01-REQ-01 today (Wednesday 6 Jan) is tagged
+PASS  E01-REQ-02 empty week: seven "No meal yet" and "Nothing planned yet."
+PASS  E01-REQ-04 add sheet lists 11 recipes, day preselected
+PASS  E01-REQ-04 confirm is disabled until a recipe is chosen
+PASS  focus moves into the sheet on open and the week behind it is inert
+PASS  focus stays on the chosen recipe after selecting it
+PASS  Escape returns focus to the "+ Add meal" button that opened the sheet
+PASS  E01-REQ-05 meal appears on Tuesday 5 Jan after saving
+PASS  after saving, focus returns to the day's add button
+PASS  E01-REQ-05 toast says "Added to Tuesday 5 Jan."
+PASS  E01-REQ-06/07 Tuesday holds three meals, the same recipe twice
+PASS  E01-REQ-05 first and last day: Monday and Sunday accept meals
+PASS  summary counts meals (5 meals planned this week.)
+PASS  E01-REQ-03 previous week is 28 Dec - 3 Jan 2027, Week 53, 2026, with no meals
+PASS  "Back to this week" shows off the current week and returns to it
+PASS  E01-REQ-03 next week (11 Jan) is empty
+PASS  E01-REQ-11 meal opens recipe details with ingredients and steps
+PASS  E01-REQ-11 details show category, yield and "Planned for Tuesday 5 Jan"
+PASS  E01-REQ-12 source is plain text and was never requested
+PASS  E01-REQ-13 storage holds no recipe text
+PASS  Escape closes the detail sheet
+PASS  E01-REQ-09 failed save shows the message and keeps the sheet open
+PASS  E01-REQ-09 failed save adds no meal to Thursday and keeps the choice
+PASS  E01-REQ-09 pressing the button again saves once storage works
+PASS  E01-REQ-10 after a full quit and reopen, Tuesday still holds its three meals
+PASS  E01-REQ-10 Monday, Thursday and Sunday meals are on their saved days
+PASS  no runtime or console errors
+
+28 passed, 0 failed
