@@ -27,6 +27,7 @@ A native app for iOS and Android, built with React Native. Phones are the main t
 
 | Surface | Reached from | Purpose | Covers |
 |---|---|---|---|
+| Launch screen | Cold start of the app | Brand moment while the plan loads; no actions | No requirement |
 | Week | App open; back from any other screen | See the open week, move between weeks, see planned meals per day (day tabs with counts, the selected day in full, and a "This week at a glance" list with every meal name for all seven days) | REQ-01, REQ-02, REQ-07, REQ-08, REQ-12 |
 | Add a meal | "Add a meal" button; tap a suggested recipe card | Choose a day and a recipe, then save | REQ-03, REQ-04, REQ-05, REQ-06, REQ-09, REQ-10, REQ-11, REQ-13 |
 | Recipe details | Tap a planned meal | Read name, category, yield, ingredients and steps | REQ-14 |
@@ -208,7 +209,12 @@ One design, two native apps. Colours, type sizes, spacing, shapes, copy and flow
 ### App icon, launch screen and store
 
 - **App icon:** the Xtra icon. iOS needs a 1024 px square icon without transparency. Android needs an adaptive icon: foreground and background layers, with the logo inside the central safe zone. [ASSUMPTION: official Xtra artwork can be supplied; the 256 px file in `assets/xtra-logo.webp` is a stand-in.]
-- **Launch screen:** solid navy `{colors.navy}` with the Xtra logo centred. It shows only until the Week screen is ready.
+- **Launch screen (no requirement; added by UX, 2026-12-29):** an inspirational, food-first opening. The background is a soft collage of the recipe photos (all 11, with 4 repeated to fill the screen, in a three-column grid of 150 dp-high tiles, tilted about 8 degrees, at about 70 % strength) under a gradient that runs from navy `{colors.navy}` at the top to deep teal `{colors.teal-deep}` at the bottom, so the photos feel like a warm glow, not a gallery. On top, centred: the Xtra logo in a white rounded tile (112 dp, `{rounded.xl}` corners), the words "Meal planner" in white, the question "What's cooking *this week?*" (the second line in a warm orange-tint accent), and the small line "Pick a meal. Find it again." in light blue. No spinner, no buttons, no progress text.
+  - **Native splash first.** The system splash (iOS launch screen, Android splash screen) shows the navy-to-teal gradient and the logo tile, static (no photos, no text), so the handover to the app is invisible. The photo collage, title and lines are drawn by the app once it is running. [ASSUMPTION: Winston picks the splash tooling; Expo's splash screen fits.]
+  - **Motion.** The tile scales from 85 % to 100 % and fades in (about 0.6 s), then the title, the question and the small line fade in one after the other. The photo collage drifts upward slowly, about 26 dp over 9 s; with Reduce Motion on it stays still. When the plan has loaded, the screen fades out over 0.3 s and the Week screen shows (cold load skeletons cover any remaining loading, see State Patterns). Do not hold the screen on purpose: on a fast device it can be gone in under a second. In the prototype it shows for about 1.8 s so it can be reviewed.
+  - **Behaviour.** It appears on a cold start only, never when the app returns from the background. It is not tappable. The status bar uses light content. Safe areas are respected, but the logo stays centred in the full screen. The bundled photos are the same files as elsewhere in the app (`assets/photos`), so the screen works offline. Tablet and landscape use the same centred layout. Light and dark appearance look the same (A15).
+  - **Accessibility.** The screen reads as one image: "Meal planner. What's cooking this week? Opening." The text on the gradient keeps at least 4.5:1 contrast. With Reduce Motion on, skip the scale and fade-in and show the final frame; the fade-out becomes an instant switch.
+  - **Failure.** If the plan cannot be read at start, the Week screen shows the storage message from State Patterns. The launch screen never shows an error itself.
 - **Name:** "Meal planner". The store listing and screenshots are outside this design.
 
 ## React Native Implementation Notes
