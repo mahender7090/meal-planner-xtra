@@ -136,7 +136,7 @@ ol.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-r
   <b>Meal planner · native app · Xtra style</b>
   <div class="grp"><span>Screen</span><button data-v="m" class="on">Phone</button><button data-v="d">Tablet</button></div>
   <div class="grp"><span>Platform</span><button data-p="i" class="on">iOS</button><button data-p="a">Android</button></div>
-  <div class="grp"><span>State</span><button data-s="pop" class="on">Planned week</button><button data-s="emp">Empty week</button><button data-s="err">Can't save</button><button data-s="nostore">Storage fails</button></div>
+  <div class="grp"><span>State</span><button data-s="pop" class="on">Planned week</button><button data-s="emp">Empty week</button><button data-s="err">Can't save</button><button data-s="nostore">Storage fails</button><button data-s="nophoto">No photos</button></div>
   <div class="grp"><span>Go to</span><button data-g="week" class="on">Week</button><button data-g="add">Add a meal</button><button data-g="detail">Recipe details</button></div>
   <div class="grp"><button data-reset="1">Reset plan</button></div>
 </div>
@@ -172,7 +172,7 @@ const setMsg=m=>{clearTimeout(S.tm);S.msg=m;if(m&&m.undo)S.tm=setTimeout(()=>{S.
 const banner=()=>S.s==="nostore"?`<div class="banner" role="status">ℹ️ <span><b>This window can't keep your plan.</b> Open Meal planner in a normal browser window to save meals.</span></div>`:"";
 const toast=()=>S.msg&&S.g==="week"?`<div class="toast ${S.msg.t}" role="${S.msg.t==="err"?"alert":"status"}"><span>${S.msg.t==="err"?"⚠️":"✅"}</span><span><b>${S.msg.h}</b> ${S.msg.b}</span>${S.msg.undo?`<button class="lnk" data-undo="1">Undo</button>`:""}</div>`:S.s==="err"&&S.g==="week"?`<div class="toast err" role="alert"><span>⚠️</span><span><b>Not saved.</b> Pompoenrisotto met pecorino is already planned on Tue 5 Jan. Your plan hasn't changed.</span></div>`:"";
 const FB="this.replaceWith(Object.assign(document.createElement('div'),{className:'fb',textContent:this.alt}))";
-const photo=(k)=>`<img src="${rec(k).img}" alt="${rec(k).n}" loading="lazy" onerror="${FB}">`;
+const photo=(k)=>S.s==="nophoto"?`<div class="fb">${rec(k).n}</div>`:`<img src="${rec(k).img}" alt="${rec(k).n}" loading="lazy" onerror="${FB}">`;
 const card=(k,pl)=>{const r=rec(k);const b=`<button class="card ${pl?'pl':''} ${S.chosen===k&&!pl?'chosen':''}" ${pl?`data-rec="${k}"`:`data-pick="${k}"`}><div class="ph">${photo(k)}<em>${r.c}</em>${TICK}</div><div class="t">${r.n}<small>${r.y}${pl?' · tap for recipe':''}</small></div></button>`;
   return pl?`<div class="pwrap ${S.fresh===k?"newmeal":""}">${b}<div class="pact"><button class="btn sec2" data-move="${k}" aria-label="Move ${r.n}">Move</button><button class="btn sec2 dng" data-rm="${k}" aria-label="Remove ${r.n}">Remove</button></div></div>`:b};
 const wkSwitch=(w,attr,dark)=>`<div class="wk"><button class="circ ${dark?"":"lt"}" ${attr}="-1" aria-label="Previous week">‹</button><div style="text-align:center"><b>${wkRange(w)}</b><small>${wkId(w)}${w===0?" · today is Wed 6 Jan":""}</small></div><button class="circ ${dark?"":"lt"}" ${attr}="1" aria-label="Next week">›</button></div>`;
@@ -213,7 +213,7 @@ function dialog(){
   return `<div class="scrim"><div class="dlg" role="alertdialog" aria-labelledby="dt"><h2 id="dt">Remove ${r.n}?</h2><p>This removes the meal from ${full(S.rmA)}. The recipe and your other meals stay. You can undo this for a few seconds afterwards.</p><div class="row2"><button class="btn sec2" data-rmno="1">Keep meal</button><button class="btn pri" data-rmyes="1" style="background:#8a1c14">Remove</button></div></div></div>`}
 function detail(){
   const r=rec(S.rec);
-  const body=`<div class="detail"><div class="hero"><img src="${r.img}" alt="${r.n}" onerror="${FB}"><button class="back" data-go="week" style="position:absolute;left:6px;top:6px;background:#fffd;border-radius:50%" aria-label="Back">${BK()}</button></div><div class="box"><div class="meta"><span>${r.c}</span><span>${r.y}</span>${S.recA!==null?`<span>Planned ${sh(S.recA)}</span>`:""}</div><h2>${r.n}</h2>
+  const body=`<div class="detail"><div class="hero">${S.s==="nophoto"?`<div class="fb">${r.n}</div>`:`<img src="${r.img}" alt="${r.n}" onerror="${FB}">`}<button class="back" data-go="week" style="position:absolute;left:6px;top:6px;background:#fffd;border-radius:50%" aria-label="Back">${BK()}</button></div><div class="box"><div class="meta"><span>${r.c}</span><span>${r.y}</span>${S.recA!==null?`<span>Planned ${sh(S.recA)}</span>`:""}</div><h2>${r.n}</h2>
   <h3>Ingredients</h3><ul>${r.ing.map(i=>`<li>${i}</li>`).join("")}</ul>
   <h3>Preparation</h3><ol class="steps">${r.steps.map((s,i)=>`<li>${s}</li>`).join("")}</ol>
   <p class="src">Based on: ${r.src} (shown as text only) · Photo: Libelle Lekker</p></div></div>`;

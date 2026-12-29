@@ -12,7 +12,7 @@ sources:
 
 # Xtra Meal Planner — Experience Spine
 
-> Scope: Story 1, "Plan a meal and find it again" (REQ-01 to REQ-14), and Story 2, "Change my mind" (REQ-15 to REQ-17). The visual identity is in [DESIGN.md](DESIGN.md). Where this file and a mockup disagree, this file wins.
+> Scope: Story 1, "Plan a meal and find it again" (REQ-01 to REQ-14 and REQ-19), and Story 2, "Change my mind" (REQ-15 to REQ-17, and REQ-18 if accepted). The visual identity is in [DESIGN.md](DESIGN.md). Where this file and a mockup disagree, this file wins.
 
 ## Foundation
 
@@ -96,7 +96,7 @@ Behavioral rules. Visual specs are in [DESIGN.md](DESIGN.md#components).
 | Recipe list cannot load | Add a meal | Show "We can't load the recipes right now." with a "Try again" button. Save stays disabled. |
 | Save fails (INV-3) | Add a meal | Do not show the meal as saved. Show: "Not saved. Something went wrong on this device. Your earlier meals are still there. Try again." Re-enable Save. Earlier meals stay unchanged (REQ-13). |
 | Recipe details cannot load | Recipe details | Show "We can't show this recipe right now. Your plan has not changed." with a "Try again" button and a back arrow. |
-| Photo fails to load | Cards, rows, details | Show a `{colors.photo-fallback}` tile with the category tag and the recipe name. Layout does not shift. |
+| No photo, or photo fails to load (REQ-19) | Cards, rows, details | Show a `{colors.photo-fallback}` tile with the category tag and the recipe name. Layout does not shift. Until the photo files are agreed (OQ-6), every recipe shows this tile. The "No photos" state in the prototype shows it. |
 | Offline | Any | The app works with what it has loaded. Saving still works on the device. No banner unless an action cannot finish. |
 | Focus | Any | VoiceOver and TalkBack show their own focus frame. Do not hide it. An external keyboard moves focus in reading order. |
 | Permissions | Any | The app asks for none, so there is no permission-denied state. |
@@ -159,7 +159,7 @@ The requirements do not say these things, but a customer would expect an answer.
 | A8 | Back button | The Android back button and gesture, and the iOS swipe-back gesture, go from Recipe details, Add a meal and Move meal back to Week, in the same way as the back arrow. They never leave the app from those screens. A stack navigator gives this. |
 | A9 | One customer, one device | There is no login. The plan lives on this device only. It does not sync to another device, and it is lost if the app is deleted. A new phone starts empty. |
 | A10 | App data and reinstall | Deleting the app deletes the plan. The app does not warn about this. Phone backups may restore it; that is up to the device. |
-| A11 | Photos | The app bundles the photos inside the app, so they show offline and never load from another website. The prototype loads Libelle Lekker photos from the internet for preview only. Photos make the app bigger by about 0.3 MB each at the prototype size. Sofia and Winston: photo files and rights. |
+| A11 | Photos | The app bundles the photos inside the app, so they show offline and never load from another website. The prototype loads Libelle Lekker photos from the internet for preview only. Photos make the app bigger by about 0.3 MB each at the prototype size. Sofia and Winston: photo files and rights (OQ-6). Until then the app shows the fallback tile (REQ-19). |
 | A12 | Recipe source link | The source link shows as plain text on Recipe details and is never opened by the app (INV-6). |
 | A13 | Recipe wording | Category and yield show as in the catalogue, in Dutch (for example "Hoofdgerecht", "4 personen") (INV-5). |
 | A14 | Screen orientation | Portrait is the design target on phones. Landscape on a phone uses the wider layout, with the left rail, and has not been reviewed. |
@@ -400,3 +400,5 @@ Decision (2026-12-29): a meal can move to a different week, and Remove needs bot
 | REQ-15 | Move a meal (any day, any week) | Planned meal card, Move meal; [Flow 4](#flow-4--change-my-mind-story-2) |
 | REQ-16 | Remove a meal (confirm, then undo) | Planned meal card, Remove confirmation, Undo; [Flow 4](#flow-4--change-my-mind-story-2) |
 | REQ-17 | Invalid move | State patterns "Invalid move" |
+| REQ-18 (proposed) | Confirm removal, then undo | Remove confirmation, Undo (9 seconds, N open in OQ-8) |
+| REQ-19 | Recipe photos, with fallback tile | Recipe card, recipe row, Recipe details; state pattern "No photo, or photo fails to load" |
