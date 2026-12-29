@@ -1,0 +1,63 @@
+# TC-S3-001, 002, 003, 009, 010, 014 (REQ-08, 09, INV-4)
+# Run: maestro test -e APP_URL=<exp:// address> e2e/s3-repeat-dialog.yaml
+appId: host.exp.Exponent
+name: S3 - confirm a repeat on the same day
+---
+- runFlow: subflows/open-demo-week.yaml
+- runFlow:
+    file: subflows/add-from-list.yaml
+    env:
+      DAY_LONG: "Tuesday 5 January"
+      DAY_SHORT: "Tuesday 5 Jan"
+      RECIPE: "Pompoenrisotto met pecorino"
+
+# TC-S3-002 / 003: different recipe same day, same recipe other day: no dialog
+- tapOn: "Add meal on Tuesday 5 January, button"
+- tapOn: "Add Hindestoofpot met vijgen en chocolade to Tuesday 5 Jan"
+- assertVisible: "Added to Tuesday 5 Jan"
+- assertNotVisible: "Already planned"
+- tapOn: "Add Pompoenrisotto met pecorino to Tuesday 5 Jan"
+- assertVisible: "Already planned"
+- assertVisible: ".*is already planned on Tuesday 5 January\\. Add it again\\?.*"
+- assertVisible: "Cancel, button"
+- assertVisible: "Add again, button"
+
+# TC-S3-010: Cancel leaves the plan unchanged and stays on the list
+- tapOn: "Cancel, button"
+- assertNotVisible: "Already planned"
+- assertVisible: "Add to Tuesday 5 Jan"
+- tapOn: "Back, button"
+- assertVisible: "Pompoenrisotto met pecorino"
+
+# TC-S3-003: same recipe on Wednesday, no dialog
+- runFlow:
+    file: subflows/add-from-list.yaml
+    env:
+      DAY_LONG: "Wednesday 6 January"
+      DAY_SHORT: "Wednesday 6 Jan"
+      RECIPE: "Pompoenrisotto met pecorino"
+
+# TC-S3-009: Add again saves an extra Tuesday risotto
+- tapOn: "Add meal on Tuesday 5 January, button"
+- tapOn: "Add Pompoenrisotto met pecorino to Tuesday 5 Jan"
+- assertVisible: "Already planned"
+- tapOn:
+    id: "dialog-confirm"
+- assertVisible: "Added to Tuesday 5 Jan"
+- tapOn: "Back, button"
+
+# TC-S3-014: a third add asks again; Cancel keeps two
+- tapOn: "Add meal on Tuesday 5 January, button"
+- tapOn: "Add Pompoenrisotto met pecorino to Tuesday 5 Jan"
+- assertVisible: "Already planned"
+- tapOn:
+    id: "dialog-cancel"
+- tapOn: "Back, button"
+
+# Two risotto rows on Tuesday survive a restart (TC-S3-016)
+- runFlow: subflows/reopen-demo-week.yaml
+- assertVisible:
+    text: "Pompoenrisotto met pecorino"
+    index: 1
+    below: "Tuesday 5 January"
+    above: "Add meal on Tuesday 5 January, button"

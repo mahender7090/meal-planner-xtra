@@ -1,0 +1,10 @@
+# Subflow: add one recipe to one day from the week view, then return to the week.
+# Env: DAY_LONG="Tuesday 5 January"  DAY_SHORT="Tuesday 5 Jan"  RECIPE="Pompoenrisotto met pecorino"
+appId: host.exp.Exponent
+---
+- tapOn: "Add meal on ${DAY_LONG}, button"
+- assertVisible: "Add to ${DAY_SHORT}"
+- tapOn: "Add ${RECIPE} to ${DAY_SHORT}"
+- assertVisible: "Added to ${DAY_SHORT}"
+- tapOn: "Back, button"
+- assertVisible: "My week"

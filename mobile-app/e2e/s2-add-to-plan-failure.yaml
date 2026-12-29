@@ -1,0 +1,28 @@
+# TC-S2-015 (REQ-10, INV-3): forced failed save from the recipe screen
+# Run: maestro test -e APP_URL=<exp:// address> e2e/s2-add-to-plan-failure.yaml
+appId: host.exp.Exponent
+name: S2 - failed Add to plan
+---
+- runFlow: subflows/open-demo-week.yaml
+- runFlow:
+    file: subflows/add-from-list.yaml
+    env:
+      DAY_LONG: "Tuesday 5 January"
+      DAY_SHORT: "Tuesday 5 Jan"
+      RECIPE: "Pompoenrisotto met pecorino"
+- tapOn:
+    id: "dev-fail-switch"
+- tapOn: "Open Pompoenrisotto met pecorino"
+- tapOn:
+    id: "day-chip-2027-01-07"
+- tapOn:
+    id: "add-to-plan"
+- assertVisible: "Problem saving the Meal. Please try again"
+- assertNotVisible: "Added to Thursday 7 Jan"
+- tapOn: "Back, button"
+- assertNotVisible:
+    text: "Pompoenrisotto met pecorino"
+    below: "Thursday 7 January"
+- assertVisible:
+    text: "Pompoenrisotto met pecorino"
+    below: "Tuesday 5 January"

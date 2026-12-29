@@ -1,0 +1,18 @@
+# TC-S2-007 (REQ-13): a yield in pieces is shown as written; plus INV-5 on a second recipe
+# Run: maestro test -e APP_URL=<exp:// address> e2e/s2-yield-in-pieces.yaml
+appId: host.exp.Exponent
+name: S2 - yield shown as written
+---
+- runFlow: subflows/open-demo-week.yaml
+- tapOn: "Add meal on Tuesday 5 January, button"
+- scrollUntilVisible:
+    element: "Open Rudolfjes"
+- tapOn: "Open Rudolfjes"
+- assertVisible: "Dessert · 25 stuks"
+- assertNotVisible: "Persons"
+- scrollUntilVisible:
+    element:
+      id: "recipe-source"
+- tapOn:
+    id: "recipe-source"
+- assertVisible: "Add to plan"

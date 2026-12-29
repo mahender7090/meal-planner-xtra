@@ -1,0 +1,38 @@
+# TC-S1-019, 021, 024 (REQ-10, INV-3, REQ-11)
+# Run: maestro test -e APP_URL=<exp:// address> e2e/s1-failure-and-retry.yaml
+appId: host.exp.Exponent
+name: S1 - failed save, retry, nothing persisted
+---
+- runFlow: subflows/open-demo-week.yaml
+- runFlow:
+    file: subflows/add-from-list.yaml
+    env:
+      DAY_LONG: "Tuesday 5 January"
+      DAY_SHORT: "Tuesday 5 Jan"
+      RECIPE: "Pompoenrisotto met pecorino"
+
+# TC-S1-019: failure switch on, add the stew to Tuesday
+- tapOn:
+    id: "dev-fail-switch"
+- tapOn: "Add meal on Tuesday 5 January, button"
+- tapOn: "Add Hindestoofpot met vijgen en chocolade to Tuesday 5 Jan"
+- assertVisible: "Problem saving the Meal. Please try again"
+- assertNotVisible: "Added to Tuesday 5 Jan"
+- tapOn: "Back, button"
+- assertNotVisible: "Hindestoofpot met vijgen en chocolade"
+- assertVisible: "Pompoenrisotto met pecorino"
+
+# TC-S1-024: nothing persisted after a restart
+- runFlow: subflows/reopen-demo-week.yaml
+- assertNotVisible: "Hindestoofpot met vijgen en chocolade"
+- assertVisible: "Pompoenrisotto met pecorino"
+
+# TC-S1-021: switch off (a restart resets it), same add now succeeds, once, without a dialog
+- runFlow:
+    file: subflows/add-from-list.yaml
+    env:
+      DAY_LONG: "Tuesday 5 January"
+      DAY_SHORT: "Tuesday 5 Jan"
+      RECIPE: "Hindestoofpot met vijgen en chocolade"
+- assertNotVisible: "Already planned"
+- assertVisible: "Hindestoofpot met vijgen en chocolade"

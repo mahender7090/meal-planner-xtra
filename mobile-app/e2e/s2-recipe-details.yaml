@@ -1,0 +1,58 @@
+# TC-S2-001, 002, 006, 008, 009, 010, 012, 011 (REQ-12, 13, 04, INV-4, INV-5)
+# Run: maestro test -e APP_URL=<exp:// address> e2e/s2-recipe-details.yaml
+appId: host.exp.Exponent
+name: S2 - open a recipe, read it, add it to a day
+---
+- runFlow: subflows/open-demo-week.yaml
+- runFlow:
+    file: subflows/add-from-list.yaml
+    env:
+      DAY_LONG: "Tuesday 5 January"
+      DAY_SHORT: "Tuesday 5 Jan"
+      RECIPE: "Pompoenrisotto met pecorino"
+
+# TC-S2-001 / 006: open from the planned meal; Dutch content, yield as written, no persons control
+- tapOn: "Open Pompoenrisotto met pecorino"
+- assertVisible: "Recipe"
+- assertVisible: "Pompoenrisotto met pecorino"
+- assertVisible: "Hoofdgerecht · 4 personen"
+- assertVisible: "Ingrediënten"
+- assertVisible: "Bereiding"
+- assertNotVisible: "Persons"
+- assertNotVisible: "Personen"
+
+# TC-S2-010: Tuesday is preselected and marked as already planned
+- assertVisible: "Add to day"
+- assertVisible: "● already planned"
+- assertVisible: "Tuesday 5 January, already planned, selected"
+
+# INV-5 (TC-S2-008): source is plain text, tapping does nothing, app stays on the recipe screen
+- scrollUntilVisible:
+    element:
+      id: "recipe-source"
+- tapOn:
+    id: "recipe-source"
+- assertVisible: "Add to plan"
+- assertVisible: "Recipe"
+
+# TC-S2-012: pick Thursday, Add to plan, toast, stay on the recipe screen
+- tapOn:
+    id: "day-chip-2027-01-07"
+- tapOn:
+    id: "add-to-plan"
+- assertVisible: "Added to Thursday 7 Jan"
+- assertVisible: "Add to plan"
+- tapOn: "Back, button"
+- assertVisible:
+    text: "Pompoenrisotto met pecorino"
+    below: "Thursday 7 January"
+    above: "Add meal on Thursday 7 January, button"
+
+# TC-S2-002 / 009: open from the recipe list; the day we came from is preselected
+- tapOn: "Add meal on Friday 8 January, button"
+- tapOn: "Open Pompoenrisotto met pecorino"
+- assertVisible: "Hoofdgerecht · 4 personen"
+- assertVisible: "Friday 8 January, selected"
+# TC-S2-011: Tuesday and Thursday carry the planned mark
+- assertVisible: "Tuesday 5 January, already planned"
+- assertVisible: "Thursday 7 January, already planned"

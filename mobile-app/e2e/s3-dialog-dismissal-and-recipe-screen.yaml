@@ -1,0 +1,47 @@
+# TC-S3-004, 012, 013 (REQ-08 from the recipe screen, REQ-09 tap outside, save failure after Add again)
+# Run: maestro test -e APP_URL=<exp:// address> e2e/s3-dialog-dismissal-and-recipe-screen.yaml
+appId: host.exp.Exponent
+name: S3 - repeat dialog from the recipe screen, dismissal, failure
+---
+- runFlow: subflows/open-demo-week.yaml
+- runFlow:
+    file: subflows/add-from-list.yaml
+    env:
+      DAY_LONG: "Tuesday 5 January"
+      DAY_SHORT: "Tuesday 5 Jan"
+      RECIPE: "Pompoenrisotto met pecorino"
+
+# TC-S3-004: recipe screen, Tuesday selected, Add to plan -> same dialog
+- tapOn: "Open Pompoenrisotto met pecorino"
+- tapOn:
+    id: "day-chip-2027-01-05"
+- tapOn:
+    id: "add-to-plan"
+- assertVisible: "Already planned"
+- assertVisible: ".*is already planned on Tuesday 5 January\\. Add it again\\?.*"
+
+# TC-S3-012: tap outside the dialog acts as Cancel
+- tapOn:
+    point: "50%,5%"
+- assertNotVisible: "Already planned"
+- assertVisible: "Add to plan"
+
+# TC-S3-013: failure switch on, Add again -> banner, no extra meal
+- tapOn: "Back, button"
+- tapOn:
+    id: "dev-fail-switch"
+- tapOn: "Open Pompoenrisotto met pecorino"
+- tapOn:
+    id: "day-chip-2027-01-05"
+- tapOn:
+    id: "add-to-plan"
+- tapOn:
+    id: "dialog-confirm"
+- assertVisible: "Problem saving the Meal. Please try again"
+- assertNotVisible: "Added to Tuesday 5 Jan"
+- tapOn: "Back, button"
+- assertNotVisible:
+    text: "Pompoenrisotto met pecorino"
+    index: 1
+    below: "Tuesday 5 January"
+    above: "Add meal on Tuesday 5 January, button"

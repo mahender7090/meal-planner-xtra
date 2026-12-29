@@ -1,0 +1,8 @@
+# Subflow: force-quit and reopen WITHOUT wiping the plan, then step to the demo week (REQ-11).
+appId: host.exp.Exponent
+---
+- stopApp
+- openLink: ${APP_URL}
+- assertVisible: "Week 53 · 2026"
+- tapOn: "Next week, button"
+- assertVisible: "4 – 10 Jan"

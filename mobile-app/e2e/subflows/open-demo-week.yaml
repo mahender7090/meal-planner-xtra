@@ -1,0 +1,9 @@
+# Subflow: fresh empty plan, then step from week 2026-W53 to the demo week 4 - 10 Jan 2027.
+# Assumes the simulator date is in 2026-W53 (28 Dec 2026 - 3 Jan 2027).
+appId: host.exp.Exponent
+---
+- runFlow: fresh-start.yaml
+- assertVisible: "Week 53 · 2026"
+- tapOn: "Next week, button"
+- assertVisible: "4 – 10 Jan"
+- assertVisible: "Week 1 · 2027"

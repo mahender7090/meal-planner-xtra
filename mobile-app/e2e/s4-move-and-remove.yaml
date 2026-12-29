@@ -1,0 +1,82 @@
+# TC-S4-001, 003, 004, 006, 011, 012, 013, 015, 017 (REQ-14, REQ-15)
+# Run: maestro test -e APP_URL=<exp:// address> e2e/s4-move-and-remove.yaml
+appId: host.exp.Exponent
+name: S4 - move one meal, remove the other
+---
+- runFlow: subflows/open-demo-week.yaml
+- runFlow:
+    file: subflows/add-from-list.yaml
+    env:
+      DAY_LONG: "Tuesday 5 January"
+      DAY_SHORT: "Tuesday 5 Jan"
+      RECIPE: "Pompoenrisotto met pecorino"
+- runFlow:
+    file: subflows/add-from-list.yaml
+    env:
+      DAY_LONG: "Tuesday 5 January"
+      DAY_SHORT: "Tuesday 5 Jan"
+      RECIPE: "Hindestoofpot met vijgen en chocolade"
+
+# TC-S4-001: meal actions sheet
+- tapOn: "Meal actions for Pompoenrisotto met pecorino, button"
+- assertVisible: "View recipe, button"
+- assertVisible: "Move to another day, button"
+- assertVisible: "Remove from plan, button"
+
+# TC-S4-003: day choice; the current day is dimmed and cannot be chosen
+- tapOn:
+    id: "action-move"
+- assertVisible: "Move to another day"
+- tapOn:
+    id: "day-chip-2027-01-05"
+- assertVisible:
+    id: "move-here"
+    enabled: false
+
+# TC-S4-004: move to Thursday
+- tapOn:
+    id: "day-chip-2027-01-07"
+- tapOn:
+    id: "move-here"
+- assertVisible:
+    text: "Pompoenrisotto met pecorino"
+    below: "Thursday 7 January"
+    above: "Add meal on Thursday 7 January, button"
+- assertVisible:
+    text: "Hindestoofpot met vijgen en chocolade"
+    below: "Tuesday 5 January"
+    above: "Add meal on Tuesday 5 January, button"
+
+# TC-S4-006: the move survives a restart
+- runFlow: subflows/reopen-demo-week.yaml
+- assertVisible:
+    text: "Pompoenrisotto met pecorino"
+    below: "Thursday 7 January"
+    above: "Add meal on Thursday 7 January, button"
+
+# TC-S4-013: Cancel on the remove dialog changes nothing
+- tapOn: "Meal actions for Hindestoofpot met vijgen en chocolade, button"
+- tapOn:
+    id: "action-remove"
+- assertVisible: "Remove from plan?"
+- tapOn:
+    id: "dialog-cancel"
+- assertVisible: "Hindestoofpot met vijgen en chocolade"
+
+# TC-S4-011 / 012: Remove deletes only the stew
+- tapOn: "Meal actions for Hindestoofpot met vijgen en chocolade, button"
+- tapOn:
+    id: "action-remove"
+- assertVisible: "Remove from plan?"
+- assertVisible: "Remove, button"
+- tapOn:
+    id: "dialog-confirm"
+- assertNotVisible: "Hindestoofpot met vijgen en chocolade"
+- assertVisible:
+    text: "Pompoenrisotto met pecorino"
+    below: "Thursday 7 January"
+
+# TC-S4-015 / 017: the removal survives a restart
+- runFlow: subflows/reopen-demo-week.yaml
+- assertNotVisible: "Hindestoofpot met vijgen en chocolade"
+- assertVisible: "Pompoenrisotto met pecorino"

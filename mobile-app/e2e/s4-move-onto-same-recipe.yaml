@@ -1,0 +1,58 @@
+# TC-S4-007, 008, 009 (REQ-14 with REQ-08)
+# Run: maestro test -e APP_URL=<exp:// address> e2e/s4-move-onto-same-recipe.yaml
+appId: host.exp.Exponent
+name: S4 - move onto a day that already holds the recipe
+---
+- runFlow: subflows/open-demo-week.yaml
+- runFlow:
+    file: subflows/add-from-list.yaml
+    env:
+      DAY_LONG: "Tuesday 5 January"
+      DAY_SHORT: "Tuesday 5 Jan"
+      RECIPE: "Pompoenrisotto met pecorino"
+- runFlow:
+    file: subflows/add-from-list.yaml
+    env:
+      DAY_LONG: "Thursday 7 January"
+      DAY_SHORT: "Thursday 7 Jan"
+      RECIPE: "Pompoenrisotto met pecorino"
+
+# TC-S4-007: moving Tuesday's risotto onto Thursday asks first
+- tapOn:
+    text: "Meal actions for Pompoenrisotto met pecorino, button"
+    index: 0
+- tapOn:
+    id: "action-move"
+- tapOn:
+    id: "day-chip-2027-01-07"
+- tapOn:
+    id: "move-here"
+- assertVisible: "Already planned"
+- assertVisible: ".*is already planned on Thursday 7 January\\. Add it again\\?.*"
+
+# TC-S4-008: Cancel keeps the meal on Tuesday
+- tapOn:
+    id: "dialog-cancel"
+- tapOn: "Cancel, button"
+- assertVisible:
+    text: "Pompoenrisotto met pecorino"
+    below: "Tuesday 5 January"
+    above: "Add meal on Tuesday 5 January, button"
+
+# TC-S4-009: Add again moves it; Thursday now holds two
+- tapOn:
+    text: "Meal actions for Pompoenrisotto met pecorino, button"
+    index: 0
+- tapOn:
+    id: "action-move"
+- tapOn:
+    id: "day-chip-2027-01-07"
+- tapOn:
+    id: "move-here"
+- tapOn:
+    id: "dialog-confirm"
+- assertVisible:
+    text: "Pompoenrisotto met pecorino"
+    index: 1
+    below: "Thursday 7 January"
+    above: "Add meal on Thursday 7 January, button"

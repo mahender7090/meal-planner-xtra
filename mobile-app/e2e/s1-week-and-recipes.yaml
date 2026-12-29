@@ -1,0 +1,50 @@
+# TC-S1-001, 003, 004, 006, 007, 008, 011 (REQ-01, 02, 03, 05, INV-2, INV-4)
+# Run: maestro test -e APP_URL=<exp:// address from `npm start`> e2e/s1-week-and-recipes.yaml
+# Assumes the simulator date is in week 2026-W53. For TC-S1-002 set the simulator time zone to another zone first.
+appId: host.exp.Exponent
+name: S1 - week view, stepping and recipe list
+---
+- runFlow: subflows/fresh-start.yaml
+
+# REQ-01 (TC-S1-001): current ISO week, empty days, no error
+- assertVisible: "Week 53 · 2026"
+- assertVisible: "28 Dec – 3 Jan"
+- assertVisible: "Nothing planned"
+
+# REQ-02 (TC-S1-003): next week
+- tapOn: "Next week, button"
+- assertVisible: "4 – 10 Jan"
+- assertVisible: "Week 1 · 2027"
+
+# REQ-02 (TC-S1-004): previous week
+- tapOn: "Previous week, button"
+- assertVisible: "28 Dec – 3 Jan"
+- tapOn: "Next week, button"
+- assertVisible: "4 – 10 Jan"
+
+# REQ-03 (TC-S1-006, 007, 008): all 11 catalogue recipes in Dutch, no pending recipe
+- tapOn: "Add meal on Tuesday 5 January, button"
+- assertVisible: "Add to Tuesday 5 Jan"
+- assertVisible: "Open Camembertkroketjes"
+- scrollUntilVisible:
+    element: "Open Gevulde nestjes van geitenkaas en zalm"
+- scrollUntilVisible:
+    element: "Open Groentetaartje met drie kazen en tomatenchutney"
+- scrollUntilVisible:
+    element: "Open Hasselbackaardappelen met gegrilde halloumi en een wintersalade"
+- scrollUntilVisible:
+    element: "Open Hindestoofpot met vijgen en chocolade"
+- scrollUntilVisible:
+    element: "Open Lamsschenkel met kruidenrisotto"
+- scrollUntilVisible:
+    element: "Open Marmercake met chocoladeglazuur"
+- scrollUntilVisible:
+    element: "Open Pompoenrisotto met pecorino"
+- scrollUntilVisible:
+    element: "Open Rudolfjes"
+- scrollUntilVisible:
+    element: "Open Sint-jakobsvrucht met vichyssoise van waterkers"
+- scrollUntilVisible:
+    element: "Open Sneeuwmuffins met witte chocolade en kokos"
+- assertNotVisible: ".*Buche.*"
+- assertNotVisible: ".*kerstboompjes.*"

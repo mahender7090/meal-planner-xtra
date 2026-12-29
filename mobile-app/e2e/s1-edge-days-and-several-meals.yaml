@@ -1,0 +1,72 @@
+# TC-S1-012, 013, 014, 015, 023, E2E-001 (REQ-04, 05, 06 accepted edges, 11)
+# Run: maestro test -e APP_URL=<exp:// address> e2e/s1-edge-days-and-several-meals.yaml
+appId: host.exp.Exponent
+name: S1 - Monday, Sunday, several meals on a day, persistence
+---
+- runFlow: subflows/open-demo-week.yaml
+
+# REQ-06 accepted edges: Mon 4 Jan and Sun 10 Jan
+- runFlow:
+    file: subflows/add-from-list.yaml
+    env:
+      DAY_LONG: "Monday 4 January"
+      DAY_SHORT: "Monday 4 Jan"
+      RECIPE: "Camembertkroketjes"
+- runFlow:
+    file: subflows/add-from-list.yaml
+    env:
+      DAY_LONG: "Sunday 10 January"
+      DAY_SHORT: "Sunday 10 Jan"
+      RECIPE: "Rudolfjes"
+
+# REQ-05: two different meals on Tuesday 5 Jan, same recipe on another day needs no dialog
+- runFlow:
+    file: subflows/add-from-list.yaml
+    env:
+      DAY_LONG: "Tuesday 5 January"
+      DAY_SHORT: "Tuesday 5 Jan"
+      RECIPE: "Pompoenrisotto met pecorino"
+- runFlow:
+    file: subflows/add-from-list.yaml
+    env:
+      DAY_LONG: "Tuesday 5 January"
+      DAY_SHORT: "Tuesday 5 Jan"
+      RECIPE: "Hindestoofpot met vijgen en chocolade"
+- runFlow:
+    file: subflows/add-from-list.yaml
+    env:
+      DAY_LONG: "Wednesday 6 January"
+      DAY_SHORT: "Wednesday 6 Jan"
+      RECIPE: "Pompoenrisotto met pecorino"
+
+- assertVisible:
+    text: "Camembertkroketjes"
+    below: "Monday 4 January"
+- assertVisible:
+    text: "Rudolfjes"
+    below: "Sunday 10 January"
+- assertVisible:
+    text: "Hindestoofpot met vijgen en chocolade"
+    below: "Tuesday 5 January"
+    above: "Add meal on Tuesday 5 January, button"
+- assertVisible:
+    text: "Pompoenrisotto met pecorino"
+    below: "Tuesday 5 January"
+    above: "Add meal on Tuesday 5 January, button"
+
+# REQ-11: force-quit, reopen, same meals on the same days
+- runFlow: subflows/reopen-demo-week.yaml
+- assertVisible:
+    text: "Camembertkroketjes"
+    below: "Monday 4 January"
+- assertVisible:
+    text: "Rudolfjes"
+    below: "Sunday 10 January"
+- assertVisible:
+    text: "Hindestoofpot met vijgen en chocolade"
+    below: "Tuesday 5 January"
+    above: "Add meal on Tuesday 5 January, button"
+- assertVisible:
+    text: "Pompoenrisotto met pecorino"
+    below: "Wednesday 6 January"
+    above: "Add meal on Wednesday 6 January, button"

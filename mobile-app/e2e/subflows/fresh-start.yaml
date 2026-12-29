@@ -1,0 +1,9 @@
+# Subflow: wipe Expo Go's stored plan, then open the app. Needs -e APP_URL=<exp:// address>.
+appId: host.exp.Exponent
+---
+- clearState
+- stopApp
+- openLink: ${APP_URL}
+- extendedWaitUntil:
+    visible: "My week"
+    timeout: 60000

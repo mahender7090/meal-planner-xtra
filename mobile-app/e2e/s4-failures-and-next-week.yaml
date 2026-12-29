@@ -1,0 +1,54 @@
+# TC-S4-010, 014, 018 (REQ-14/15 failure, REQ-18 / OKR-3 next week)
+# Run: maestro test -e APP_URL=<exp:// address> e2e/s4-failures-and-next-week.yaml
+appId: host.exp.Exponent
+name: S4 - failed move, failed remove, plan the following week
+---
+- runFlow: subflows/open-demo-week.yaml
+- runFlow:
+    file: subflows/add-from-list.yaml
+    env:
+      DAY_LONG: "Tuesday 5 January"
+      DAY_SHORT: "Tuesday 5 Jan"
+      RECIPE: "Pompoenrisotto met pecorino"
+
+# TC-S4-010: failed move keeps the meal on Tuesday
+- tapOn:
+    id: "dev-fail-switch"
+- tapOn: "Meal actions for Pompoenrisotto met pecorino, button"
+- tapOn:
+    id: "action-move"
+- tapOn:
+    id: "day-chip-2027-01-07"
+- tapOn:
+    id: "move-here"
+- assertVisible: "Problem saving the change. Please try again"
+- tapOn: "Cancel, button"
+- assertVisible:
+    text: "Pompoenrisotto met pecorino"
+    below: "Tuesday 5 January"
+    above: "Add meal on Tuesday 5 January, button"
+
+# TC-S4-014: failed remove keeps the meal
+- tapOn: "Meal actions for Pompoenrisotto met pecorino, button"
+- tapOn:
+    id: "action-remove"
+- tapOn:
+    id: "dialog-confirm"
+- assertVisible: "Problem saving the change. Please try again"
+- tapOn:
+    id: "dialog-cancel"
+- assertVisible: "Pompoenrisotto met pecorino"
+
+# TC-S4-018 (REQ-18): switch off by restarting, step to the following week and plan there
+- runFlow: subflows/reopen-demo-week.yaml
+- tapOn: "Next week, button"
+- assertVisible: "11 – 17 Jan"
+- runFlow:
+    file: subflows/add-from-list.yaml
+    env:
+      DAY_LONG: "Monday 11 January"
+      DAY_SHORT: "Monday 11 Jan"
+      RECIPE: "Rudolfjes"
+- assertVisible:
+    text: "Rudolfjes"
+    below: "Monday 11 January"
