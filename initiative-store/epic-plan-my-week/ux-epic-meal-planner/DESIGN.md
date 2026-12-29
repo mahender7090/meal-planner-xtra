@@ -1,6 +1,6 @@
 ---
 name: Xtra Meal Planner
-description: Mobile-first meal planner in the Xtra look, built for React Native (iOS, Android, and web). Navy header, teal confirmation, orange counts, real recipe photos.
+description: Mobile-first meal planner in the Xtra look, a native app for iOS and Android built with React Native. Navy header, teal confirmation, orange counts, real recipe photos.
 status: final
 updated: 2026-12-29
 colors:
@@ -147,17 +147,17 @@ Recipe names and recipe text show exactly as in the catalogue (Dutch). All other
 
 ## Layout & Spacing
 
-Mobile first. Design at 390 dp wide, then widen. All sizes below are dp (density-independent pixels; the same as px on web).
+Mobile first. Design at 390 dp wide, then widen to tablets. All sizes below are dp (density-independent pixels; the same as px on web).
 
 - **Phone (up to 767 dp):** one column. Header and day tabs stay at the top. Recipe cards stack, one per row. The main action button sticks to the bottom of the screen.
-- **Wide screens, web build or tablet (768 dp and up):** a left rail (260 px) holds the logo, week switcher and the seven days. The right side shows the selected day. Recipe cards sit in three columns.
+- **Tablets (768 dp and up):** a left rail (260 px) holds the logo, week switcher and the seven days. The right side shows the selected day. Recipe cards sit in three columns.
 - Spacing scale: `{spacing.1}` 4, `{spacing.2}` 8, `{spacing.3}` 12, `{spacing.4}` 16, `{spacing.5}` 24.
 - Every tap target is at least `{spacing.tap-min}` (44 dp) high and wide, the iOS minimum. On Android, extend the touch area to 48 dp with the touch-slop setting where space allows.
 - Keep the header clear of the status bar and notch, and the bottom button clear of the home indicator and the Android navigation bar (safe areas).
 
 ## Elevation & Depth
 
-Cards use a 2 dp border, not a shadow. The raised shadow (`shadow.raised`: a soft navy shadow on iOS, elevation 4 on Android) appears only on the chosen card. Hover lift exists on web only. The photo hero on recipe details is overlapped by a rounded white panel (`{rounded.xl}`) to give depth.
+Cards use a 2 dp border, not a shadow. The raised shadow (`shadow.raised`: a soft navy shadow on iOS, elevation 4 on Android) appears only on the chosen card. The photo hero on recipe details is overlapped by a rounded white panel (`{rounded.xl}`) to give depth.
 
 ## Shapes
 
@@ -165,19 +165,18 @@ Rounded everywhere, in four steps: `{rounded.sm}` photo thumbnails, `{rounded.md
 
 ## Components
 
-- **App header** (`{components.app-header}`): logo, title "Meal planner", week switcher (previous, label, next). The week label shows the date range and the week number. It also shows today's date.
-- **Day tab** (`{components.day-tab}`): short day name above the date number. The selected tab turns white (`{components.day-tab-selected}`). A day with meals shows an orange count (`{components.day-count-badge}`). Today shows a small orange dot.
-- **Recipe card** (`{components.recipe-card}`): photo at `{spacing.photo-card}` high, category tag on the photo, recipe name, and yield. A planned meal has a teal border (`{components.recipe-card-planned}`). A card the customer just chose gets a teal ring, a check mark, and a short pop animation (`{components.recipe-card-chosen}`).
-- **Recipe row** (Add a meal list): 64 px photo, name, category and yield. The chosen row gets a teal tint and a check mark.
-- **Planned-meal actions:** two secondary buttons side by side under each planned card, **Move** (navy outline) and **Remove** (dark red outline `{colors.error-ink}`). Each is at least 44 px high.
-- **Undo link:** a bold underlined "Undo" at the right end of the success message. At least 44 px high.
-- **Confirm dialog:** a white sheet (`{rounded.xl}`) over a dark navy scrim (`#0B1A2FA8`). On phone it sits at the bottom. On wide screens it is centred. Buttons: **Keep meal** (secondary) and **Remove** (dark red fill). **Keep meal** is the default.
-- **Buttons:** primary (`{components.button-primary}`) and secondary (`{components.button-secondary}`). A disabled primary button uses a lighter navy.
-- **Day chip** (`{components.chip-day}`): a day picker on the Add a meal screen.
-- **Messages:** `{components.message-error}` and `{components.message-success}`, with an icon and a bold first sentence.
-- **Install banner (web build only):** orange-tint strip with the text "Add to home screen" on a phone browser. On a desktop browser it reads "Install Meal planner on this computer". The native iOS and Android apps do not show it.
-- **Icons:** use one vector icon set, not emoji. Needed: back, previous week, next week, warning, success check, info, install. Emoji look different on each platform and are not allowed as icons.
-- **Bottom button bar:** solid `{colors.canvas}` with a 1 dp `{colors.hairline}` top line. No fade or gradient.
+- **App header** (`{components.app-header}`): logo, title "Meal planner", week switcher (previous, label, next). The week label shows the date range and the week number. It also shows today's date. Built with `View`, `Image`, `Text` and `Pressable`.
+- **Day tab** (`{components.day-tab}`): short day name above the date number. The selected tab turns white (`{components.day-tab-selected}`). A day with meals shows an orange count (`{components.day-count-badge}`). Today shows a small orange dot. Built with `Pressable` in a horizontal `ScrollView`.
+- **Recipe card** (`{components.recipe-card}`): photo at `{spacing.photo-card}` high, category tag on the photo, recipe name, and yield. A planned meal has a teal border (`{components.recipe-card-planned}`). A card the customer just chose gets a teal ring, a check mark, and a short pop animation (`{components.recipe-card-chosen}`). Built with `Pressable`, `Animated.View`, `Image` and `Text`.
+- **Recipe row** (Add a meal list): 64 dp photo, name, category and yield. The chosen row gets a teal tint and a check mark. Built with `Pressable`, `Image` and `Text`, in a `FlatList`.
+- **Planned-meal actions:** two secondary buttons side by side under each planned card, **Move** (navy outline) and **Remove** (dark red outline `{colors.error-ink}`). Each is at least 44 dp high. Built with `Pressable` and `Text`.
+- **Undo link:** a bold underlined "Undo" at the right end of the success message. At least 44 dp high. Built with `Pressable` and `Text`.
+- **Confirm dialog:** a white sheet (`{rounded.xl}`) over a dark navy scrim (`#0B1A2FA8`). On phone it sits at the bottom. On tablets it is centred. Buttons: **Keep meal** (secondary) and **Remove** (dark red fill). **Keep meal** is the default. Built with `Modal`, `Pressable`, `View` and `Text`.
+- **Buttons:** primary (`{components.button-primary}`) and secondary (`{components.button-secondary}`). A disabled primary button uses a lighter navy. Built with `Pressable` and `Text`.
+- **Day chip** (`{components.chip-day}`): a day picker on the Add a meal screen. Built with `Pressable` in a horizontal `ScrollView`.
+- **Messages:** `{components.message-error}` and `{components.message-success}`, with an icon and a bold first sentence. Built with `View`, a vector icon and `Text`.
+- **Icons:** use one vector icon set, not emoji. Needed: back, previous week, next week, warning, success check, info. Emoji look different on each platform and are not allowed as icons.
+- **Bottom button bar:** solid `{colors.canvas}` with a 1 dp `{colors.hairline}` top line. No fade or gradient. Built with a `View` placed below the scrolling content.
 
 ## Motion
 
