@@ -1,0 +1,18 @@
+# Agreed children of initiative-meal-planner. Table order is build order.
+
+[[epic]]
+id = 1
+slug = "epic-plan-a-week"
+title = "Plan a week and find it again"
+description = "A customer sees a week, schedules a recipe on a day and slot, returns to the same week and opens a planned meal to see its recipe."
+covers = ["CAP-1"]
+okrs = ["OKR-1", "OKR-2"]
+
+[[epic]]
+id = 2
+slug = "epic-change-your-mind"
+title = "Change your mind"
+description = "A customer moves or removes a planned meal without changing the recipe or other meals."
+covers = ["CAP-2"]
+okrs = ["OKR-3"]
+after = [{ epic = 1, needs = "the first slice verified: saved planned meals that persist" }]

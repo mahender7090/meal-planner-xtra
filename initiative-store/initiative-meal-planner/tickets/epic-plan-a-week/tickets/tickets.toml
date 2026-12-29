@@ -1,0 +1,29 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Customer plans a recipe on a day and finds it again"
+description = "A customer opens the week, steps to another week, schedules one recipe on a date in a chosen slot, reloads, and opens the planned meal to see its recipe details."
+verify = "Open the week of 4 January 2027, plan Pompoenrisotto met pecorino on Tuesday 5 January as dinner, restart the app in a normal window, reopen that week and open the meal to see its recipe details."
+covers = ["E01-REQ-01", "E01-REQ-02", "E01-REQ-03", "E01-REQ-04", "E01-REQ-05", "E01-REQ-06", "E01-REQ-11", "E01-REQ-12", "E01-REQ-13", "E01-REQ-14"]
+okrs = ["OKR-1", "OKR-2"]
+invariants = ["INV-1", "INV-2", "INV-3", "INV-4", "INV-5", "INV-6", "INV-8", "INV-9", "INV-10"]
+context = ["initiative-store/exercise/03-information-model.md", "initiative-store/exercise/05-customer-journey.md"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Customer plans several meals across the week"
+description = "A customer plans more meals in the same week, several on one day, with a confirmation for a repeated recipe on one date and a limit of 3 snacks a day."
+verify = "In the week of 4 January 2027 plan three meals on three days, add a lunch and a dinner on one day, add the same recipe twice on one date and confirm, then add a fourth snack and see it refused."
+covers = ["E01-REQ-07", "E01-REQ-08", "E01-REQ-09", "E01-REQ-10"]
+okrs = ["OKR-1"]
+invariants = ["INV-4", "INV-5", "INV-10"]
+context = ["initiative-store/exercise/04-business-rules.md", "initiative-store/exercise/05-customer-journey.md"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true

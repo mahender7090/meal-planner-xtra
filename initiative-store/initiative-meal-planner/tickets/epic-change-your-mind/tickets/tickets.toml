@@ -1,0 +1,14 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Customer moves or removes a planned meal"
+description = "A customer moves a planned meal to another date or slot, or removes it after confirming, and no other meal or recipe changes."
+verify = "Plan a meal, move it to another day and see it only there, then remove it after confirming and see the same recipe on another day stay."
+covers = ["E02-REQ-01", "E02-REQ-02", "E02-REQ-03", "E02-REQ-04", "E02-REQ-05", "E02-REQ-06", "E02-REQ-07", "E02-REQ-08"]
+okrs = ["OKR-3"]
+invariants = ["INV-2", "INV-5", "INV-7", "INV-10"]
+context = ["initiative-store/exercise/04-business-rules.md", "initiative-store/exercise/05-customer-journey.md"]
+after = ["epic-plan-a-week"]
+hitl = false
+risk = "low"
+refine = true
