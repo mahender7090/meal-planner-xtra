@@ -10,7 +10,7 @@ invariants: [INV-1, INV-2, INV-3, INV-4, INV-5, INV-6]
 context:
   - initiative-store/epic-plan-my-week/business-rule-decisions.md
 after: [1]
-refined: false
+refined: true
 hitl: false
 risk: low
 ---
