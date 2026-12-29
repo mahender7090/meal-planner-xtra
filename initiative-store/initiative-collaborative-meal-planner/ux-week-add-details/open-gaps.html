@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three gaps in the week, add and details screens</title>
+<style>
+*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}body{font-family:system-ui,sans-serif;background:#FAF7F2;color:#1F2A24;margin:0;padding:24px;line-height:1.4}
+h1{font-size:22px;margin:0 0 4px}.sub{color:#56615A;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;max-width:1100px}
+.card{background:#fff;border:1px solid #D9D3C7;border-radius:14px;padding:16px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;margin-bottom:8px}
+.t1{background:#FCEAE8;color:#8C1D18}.t2{background:#FFF1D6;color:#7A4B00}
+h2{font-size:17px;margin:0 0 6px}p{margin:6px 0;font-size:14.5px}
+.who{font-size:13px;color:#56615A}
+.mock{background:#FAF7F2;border:1px solid #D9D3C7;border-radius:10px;padding:10px;margin:10px 0;font-size:13px}
+.day{font-weight:700;margin-bottom:6px}
+.meal{display:flex;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;justify-content:space-between;gap:8px;background:#fff;border:1px solid #D9D3C7;border-radius:8px;padding:7px 9px;margin-bottom:5px}
+.chip{font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px;background:#E3F2EA;color:#14502F;white-space:nowrap}
+.slot{font-size:11px;font-weight:700;color:#56615A;text-transform:uppercase;letter-spacing:.04em;margin:6px 0 3px}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px}.vs h3{font-size:12px;margin:0 0 4px;color:#56615A}
+.err{background:#FCEAE8;color:#8C1D18;border:1px solid #E7B4AF;border-radius:8px;padding:8px 10px}
+.sel{border:1px solid #8A8F8B;border-radius:8px;padding:7px 9px;background:#fff}
+.seg{display:flex;border:1px solid #8A8F8B;border-radius:8px;overflow:hidden}.seg span{flex:1;text-align:center;padding:7px}.seg .on{background:#1F2A24;color:#fff;font-weight:700}
+.ask{font-weight:700;font-size:14px}
+</style></head><body>
+<h1>Drie hiaten in de drie schermen</h1>
+<p class="sub">Weekweergave, maaltijd toevoegen, receptdetails · getoetst aan de PRD, het oplossingsontwerp en de handoff, 29-12-2026</p>
+<div class="grid">
+
+<div class="card"><span class="tag t1">Het ene echte conflict</span>
+<h2>Maaltijdmomenten (slots)</h2>
+<p><b>PM:</b> hetzelfde recept mag twee keer op één dag staan (INV-23).<br><b>PO:</b> alleen in verschillende momenten, zoals ontbijt en lunch. Dit is open vraag 22 en staat nog niet in de PRD.</p>
+<div class="vs">
+<div class="mock"><h3>Nu (geen slots)</h3><div class="day">Donderdag 7 januari</div>
+<div class="meal"><span>Hindestoofpot…</span><span class="chip">✓ Chosen</span></div>
+<div class="meal"><span>Hindestoofpot…</span><span class="chip">✓ Chosen</span></div></div>
+<div class="mock"><h3>Als slots beslist worden</h3><div class="day">Donderdag 7 januari</div>
+<div class="slot">Lunch</div><div class="meal"><span>Hindestoofpot…</span><span class="chip">✓</span></div>
+<div class="slot">Avondeten</div><div class="meal"><span>Hindestoofpot…</span><span class="chip">✓</span></div>
+<div class="sel" style="margin-top:6px">Moment: Avondeten ▾</div></div>
+</div>
+<p class="ask">Vraag aan Rik: welke slots bestaan er, en is er altijd één verplicht? Nodig vóór de E01-stories.</p></div>
+
+<div class="card"><span class="tag t2">Kleine hiaat 1</span>
+<h2>Melding bij ongeldig recept (US-04)</h2>
+<p>Nog niet ontworpen. De schermen blokkeren al data buiten de week en een lege keuze, dus alleen een recept dat niet meer in de catalogus staat kan hier komen.</p>
+<div class="mock"><div class="err"><b>We couldn't add this meal.</b><br>That recipe is not in the catalogue, so it was not added.</div></div>
+<p class="who">Voorgestelde tekst van de analist (regel 8.2). De schermtekst blijft Engels. Kleine toevoeging aan het toevoegscherm.</p></div>
+
+<div class="card"><span class="tag t2">Kleine hiaat 2</span>
+<h2>"Add as: Chosen | Proposed"</h2>
+<p>Opgenomen omdat de PRD de planner laat kiezen, maar voorstellen hoort bij US-11 en stemmen bij E02.</p>
+<div class="mock"><div class="seg"><span class="on">Chosen</span><span>Proposed</span></div></div>
+<p class="ask">Vraag aan Suresh en Rik: houden in de eerste slice, of verbergen en altijd als Chosen toevoegen?</p></div>
+
+</div></body></html>
