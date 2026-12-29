@@ -1,7 +1,7 @@
 ---
 title: "Collaborative Meal Planner: High-Level Solution Design"
 template: solution-design
-version: 3.0.0
+version: 4.0.0
 status: draft
 created: "2026-12-29"
 updated: "2026-12-29"
@@ -18,14 +18,14 @@ sources:
 
 # Collaborative Meal Planner: High-Level Solution Design
 
-> Very high-level draft on the PM's PRD (v1.5.0, draft). Version 3 reflects the architect's direction: **bounded contexts, each with its own set of microservices, mixing existing Xtra BEES APIs (mocked during development) with new ARTX services.** The PRD's OKRs, scope, nouns, capabilities matrix and epic map are still empty, so contexts, capabilities and epics here are **proposals**. Items tagged `[ASSUMPTION: ...]` are unconfirmed.
+> Very high-level draft on the PM's PRD (v1.5.0, draft; OKR numbers still unreviewed). It shows **two views of one architecture**: the **target** view, where existing capabilities come from Xtra BEES, and the **exercise** view, where all backend data is exercise data served by mocks. The ARTX services are identical in both; the exercise adds an **insights dashboard** web page for the PM and PO. Items tagged `[ASSUMPTION: ...]` are unconfirmed.
 
 ## Table of Contents
 
 - [Executive summary](#executive-summary)
 - [Problem and constraints](#problem-and-constraints)
 - [Options considered](#options-considered)
-- [Proposed solution](#proposed-solution) (bounded contexts, building blocks, numbered capabilities)
+- [Proposed solution](#proposed-solution) (bounded contexts, target and exercise diagrams, numbered capabilities)
 - [Integration and data flows](#integration-and-data-flows)
 - [Operational and security posture](#operational-and-security-posture)
 - [Rollout and risks](#rollout-and-risks)
@@ -34,7 +34,7 @@ sources:
 
 ## Executive summary
 
-A User plans meals, optionally shares a link so Voters (no login) vote per meal and day, then decides, sets how many people eat, and gets a scaled shopping list that can become a Collect and Go basket. We split the backend into **bounded contexts**. Each ARTX context owns its data and its own small set of microservices. Capabilities that already exist in Xtra (identity, recipes, products, Collect and Go basket) stay in **Xtra BEES** and are called **directly** by the ARTX services (no anti-corruption layer, since BEES is well defined and managed by the same team). In development every BEES API is replaced by a **mock** serving the same API, switched by configuration. Two clients (User app, Voter page) talk to a BFF. Seventeen numbered capabilities (C1 to C17) map to four ARTX contexts and the PRD's provisional epics E01 to E04. Main decisions to confirm: which capabilities BEES really offers, and how many microservices a workshop team can run on a locked-down laptop.
+A User plans meals, optionally shares a link so Voters (no login) vote per meal and day, then decides, sets how many people eat, and gets a scaled shopping list that can go to the existing Collect and Go basket. The backend is split into **bounded contexts**, each owning its data and its own small set of microservices. Capabilities that already exist in Xtra (identity, recipes, products, basket) live in **Xtra BEES** and are called **directly** by ARTX services; there is no anti-corruption layer. **For this exercise all backend data is exercise data, so every BEES capability is replaced by a mock that serves the same kind of data**; switching to real BEES later is a configuration change. Capabilities C1 to C20 map to the PRD's CAP-1 to CAP-4 and epics E01 to E04. A small insights context records the events the PRD's OKRs need, and in the exercise a **web page** shows them to the PM and PO. Main open item for the architect: how the list reaches the existing basket (PRD OQ-3), proposed below.
 
 ## Problem and constraints
 
@@ -44,21 +44,24 @@ A User plans meals, optionally shares a link so Voters (no login) vote per meal 
 
 | ID | Constraint | Source |
 |---|---|---|
-| K1 | Two roles. **User** (Xtra app user) creates plans, adds and suggests meals, productises. **Voter** (anyone with the link, no account) only votes yes/no and sees all votes. | PRD |
-| K2 | Votes are advice only; the User keeps the final choice. | PRD |
-| K3 | One-hour vote window. If nobody votes, the User chooses alone. | PRD |
-| K4 | One vote per person per recipe and day; everyone sees all votes. Without login this is enforced loosely (name or device), accepted for a household. | PRD |
-| K5 | Productise uses a **mock** product catalogue, not real Xtra products. | PRD |
+| K1 | Two roles. **User** (Xtra app user) plans, adds meals, productises. **Voter** (anyone with the link, no account) only votes yes/no and sees all votes. | PRD, INV-5 |
+| K2 | Votes advise; the planner keeps the final choice. | INV-1 |
+| K3 | One-hour vote window; with no votes the planner chooses alone. | INV-3 |
+| K4 | One vote per person per recipe and day, loosely enforced (name or device); all votes visible to everyone with the link. | INV-2, INV-4 |
+| K5 | Productise uses a **mock** product catalogue. Scaling never changes a recipe. | PRD, INV-6 |
 | K6 | A planned meal stores a recipe `@id`, never a copy of the recipe. | Information model |
 | K7 | ISO weeks Monday to Sunday; "today" in Europe/Brussels; a meal's date belongs to its week; empty days valid. | Brief, BR1, BR3 |
 | K8 | A failed save is never shown as saved; invalid input is rejected with a clear message. | BR2, BR5 |
 | K9 | Screen text English, recipe text Dutch. Locked-down workstation: prefer what is already installed. | Brief |
-| K10 | **Existing Xtra capabilities come from the BEES API; new capabilities are built by ARTX. BEES is mocked during development.** | Architect direction |
-| K11 | **Each bounded context owns its data and its microservices; no shared database between contexts.** | Architect direction |
+| K10 | **Target:** existing Xtra capabilities come from BEES; new capabilities are built by ARTX. **Exercise:** all backend data is exercise data, served by mocks. | Architect direction |
+| K11 | Each bounded context owns its data and its microservices; no shared database between contexts. | Architect direction |
+| K12 | The PRD's OKRs are measured in production (weekly), so the system must record the events behind them. | PRD OKR-1 to OKR-3 |
+| K13 | Reuse the **existing** Collect and Go basket; never build a new basket, checkout or payment. | PRD scope |
+| K14 | **Exercise only:** a read-only web page shows the insights the PM and PO want to see (OKR progress and the plan-to-basket funnel). | Architect direction |
 
-**Scope deviation (PM-flagged):** the exercise brief excludes sharing, real login and shopping lists and assumes one simulated customer. This initiative deliberately includes them. `[ASSUMPTION: the facilitator accepts this deviation.]`
+**Scope deviation (PM-flagged):** the brief excludes sharing, real login and shopping lists and assumes one simulated customer; this initiative deliberately includes them. `[ASSUMPTION: the facilitator accepts this deviation.]`
 
-**Non-goals (to confirm in PRD scope):** real Xtra products, real checkout or payment, recipe authoring, recommendations, allergy/nutrition advice, groups beyond a household (OQ-2 working assumption), production deployment.
+**Out of scope (PRD "Never", not yet confirmed by the PM):** a new basket, checkout or payment; groups outside a household; real login for voters. **Later:** users suggesting meals into someone else's plan (OQ-1).
 
 ## Options considered
 
@@ -66,11 +69,11 @@ A User plans meals, optionally shares a link so Voters (no login) vote per meal 
 |---|---|---|---|
 | **0. Do nothing / original single-user brief** | Smallest effort. | Ignores the PM's chosen scope. | Fails K1 to K5. |
 | **A. Browser-only app** | No server. | No shared state or clock for voting. | Fails K1, K3, K4. Ruled out. |
-| **B. One modular monolith** (modules, one deployable) | Simplest to run and debug on a laptop. | Contexts share a deployable; weaker isolation; does not match the architect's direction. | Meets functional needs, not K11 as a deployment rule. |
-| **C. Bounded contexts, each with its own microservices** (chosen) | Clear ownership per context and team; contexts evolve and scale independently; BEES is called directly; mocks stand in for it in dev; fits a multi-team ARTX/BEES landscape. | More processes to run, test and observe; network failures between services; harder on a locked-down laptop; risk of over-splitting for a workshop. | Meets K1 to K11 with mitigations below. |
-| **D. Backend-as-a-service** | Fast realtime and auth. | External accounts, data leaves the laptop. | Risky for K9. Ruled out. |
+| **B. One modular monolith** | Simplest to run on a laptop. | Contexts share a deployable; does not match the architect's direction. | Works functionally, not K11 as a deployment rule. |
+| **C. Bounded contexts, each with its own microservices** (chosen) | Clear ownership per context; contexts evolve and scale independently; BEES is called directly, mocks stand in during the exercise. | More processes to run, test and observe; network failures between services; harder on a locked-down laptop; risk of over-splitting for a workshop. | Meets K1 to K13 with mitigations below. |
+| **D. Backend-as-a-service** | Fast realtime and auth. | External accounts; data leaves the laptop. | Risky for K9. Ruled out. |
 
-**Recommendation:** Option C, as directed. To keep it workable: split by **context first** and add services inside a context only when a clear reason exists (T1). Keep every service in the same repository, runnable with one start script, with in-memory or file storage per service in development.
+**Recommendation:** Option C, as directed. Split by **context first**; add services inside a context only when a clear reason exists (T1). Keep everything in one repository with one start script and light per-service storage in development.
 
 ## Proposed solution
 
@@ -78,18 +81,20 @@ A User plans meals, optionally shares a link so Voters (no login) vote per meal 
 
 | Context | Owner | Purpose | Services (proposed) | Owns data |
 |---|---|---|---|---|
-| **Planning** | ARTX | Weeks, plans, planned meals, suggestions, final choice. | `plan-service`, `suggestion-service` | Plans, planned meals (recipe `@id` + date), suggestions |
+| **Planning** | ARTX | Weeks, plans, planned meals, final choice. | `plan-service` | Plans, planned meals (recipe `@id` + date) |
 | **Voting** | ARTX | Share link, one-hour window, votes, popularity. | `share-link-service`, `vote-service` | Share links, voter tokens, votes, window times |
 | **Productise** | ARTX | People count, scaling, shopping list, product matching. | `scaling-service`, `shopping-list-service` | People count, scaled list |
-| **Basket hand-off** | ARTX | Turn a list into a basket; keep for store. | `basket-handoff-service` | Hand-off reference and status |
-| **Identity** | BEES (mocked in dev) | Who the Xtra User is. | existing BEES API | n/a (external) |
-| **Recipe catalogue** | BEES (mocked in dev) `[ASSUMPTION: BEES owns recipes]` | List recipes, details by `@id`. | existing BEES API | n/a (external) |
-| **Product catalogue** | BEES (mocked in dev) | Products for list matching. | existing BEES API | n/a (external) |
-| **Collect and Go basket** | BEES (mocked in dev) | Create a basket. | existing BEES API | n/a (external) |
+| **Basket hand-off** | ARTX | Send a list to the existing basket, or keep it as a list. | `basket-handoff-service` | Hand-off status |
+| **Insights** | ARTX | Record the events behind OKR-1 to OKR-3 and weekly measures; serve them to the dashboard. | `insights-service`, plus the **insights dashboard** web page (exercise) | Event log, weekly measures |
+| *Later:* suggestions | ARTX | Suggest meals into another's plan (OQ-1). | `suggestion-service` | Suggestions |
+| **Identity** | Target: BEES · Exercise: mock | Who the Xtra User is. | existing BEES / identity mock | External |
+| **Recipe catalogue** | Target: BEES `[ASSUMPTION]` · Exercise: mock with the 11 JSON-LD recipes | List recipes, details by `@id`. | existing BEES / recipe mock | External |
+| **Product catalogue** | Target: BEES `[ASSUMPTION]` · Exercise: mock | Products for matching list items (PRD: mock catalogue). | existing BEES / product mock | External |
+| **Collect and Go basket** | Target: BEES (existing) · Exercise: basket mock | Receive product lines and quantities. | existing BEES / basket mock | External |
 
-For the exercise the recipe catalogue is the 11 JSON-LD files, served by the recipe mock. Interface and API details are left to the developers of each context; this design fixes only the boundaries.
+For the exercise, all four external contexts are **exercise data behind mocks**. Mocks serve the same kind of data as BEES so ARTX services call them exactly as they will call BEES, with only the address changing. API and payload design is left to the developers of each context.
 
-### Building blocks
+### Target architecture (Xtra BEES)
 
 ```mermaid
 flowchart TB
@@ -102,7 +107,6 @@ flowchart TB
   subgraph ARTX["ARTX bounded contexts (own data per context)"]
     subgraph PLN["Planning"]
       PS[plan-service]
-      SS[suggestion-service]
     end
     subgraph VOT["Voting"]
       SL[share-link-service]
@@ -115,116 +119,176 @@ flowchart TB
     subgraph BKT["Basket hand-off"]
       BH[basket-handoff-service]
     end
+    subgraph INS["Insights"]
+      IS[insights-service]
+    end
   end
 
   BFF --> PS
-  BFF --> SS
   BFF --> SL
   BFF --> VS
   BFF --> SC
   BFF --> SH
   BFF --> BH
+  PS -. events .-> IS
+  VS -. events .-> IS
+  SH -. events .-> IS
+  BH -. events .-> IS
 
-  BFF -.-> BID
+  subgraph BEES["Xtra BEES APIs (existing, same team eventually)"]
+    BID[Identity]
+    BREC[Recipe catalogue]
+    BPRO[Product catalogue]
+    BBAS[Collect and Go basket]
+  end
+
+  BFF --> BID
   PS --> BREC
-  SS --> BREC
   SC --> BREC
   SH --> BPRO
   BH --> BBAS
+```
 
-  subgraph BEES["Xtra BEES APIs (existing, not ours)"]
-    BID[Identity API]
-    BREC[Recipe API]
-    BPRO[Product API]
-    BBAS[Collect and Go API]
+### Exercise architecture (all backend data is exercise data)
+
+```mermaid
+flowchart TB
+  User([User]) --> UA["User app"]
+  Voter([Voter, link]) --> VP["Voter page"]
+  PMPO([PM / PO]) --> DASH["Insights dashboard<br/>web page, read-only"]
+  UA --> BFF
+  VP --> BFF
+  DASH --> BFF
+  BFF["BFF / API gateway"]
+
+  subgraph ARTX["ARTX bounded contexts (same as target)"]
+    PS[plan-service]
+    SL[share-link-service]
+    VS[vote-service]
+    SC[scaling-service]
+    SH[shopping-list-service]
+    BH[basket-handoff-service]
+    IS[insights-service]
   end
 
-  subgraph MOCK["Mocks used in development"]
-    MID[Identity mock]
-    MREC["Recipe mock<br/>(11 JSON-LD)"]
-    MPRO[Product mock]
-    MBAS[Basket mock]
+  BFF --> PS
+  BFF --> SL
+  BFF --> VS
+  BFF --> SC
+  BFF --> SH
+  BFF --> BH
+  BFF --> IS
+  PS -. events .-> IS
+  VS -. events .-> IS
+  SH -. events .-> IS
+  BH -. events .-> IS
+
+  subgraph EX["Exercise data, served by mocks"]
+    MID["Identity mock<br/>one simulated User"]
+    MREC["Recipe mock<br/>11 JSON-LD recipes, read-only"]
+    MPRO["Product mock<br/>covers the 11 recipes"]
+    MBAS["Basket mock<br/>records product lines"]
   end
 
-  BID -. "dev: mock replaces" .-> MID
-  BREC -. "dev: mock replaces" .-> MREC
-  BPRO -. "dev: mock replaces" .-> MPRO
-  BBAS -. "dev: mock replaces" .-> MBAS
+  BFF --> MID
+  PS --> MREC
+  SC --> MREC
+  SH --> MPRO
+  BH --> MBAS
 ```
 
 **How the pieces talk**
-- Clients only call the BFF. The BFF checks the role (User or Voter link) and routes to the context's service APIs.
-- Services in different contexts call each other only through published APIs or events, never through another context's database (K11).
-- ARTX services call the BEES APIs **directly**. BEES is well defined and will be managed by the same team, so no anti-corruption layer is added. In development a mock serves the same API at the BEES address; switching between mock and real BEES is configuration (the BEES base address), not a code change.
-- `[ASSUMPTION: synchronous HTTP APIs for the first slice; events (e.g. "plan shared", "window closed") can be added when a need appears.]`
+- Clients only call the BFF. The BFF checks the role (User, or Voter by link) and routes to the context's services (INV-5).
+- Services in different contexts talk only through published APIs or events, never another context's database (K11).
+- ARTX services call BEES **directly**. BEES is well defined and will be managed by the same team, so there is no anti-corruption layer. The trade-off: ARTX code now depends on BEES's own concepts, accepted by the architect.
+- In the exercise a mock serves the same kind of data at the BEES address. The mock/real swap is a configuration change, not a code change.
+- `[ASSUMPTION: synchronous calls for the first slice; "events" to insights-service may be simple fire-and-forget messages or log lines. Developers decide.]`
+
+### Basket hand-off proposal (PRD OQ-3, architect's question)
+
+| Question | Proposal `[ASSUMPTION: to confirm with the BEES owner]` |
+|---|---|
+| How does the list reach the existing basket? | `basket-handoff-service` sends the product lines and quantities of a productised list to the Collect and Go basket (PRD seam). The exercise uses the basket mock. |
+| Who owns the basket? | BEES owns the basket; ARTX only sends lines and records the hand-off status. |
+| Keep as a list? | Yes: "list mode" stays in `shopping-list-service`; no basket call. |
+| Failure | Basket unavailable: the list is kept and the hand-off can be retried. |
 
 ### Data ownership
 
 | Data | Owner | Notes |
 |---|---|---|
-| Recipe | BEES Recipe API (mock in dev) | Read-only; never copied into a plan (K6). |
+| Recipe | Recipe catalogue (BEES target; mock in exercise) | Read-only; never copied into a plan (K6, INV-6). |
 | Planned meal (own id, date, recipe `@id`) | Planning | Same recipe on two dates = two planned meals (BR4). |
-| Suggestion | Planning | Visible to Voters; approval rule depends on OQ-1. |
-| Share link, vote, window | Voting | Link is an unguessable token. |
-| People count, scaled list | Productise | Derived from recipe and people; regenerated. |
-| Basket reference | Basket hand-off | Points to the BEES basket (mock in dev). |
+| Share link, vote, window | Voting | Link is an unguessable token. States: active, closed after the window. |
+| People count, scaled list | Productise | Derived from recipe and people; recipes never changed. |
+| Hand-off status | Basket hand-off | Points to the basket. |
+| Event log, weekly measures | Insights | Feeds OKR-1 to OKR-3. |
+| Product, basket | Product catalogue / Basket (BEES target; mocks in exercise) | External. |
 
 ### Numbered capabilities (proposed)
 
-| # | Capability | Epic | Context / services | Source |
+The PRD's four capabilities are **CAP-1 to CAP-4**. The numbered capabilities below (**C1 to C20**) break them into buildable pieces and name the context and service.
+
+| # | Capability | PRD CAP / Epic | Context / services | Source |
 |---|---|---|---|---|
-| **C1** | Create a plan for a few days or a week (ISO week, Brussels today, week navigation). | E01 | Planning / plan-service | UJ-1, K7 |
-| **C2** | Browse recipes and open a recipe's details. | E01 | Recipe API (BEES; mock in dev) | R2, R5 |
-| **C3** | Add a meal to a day (invalid recipe/date rejected; empty days valid). | E01 | Planning / plan-service | UJ-1, BR1 to BR5 |
-| **C4** | Persist the plan and restore it on return. | E01 | Planning / plan-service | R3, K8 |
-| **C5** | Suggest meals for given days as vote candidates. | E01 | Planning / suggestion-service | UJ-2 |
-| **C6** | Move or remove a planned meal without touching the recipe. | E01 | Planning / plan-service | R4, BR6 |
-| **C7** | Create and share a link to the plan. | E02 | Voting / share-link-service | UJ-2 |
-| **C8** | Voter opens the link and identifies by name or device (no login). | E02 | Voting / share-link-service, BFF | K1, K4 |
-| **C9** | Voter votes yes/no once per recipe and day. | E02 | Voting / vote-service | K4 |
-| **C10** | Everyone sees everyone's votes (refresh or polling). | E02 | Voting / vote-service | K4 |
-| **C11** | One-hour vote window; User can close early; popularity shown. | E02 | Voting / vote-service | K3 |
-| **C12** | User adds the chosen meal to a day; with no votes, chooses alone. | E01, E02 | Planning, Voting | K2, K3 |
-| **C13** | Set how many people eat; scale ingredient amounts. | E03 | Productise / scaling-service | UJ-1 |
-| **C14** | Generate a shopping list from the plan. | E03 | Productise / shopping-list-service | UJ-1 |
-| **C15** | Match list items to the (mock) product catalogue. | E03 | shopping-list-service → Product API (BEES) | K5 |
-| **C16** | Keep the list for a physical store (view/print). | E04 | Productise / shopping-list-service | UJ-1 |
-| **C17** | Convert the list to a Collect and Go basket. | E04 | Basket hand-off → Collect and Go API (BEES) | UJ-1 |
+| **C1** | Create a plan for a few days or a week (ISO week, Brussels today, week navigation). | CAP-1 / E01 | Planning / plan-service | UJ-1 |
+| **C2** | Browse recipes and open a recipe's details. | CAP-1 / E01 | Recipe catalogue (BEES; mock) | R2, R5 |
+| **C3** | Add a meal to a day (invalid rejected; empty days valid). | CAP-1 / E01 | Planning / plan-service | UJ-1, BR1 to BR5 |
+| **C4** | Persist the plan and restore it on return. | CAP-1 / E01 | Planning / plan-service | R3, K8 |
+| **C5** | Suggest meals into someone else's plan. **Later.** | (OQ-1) | Suggestions / suggestion-service | OQ-1 |
+| **C6** | Move or remove a planned meal without touching the recipe. | CAP-1 / E01 | Planning / plan-service | R4, BR6 |
+| **C7** | Create and share a link to the plan. | CAP-2 / E02 | Voting / share-link-service | UJ-2 |
+| **C8** | Voter opens the link and identifies by name or device (no login). | CAP-2 / E02 | Voting / share-link-service, BFF | INV-5 |
+| **C9** | Voter votes yes/no once per recipe and day. | CAP-2 / E02 | Voting / vote-service | INV-2 |
+| **C10** | Everyone with the link sees everyone's votes. | CAP-2 / E02 | Voting / vote-service | INV-4 |
+| **C11** | One-hour vote window; User can close early; popularity shown. | CAP-2 / E02 | Voting / vote-service | INV-3 |
+| **C12** | User adds the chosen meal to a day; with no votes, chooses alone. | CAP-1, CAP-2 / E01, E02 | Planning, Voting | INV-1, INV-3 |
+| **C13** | Set how many people eat; scale ingredient amounts (recipe unchanged). | CAP-3 / E03 | Productise / scaling-service | INV-6 |
+| **C14** | Generate a shopping list from the plan. | CAP-3 / E03 | Productise / shopping-list-service | UJ-1 |
+| **C15** | Match list items to the (mock) product catalogue. | CAP-3 / E03 | shopping-list-service → Product catalogue | K5 |
+| **C16** | Keep the list for a physical store (list mode). | CAP-4 / E04 | Productise / shopping-list-service | UJ-1 |
+| **C17** | Send the list to the existing Collect and Go basket. | CAP-4 / E04 | Basket hand-off / basket-handoff-service | K13 |
+| **C18** | Record the events behind OKR-1 to OKR-3 (plan shared, distinct voters, plan productised, list sent to basket) and show weekly measures. | all | Insights / insights-service | K12 |
+| **C19** | End-to-end test of the whole flow, plan to basket. | CAP-4 / E04 | all contexts (with mocks) | PRD scope |
+| **C20** | **Exercise:** insights dashboard, a read-only web page for the PM and PO: OKR-1 to OKR-3 against Passable / Good / Excellent, the plan-to-basket funnel (plans, shared, voted, productised, sent to basket) and the weekly trend. | all | Insights / dashboard page, insights-service | K14 |
 
 ```mermaid
 flowchart LR
-  subgraph E01["E01 Plan and propose · Planning"]
+  subgraph E01["E01 Plan and propose · CAP-1"]
     C1 --> C3 --> C4
     C2 --> C3
-    C5
     C6
     C12
   end
-  subgraph E02["E02 Share and vote · Voting"]
+  subgraph E02["E02 Share and vote · CAP-2"]
     C7 --> C8 --> C9 --> C10
     C9 --> C11
   end
-  subgraph E03["E03 Productise · Productise"]
+  subgraph E03["E03 Productise · CAP-3"]
     C13 --> C14 --> C15
   end
-  subgraph E04["E04 List to basket · Basket hand-off"]
+  subgraph E04["E04 List to basket · CAP-4"]
     C16
     C17
+    C19
   end
+  C18["C18 Record insight events (all epics)"]
+  C20["C20 Insights dashboard (exercise)"]
+  C18 --> C20
   C4 --> C7
-  C5 --> C7
   C11 --> C12
   C12 --> C13
   C4 --> C13
   C15 --> C16
   C15 --> C17
+  C17 --> C19
 ```
 
-**Suggested first slice:** C1 to C4 end to end through the BFF, against the Recipe mock (proves the mock/real swap). The first collaborative slice is C7 to C10. `[ASSUMPTION: the PO decides slicing.]`
+**First slice (PRD: first epic is E01):** C1 to C4 end to end through the BFF, against the recipe and identity mocks. The PM is least sure of E02 and E04, so those depend on OQ-1 to OQ-3 and the basket. `[ASSUMPTION: the PO decides slicing.]`
 
 ## Integration and data flows
 
-**Happy path: share, vote, decide, productise**
+**Happy path: share, vote, decide, productise, send to basket**
 
 ```mermaid
 sequenceDiagram
@@ -236,7 +300,8 @@ sequenceDiagram
   participant VS as vote-service
   participant SC as scaling-service
   participant SH as shopping-list-service
-  participant AD as BEES APIs (mock in dev)
+  participant BH as basket-handoff-service
+  participant EXT as External APIs (BEES target, mocks in exercise)
 
   U->>BFF: share plan
   BFF->>SL: create link
@@ -251,79 +316,87 @@ sequenceDiagram
   Note over VS: window ends after 1 hour (server clock)
   U->>BFF: see popularity, choose meal
   BFF->>PS: add chosen meal
-  PS->>AD: recipe exists?
+  PS->>EXT: recipe exists?
   U->>BFF: set people, productise
   BFF->>SC: scale amounts
-  SC->>AD: read recipe
+  SC->>EXT: read recipe
   BFF->>SH: build list
-  SH->>AD: match products
+  SH->>EXT: match products
   SH-->>U: shopping list
+  U->>BFF: send to basket
+  BFF->>BH: hand off lines and quantities
+  BH->>EXT: create basket
 ```
 
 **Failure and edge paths**
 - Invalid recipe, date outside the week, or storage failure: rejected with a message; nothing shown as saved; last saved plan intact (K8).
-- A service or BEES API (or its mock) is down: the BFF returns a clear message for that capability only; other capabilities keep working. Calls to BEES use timeouts and limited retries `[ASSUMPTION]`.
+- A service or external API (or its mock) is down: the BFF returns a clear message for that capability only; others keep working. Calls to external APIs use timeouts and limited retries `[ASSUMPTION]`.
 - Link unknown or window closed: Voter sees a read-only view with a message.
 - Same voter votes twice: one vote counts; whether a changed vote replaces it is open (Q4).
-- No votes after the window: User chooses alone (K3).
-- Collect and Go API fails: the list is kept; conversion can be retried.
+- No votes after the window: User chooses alone (INV-3).
+- Basket unavailable: the list is kept; hand-off can be retried.
 
-**Consistency:** each context is the single source of truth for its data. Across contexts we accept **eventual consistency** (e.g. a plan references a recipe `@id` that is checked when saved and again when shown). Vote writes enforce the one-vote rule and the window on the server clock. No distributed transactions: a multi-step action (e.g. choose meal, then regenerate the list) is retried or shown as out of date, never half-applied silently.
+**Consistency:** each context is the single source of truth for its data. Across contexts we accept **eventual consistency** (e.g. a plan references a recipe `@id` checked when saved and again when shown). Vote writes enforce the one-vote rule and window on the server clock. No distributed transactions: multi-step actions are retried or shown out of date, never half-applied silently. Insights events are best effort and must never block or fail a user action.
 
 ## Operational and security posture
 
-- **Identity (User):** from Xtra via BEES Identity (mocked in dev). `[ASSUMPTION]`
-- **Voters (no login):** capability link with a long random token; anyone with the link can vote (accepted by the PM). Voters hold a name or device token only. The BFF enforces that Voters can never add meals or productise.
-- **Service-to-service:** internal calls authenticated with a service token or network boundary `[ASSUMPTION; decide with the platform team]`; no service trusts a client-supplied role.
-- **Abuse:** loose vote enforcement allows repeat voting; accepted for households. Rate-limit votes, cap names, validate all ids and dates, render names and recipe text as text only.
-- **Privacy:** plans and votes reveal eating habits; link expiry and the one-hour window limit exposure. `[ASSUMPTION: no GDPR work for the exercise; flag before real use.]`
-- **Observability:** a correlation id from the BFF through every service call and BEES call, structured logs per service, a health endpoint per service. Essential once there are several services.
+- **Identity (User):** BEES identity in the target; one simulated User from the identity mock in the exercise. `[ASSUMPTION]`
+- **Voters (no login):** capability link with a long random token; anyone with the link can vote (accepted by the PM). Voters hold a name or device token only. The BFF enforces that Voters can never add meals or productise (INV-5), not just the UI.
+- **Service-to-service:** internal calls authenticated by a service token or network boundary `[ASSUMPTION; decide with the platform team]`; no service trusts a client-supplied role.
+- **Abuse:** loose vote enforcement allows repeat voting; accepted for households. Rate-limit votes, cap names, validate ids and dates, render names and recipe text as text only.
+- **Privacy:** plans and votes reveal eating habits; link expiry and the one-hour window limit exposure. Insights stores counts and ids, not names. `[ASSUMPTION: no GDPR work for the exercise; flag before real use.]`
+- **Insights dashboard (exercise, K14):** one read-only web page served through the BFF. It shows counts and ratios only (no names), so it can be opened by the PM and PO without a login in the exercise. `[ASSUMPTION: the exercise needs no real access control; a real release would restrict it to the PM and PO.]` Which charts it shows is a PM/PO decision (Q13); the starting set is in C20.
+- **Telemetry for OKRs (K12):** insights-service records the four events and computes OKR-1 (shared plans with at least 2 distinct voters), OKR-2 (plans with 3 or more meals that are productised) and OKR-3 (lists sent to the basket) weekly. CM-1 (first plan stays fast) is measured by a first-use task, not in production.
+- **Observability:** a correlation id from the BFF through every service call and external call, structured logs per service, a health endpoint per service.
 - **Time:** window and week logic on the server in Europe/Brussels, in one place per context.
-- **Interfaces:** API shapes, payloads and test approach per service are developer decisions, made when each context is built. The architecture only requires that a mock and the real BEES API are interchangeable, with only the BEES address changing.
+- **Interfaces:** API shapes, payloads and test approach per service are developer decisions made when each context is built. The architecture requires only that a mock and the real BEES API are interchangeable, with only the address changing.
 - **No AI/probabilistic components.**
 
 ## Rollout and risks
 
-**Rollout:** demo only. Order: mocks first, then E01 (Planning), E02 (Voting), E03 (Productise), E04 (Basket hand-off). Real BEES is wired in later by changing the BEES address in configuration. No production deployment.
+**Rollout:** exercise only. Order: mocks first, then E01 (Planning), E02 (Voting), E03 (Productise), E04 (Basket hand-off and end-to-end test), with insight events added as each epic lands and the dashboard page growing with them. Real BEES is wired in later by changing the BEES address in configuration. No production deployment.
 
 | # | Risk | Mitigation |
 |---|---|---|
-| T1 | **Over-splitting.** Many microservices for a short workshop means many processes, ports and contracts to build and run. | Start with one deployable per context (with services as clear internal modules) and split a service out only when it earns it; or keep to the proposed 7 ARTX services at most. Same repo, one start script. |
+| T1 | **Over-splitting.** Many microservices for a short workshop mean many processes and ports. | Start with one deployable per context (services as clear internal modules) and split out only when it earns it; otherwise stay within the 7 ARTX services shown (8 with the later suggestion-service). Same repo, one start script. |
 | T2 | **Runtime and locked-down laptop.** Several services plus mocks may be blocked or heavy. | Check what is installed (Node and Python are present on this machine); one runtime for all services; in-memory or file storage per service; avoid containers unless already available. |
-| T3 | **BEES capabilities unknown or changing.** Mocks may drift from the real API. | BEES is well defined and owned by the same team; developers keep mocks aligned with it and re-check when BEES changes. |
-| T4 | **Scaling free-text ingredients.** Recipes are Dutch text strings ("300 g arborio- of carnarolirijst", "2 el geraspte pecorino", "pompoenpitolie" with no amount); yields vary ("4 personen", "25 stuks"). | Decide a scaling rule (scale parseable leading amounts; show the rest unscaled and flagged; define pieces vs persons). Needs PO and analyst rules. |
-| T5 | **Product matching** from free text to a mock catalogue. | Mock catalogue covers the 11 recipes' ingredients; unmatched items stay on the list. |
-| T6 | **Distributed failures and consistency** between contexts. | Timeouts, retries, idempotent writes, clear partial-failure messages; eventual consistency accepted where stated. |
-| T7 | **One-hour window and clocks.** | Server clock only; store window start and end; define behaviour on service restart. |
+| T3 | **BEES unknown or changing; mocks drift.** | BEES is well defined and owned by the same team; developers keep mocks aligned and re-check when BEES changes. |
+| T4 | **Scaling free-text ingredients.** Recipes are Dutch text strings ("300 g arborio- of carnarolirijst", "2 el geraspte pecorino", "pompoenpitolie" with no amount); yields vary ("4 personen", "25 stuks"). INV-6 forbids changing the recipe. | Decide a scaling rule (scale parseable leading amounts; show the rest unscaled and flagged; define pieces vs persons). Needs PO and analyst rules. |
+| T5 | **Product matching** from free text to the mock catalogue. | Mock covers the 11 recipes' ingredients; unmatched items stay on the list. |
+| T6 | **Distributed failures and consistency** between contexts. | Timeouts, retries, idempotent writes, clear partial-failure messages. |
+| T7 | **One-hour window and clocks.** | Server clock only; store window start and end; define behaviour on restart. |
 | T8 | **Loose voter identity** allows repeat voting. | Accepted by PM; document; rate-limit. |
 | T9 | **ISO week/year errors** around New Year (1 to 3 Jan 2027 = 2026-W53) and Brussels time. | One tested date routine in Planning; acceptance example on those dates. |
-| T10 | **Scope risk:** large initiative for a short workshop, beyond the brief. | Thin slices; E01 then E02 first; confirm deviation with the facilitator. |
-| T11 | **Rules decided silently** (several meals per day, double save, suggestions into someone's plan). | Keep as open questions (Q3, Q4); owners are PM/PO/analyst. |
+| T10 | **Scope risk:** large initiative for a short workshop; beyond the brief. | Thin slices; E01 then E02; confirm deviation with the facilitator. |
+| T11 | **Rules decided silently** (several meals per day, double save, vote changes). | Keep as open questions (Q3, Q4). |
+| T12 | **OKRs measured in production, but the exercise has no production.** | Insights records and computes measures in the exercise; numbers come from test runs only, not real usage. |
 
 | Approver | Area | Status |
 |---|---|---|
-| Anand (Architect) | Architecture | Draft |
-| Rik (PM) | Scope, capability grouping, open PRD questions | Not yet reviewed |
+| Anand (Architect) | Architecture, OQ-3 | Draft |
+| Rik (PM) | Scope, OKR numbers, open PRD questions | Not yet reviewed |
 | PO `[ASSUMPTION]` | Epic and story slicing | Not yet reviewed |
-| BEES API owners `[ASSUMPTION]` | Which capabilities BEES offers | Not yet contacted |
+| BEES owners `[ASSUMPTION]` | Which capabilities BEES offers; basket hand-off | Not yet contacted |
 | Facilitator | Scope deviation from brief | Not yet raised |
 
 ## Cost and effort
 
-Moderate to high for a workshop. `[ASSUMPTION: a small team can deliver E01 and E02 in the workshop; E03 and E04 are stretch.]` Main drivers: the number of services and contracts (T1), mocks for four BEES capabilities (T3), the Vote logic (window, identity, tally), and ingredient scaling and matching (T4, T5). Infrastructure cost is nil for the demo (local runtimes, light storage). Real BEES integration would add effort and dependencies on BEES teams later; mocks keep that at zero for now.
+Moderate to high for a workshop. `[ASSUMPTION: a small team can deliver E01 and E02 in the workshop; E03 and E04 are stretch.]` Main drivers: the number of services (T1), mocks for four external capabilities (T3), vote logic (window, identity, tally), ingredient scaling and matching (T4, T5), insights events, and the end-to-end test. Infrastructure cost is nil for the exercise. Real BEES integration adds effort later; mocks keep that at zero for now.
 
 ## Open questions
 
 | # | Question | Owner | Needed by |
 |---|---|---|---|
-| Q1 | Which of identity, recipes, products and Collect and Go does BEES really offer? | Anand / BEES owners | Before epic design |
+| Q1 | Which of identity, recipes, products and Collect and Go does BEES really offer in the target view? | Anand / BEES owners | Before epic design |
 | Q2 | Is the scope deviation from the brief accepted? | Rik (PM) / facilitator | Before epics |
-| Q3 | Can a user suggest a meal into someone else's plan (PRD OQ-1)? Approval rules? | Rik (PM) | Before E02 |
+| Q3 | Suggest meals into someone else's plan (PRD OQ-1): later, and which approval rules? | Rik (PM) | Before E02 |
 | Q4 | Vote rules: can a voter change their vote? Double submission? Several meals per day? Same recipe twice a day? | PM / PO / analyst | Before C9 story |
-| Q5 | Are groups beyond a household users (PRD OQ-2)? | Rik (PM) | Before scope final |
+| Q5 | Groups beyond a household (PRD OQ-2)? | Rik (PM) | Before scope final |
 | Q6 | Scaling rule for free-text ingredients and pieces vs persons (T4). | PO / analyst | Before E03 |
 | Q7 | Is the User app a new app or inside an existing Xtra app? | Rik / facilitator | Before E01 |
 | Q8 | Link lifetime and expiry after the window closes. | PM | Before E02 |
-| Q9 | Service granularity: is one service per context enough for the workshop, or do we want the proposed 7 services? | Anand / team | Before story slicing |
+| Q9 | Service granularity: one service per context at first, or the proposed 7? | Anand / team | Before story slicing |
 | Q10 | Can the workstation run several local services (runtime, ports)? | Anand / facilitator | Before E01 build |
-| Q11 | Who formally approves this design? | Anand | Before sharing |
+| Q11 | Confirm the basket hand-off proposal (PRD OQ-3) with the BEES owner. | Anand | Before E04 |
+| Q12 | Who formally approves this design? | Anand | Before sharing |
+| Q13 | Which insights do the PM and PO want on the dashboard (OKR progress, funnel, trend, anything else)? Is the dashboard also needed in the target view? | Rik (PM) / PO | Before E01 build |
