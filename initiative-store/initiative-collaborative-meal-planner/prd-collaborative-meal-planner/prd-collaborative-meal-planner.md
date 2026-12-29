@@ -73,7 +73,7 @@ Built on the Xtra exercise brief ([business case](../../exercise/01-lean-busines
 
 ## Scope and non-goals
 
-**Scope deviation (decided by the PM, to flag to PO, architect and facilitator):** the exercise brief lists household sharing, real login, shopping lists and checkout as out of scope, and assumes one simulated customer. This initiative deliberately includes sharing, voting and a shopping list that goes to the existing basket.
+**Scope deviation (confirmed by Rik Behaeghe, PM, 2026-12-29, at the facilitator's request):** the exercise brief lists household sharing, real login, shopping lists and checkout as out of scope, and assumes one simulated customer. This initiative deliberately includes sharing, voting and a shopping list that goes to the existing basket.
 
 **In now**
 - Create a plan for one week, and add meals to days.
@@ -87,6 +87,7 @@ Built on the Xtra exercise brief ([business case](../../exercise/01-lean-busines
 - The real Collect and Go basket handoff. The exercise uses a stub (E04).
 
 **Never**
+- An insights dashboard (dropped by the PM, 2026-12-29).
 - Checkout or payment, and a real basket in this exercise.
 - Groups outside a household (events, offices).
 - Real login for voters.
@@ -114,6 +115,11 @@ Built on the Xtra exercise brief ([business case](../../exercise/01-lean-busines
 - **INV-19 — Brief working rules:** The system shall read "today" from the device clock in the Europe/Brussels time zone, shall open on the week that contains today, shall let the user step to the previous and next week, shall show screen text in English while recipe content stays as in the Dutch catalogue, and shall keep stored data after the browser or app is fully closed and reopened in a normal window. It shall need no installs beyond what a locked-down work laptop already has.
 - **INV-20 — A plan is one week:** The system shall hold a plan as exactly one ISO week (Monday to Sunday, so 1 to 3 January 2027 belong to week 2026-W53), and the share link shall share that week only. Days that cross a week boundary belong to two plans, each with its own link.
 - **INV-21 — Vote record:** The system shall keep each vote as its own record tied to one plan, one day, one catalogue recipe by `@id`, and one voter name, so the same recipe proposed on two days has two separate sets of votes.
+- **INV-23 — Same recipe twice:** The system shall allow the same recipe twice on one day as two separate meals, and IF the user saves twice, THEN the system shall create one meal only.
+- **INV-24 — Decision closes voting:** WHEN the planner decides on a proposed meal, the system shall close voting for the whole plan.
+- **INV-25 — Piece yields:** The system shall scale a recipe yielded in pieces by pieces per person (the yield divided by the recipe's persons), and where the recipe states no persons, shall use the people count as a multiplier of the recipe, rounded up to whole pieces.
+- **INV-26 — Merge by product:** The system shall merge ingredient lines that match the same mock product, and IF a line matches no product, THEN the system shall keep it as a separate line and mark it "no product found".
+- **INV-27 — Pack size:** The system shall give each mock product a pack size and unit, and shall express basket quantities as packs rounded up.
 - **INV-22 — List language:** The system shall show shopping list labels in English and ingredient and product names as in the Dutch recipes, and the mock product catalogue shall use the Dutch names so a lookup by name works.
 - **INV-18 — Scaling:** The system shall leave an ingredient without a quantity as "to taste" and shall not scale it, shall scale piece-based yields in proportion and round up to whole pieces, shall merge the same units across recipes (g with g, l with l), and shall show amounts rounded to one decimal.
 
@@ -203,7 +209,7 @@ Saved for this epic:
 | ID | Decision or question | Owner | Needed by |
 |---|---|---|---|
 | OQ-3 | **Settled by the architect (Anand, 2026-12-29).** Sharing is real in logic and local in deployment (one machine, localhost). The vote clock is the server's, so it is the same for everyone. The Voter is shown in a second browser profile or tab on a real link page. The basket is a mock in the exercise. See Decisions D1 and D3 and the basket hand-off proposal in [the solution design](../../solution-design-meal-planner/solution-design-meal-planner.md). | Architect | Done |
-| OQ-4 | Confirm the scope deviation (sharing, voting, shopping list and basket are out of scope or absent in the brief). | Facilitator | Before E02 is written |
+| OQ-4 | **Closed.** The scope deviation (sharing, voting, shopping list and basket) is confirmed by Rik Behaeghe (PM) on 2026-12-29, at the facilitator's request. | PM | Done |
 
 OQ-1 (suggestions, planner approves) and OQ-2 (household only) are settled: see INV-15 and Scope.
 
