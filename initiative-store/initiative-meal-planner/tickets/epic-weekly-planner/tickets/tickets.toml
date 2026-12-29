@@ -1,0 +1,35 @@
+# epic-weekly-planner's agreed stories, in build order.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Build the week and schedule a meal"
+description = "A customer opens a week, steps to the previous/next week (including across the 2026-W53 year boundary), browses the catalogue, and schedules a chosen recipe onto a day — including the multi-meal, repeat-recipe, idempotent-save, and reject edge cases."
+verify = "A customer schedules a meal on the open week's Monday, repeats the same recipe later that day, and sees both; a date outside the open week and an unknown recipe reference are both rejected with a message; a retried Add tap yields one planned meal."
+covers = ["E01-REQ-01", "E01-REQ-02", "E01-REQ-03", "E01-REQ-04", "E01-REQ-05", "E01-REQ-06", "E01-REQ-07", "E01-REQ-08", "E01-REQ-09", "E01-REQ-10", "E01-REQ-11"]
+okrs = ["OKR-1"]
+invariants = ["INV-1", "INV-2", "INV-4", "INV-5"]
+context = ["initiative-store/initiative-meal-planner/ux-mobile-design/EXPERIENCE.md", "initiative-store/initiative-meal-planner/ux-mobile-design/DESIGN.md", "initiative-store/initiative-meal-planner/arch-spine-meal-planner/arch-spine-meal-planner.md"]
+references = ["design — initiative-store/initiative-meal-planner/ux-mobile-design/EXPERIENCE.md#1-week-r1-journey-see-the-week", "design — initiative-store/initiative-meal-planner/ux-mobile-design/EXPERIENCE.md#2-recipes-r2-journey-choose-a-meal", "design — initiative-store/initiative-meal-planner/ux-mobile-design/EXPERIENCE.md#3-add-to-day-sheet-r2-journey-save-it", "design — initiative-store/initiative-meal-planner/ux-mobile-design/DESIGN.md", "architecture — initiative-store/initiative-meal-planner/arch-spine-meal-planner/arch-spine-meal-planner.md (AD-3, AD-4, AD-5, AD-6, AD-7, AD-9, AD-10)"]
+after = []
+hitl = false
+risk = "medium"
+unknown = "Backend (/v1) and BFF (/api) contracts for E01 are not yet written (arch-spine Contract index) — owner: Architect, via a fresh arch-epic chat."
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Return to the plan and inspect it"
+description = "A customer leaves and returns to the planner, including after a full app restart, and finds every saved planned meal on its correct date; opening a planned meal shows its live recipe detail looked up from the catalogue by @id."
+verify = "After scheduling a meal, fully quitting and relaunching the app shows it on the same day; opening it shows the recipe's name, category, yield, ingredients and steps read live from the catalogue."
+covers = ["E01-REQ-12", "E01-REQ-13"]
+okrs = ["OKR-2", "OKR-3"]
+invariants = ["INV-5"]
+context = ["initiative-store/initiative-meal-planner/ux-mobile-design/EXPERIENCE.md", "initiative-store/initiative-meal-planner/arch-spine-meal-planner/arch-spine-meal-planner.md"]
+references = ["design — initiative-store/initiative-meal-planner/ux-mobile-design/EXPERIENCE.md#5-return-later-r3", "design — initiative-store/initiative-meal-planner/ux-mobile-design/EXPERIENCE.md#4-recipe-detail-r5-journey-check-the-recipe", "architecture — initiative-store/initiative-meal-planner/arch-spine-meal-planner/arch-spine-meal-planner.md (AD-2, AD-4, AD-5)"]
+after = [1]
+hitl = false
+risk = "low"
+unknown = "Backend (/v1) and BFF (/api) contracts for E01 are not yet written (arch-spine Contract index) — owner: Architect, via a fresh arch-epic chat."
+refine = true

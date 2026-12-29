@@ -13,7 +13,7 @@ companions:
   - initiative-store/initiative-meal-planner/ux-mobile-design/DESIGN.md
   - initiative-store/initiative-meal-planner/ux-mobile-design/EXPERIENCE.md
 after: []
-refined: false
+refined: true
 risk: medium
 ---
 
@@ -31,9 +31,9 @@ A customer schedules a meal on a day of their choosing, closes and reopens the a
 
 | ID | Measure | Baseline | Passable | Good | Excellent | How Measured | Owning Stories |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| OKR-1 — First-use scheduling | % of first-time participants who schedule 3 meals on different days within 3 minutes, unaided | 0 (not built) | 6/10 | 8/10 | 9/10 within 2 min | Moderated first-use task from the weekly view | TBD at story slicing |
-| OKR-2 — Retrieval | % of participants who reopen the plan and correctly identify a specified day's meal within 30s | 0 (not built) | 7/10 | 9/10 | 10/10 within 15s | Separate retrieval task after closing and reopening | TBD at story slicing |
-| OKR-3 — Repeat planning (baseline only) | % of pilot participants who plan week 1 and also schedule week 2 | 0 (not built) | 2/10 | 4/10 | 6/10 | Two-week pilot; not measured by this build — this epic supplies the baseline loop | TBD at story slicing |
+| OKR-1 — First-use scheduling | % of first-time participants who schedule 3 meals on different days within 3 minutes, unaided | 0 (not built) | 6/10 | 8/10 | 9/10 within 2 min | Moderated first-use task from the weekly view | S1 |
+| OKR-2 — Retrieval | % of participants who reopen the plan and correctly identify a specified day's meal within 30s | 0 (not built) | 7/10 | 9/10 | 10/10 within 15s | Separate retrieval task after closing and reopening | S1, S2 |
+| OKR-3 — Repeat planning (baseline only) | % of pilot participants who plan week 1 and also schedule week 2 | 0 (not built) | 2/10 | 4/10 | 6/10 | Two-week pilot; not measured by this build — this epic supplies the baseline loop | S2 |
 
 ## Invariants
 
@@ -42,6 +42,29 @@ A customer schedules a meal on a day of their choosing, closes and reopens the a
 - **INV-3 — Empty days are valid:** The Mealplanner shall treat a day with no planned meal as a valid, normal state.
 - **INV-4 — Independent identity:** The Mealplanner shall give each planned meal its own identity, even when two planned meals share the same recipe reference.
 - **INV-5 — No false saves:** IF a save operation fails, THEN the Mealplanner shall not display the planned meal as saved.
+
+## Requirements
+
+- **E01-REQ-01 (OKR-2) — Weekly view:** WHEN a customer opens the planner, the Mealplanner shall display the selected week's seven days (Monday–Sunday) and what is planned on each, the surface the retrieval task measures.
+- **E01-REQ-02 — Week navigation:** WHEN a customer steps to the previous or next week, the Mealplanner shall display that week's days and plan, correctly across a year boundary (e.g. 2026-W53 into 2027-W01).
+- **E01-REQ-03 — Browse catalogue:** WHEN a customer browses the catalogue, the Mealplanner shall show every recipe in the supplied catalogue as available to schedule.
+- **E01-REQ-04 (OKR-1) — Schedule a recipe:** WHEN a customer schedules a chosen recipe on a day of the open week, the Mealplanner shall save a new planned meal with its own identity, independent of any other planned meal that shares its recipe or date — the action the first-use scheduling task measures.
+- **E01-REQ-05 — Multiple meals per day:** The Mealplanner shall allow a day to hold more than one planned meal, with no cap tied to recipe category or course type.
+- **E01-REQ-06 — Repeat recipe same day:** The Mealplanner shall allow the same recipe to be scheduled twice on the same date as two independent planned meals.
+- **E01-REQ-07 — Idempotent save per action:** WHEN a single schedule action's save request is retried or duplicated, the Mealplanner shall create exactly one planned meal for that action, distinguished by a client-generated idempotency key scoped to the action.
+- **E01-REQ-08 — Separate action creates a new meal:** WHEN a customer deliberately repeats the schedule flow as a new action (reopening the recipe and choosing the day again), the Mealplanner shall save it as a new, independent planned meal.
+- **E01-REQ-09 — Reject out-of-week date:** IF a planned meal's date falls outside the Monday–Sunday range of the week it is being added to, THEN the Mealplanner shall reject the save and shall not add the meal.
+- **E01-REQ-10 — Reject invalid recipe reference:** IF a planned meal's recipe reference does not match a recipe in the supplied catalogue, THEN the Mealplanner shall not save the planned meal and shall tell the customer what happened.
+- **E01-REQ-11 — No false saves:** IF a save operation fails, THEN the Mealplanner shall not display the planned meal as saved.
+- **E01-REQ-12 (OKR-2, OKR-3) — Persisted plan:** WHEN a customer leaves and returns to the planner, including after a full restart, the Mealplanner shall show every previously saved planned meal on its correct date — the retrieval task's precondition, and the loop OKR-3's baseline needs.
+- **E01-REQ-13 — Recipe detail lookup:** WHEN a customer opens a planned meal, the Mealplanner shall display that recipe's live detail (name, category, yield, ingredients, steps) looked up from the catalogue by `@id`.
+
+## Story Coverage Matrix
+
+| Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants | OKRs Moved |
+| --- | --- | --- | --- | --- |
+| **S1** | Open a week, navigate it, browse the catalogue, and schedule a recipe onto a day — including the reject/idempotency/multi-meal edge cases | E01-REQ-01 to E01-REQ-11 | INV-1, INV-2, INV-4, INV-5 | OKR-1 |
+| **S2** | Leave and return to the plan (incl. full restart) and open a planned meal for live recipe detail by `@id` | E01-REQ-12, E01-REQ-13 | INV-5 | OKR-2, OKR-3 (baseline) |
 
 ## Done when
 
@@ -78,3 +101,5 @@ A customer schedules a meal on a day of their choosing, closes and reopens the a
   - Tue 29 Dec 2026 (OQ-3/OQ-4): customer taps "Add to Tuesday" for Pompoenrisotto once; the tap registers twice before the button visibly disables — result is one planned meal on Tuesday. Later the customer deliberately reopens Recipes and taps "Add to Tuesday" for Pompoenrisotto again as a separate action — a second, independent planned meal, same shape as the OQ-2 case.
   - Mon 4 Jan 2027 (day just outside the week; already-settled INV-1): belongs to 2027-W01, not 2026-W53 — adding a meal dated 4 Jan while viewing 2026-W53 is rejected.
 - Open question: Confirm `npx expo start` plus Expo Go or a Dev Client actually runs on every team laptop with no blocked install (owner: Architect) — needed before this epic's stories start.
+- Decision 2026-12-29 (PO): Epic refined (Requirements + Story Coverage Matrix written, `refined: true`) and sliced into S1/S2 per the Story Coverage Matrix above. Full story detail (`story-<slug>.md`) deferred until the backend (`/v1`) and BFF (`/api`) contracts exist — the arch spine's Contract index lists both as "Not written — to be created with E01's epic design." Recommended a fresh chat with Winston (`bmad-agent-architect`, `arch-epic`) next.
+- Open question: Backend (`/v1`) and BFF (`/api`) contracts for E01 are not yet written (arch-spine Contract index). Needed before S1/S2 are detailed into Refined Stories (owner: Architect).
