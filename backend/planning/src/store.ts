@@ -6,6 +6,8 @@ import { datesOfWeek, type MealState, type PlannedMeal } from "@meal-planner/sha
 
 /** The information that is necessary to save a new planned meal. */
 export interface NewMeal {
+  /** The id of the meal. The user app makes it, so that a repeated save can be recognised. */
+  id: string;
   plannerId: string;
   /** ISO year-week of the plan, for example 2027-W01. */
   week: string;
@@ -14,6 +16,17 @@ export interface NewMeal {
   /** The @id of the recipe in the recipe catalogue. */
   recipeId: string;
   state: MealState;
+}
+
+/** Signals that the id of a new meal already belongs to a meal with other content. */
+export class MealIdConflictError extends Error {
+  /**
+   * @param id The id that is already in use.
+   */
+  constructor(id: string) {
+    super(`The meal id ${id} already belongs to another meal, so this meal is not saved.`);
+    this.name = "MealIdConflictError";
+  }
 }
 
 /**
@@ -79,32 +92,56 @@ export class PlanStore {
   }
 
   /**
-   * Saves one new planned meal and creates the plan of that week when it does
-   * not exist. Both changes succeed together or fail together, so a failed
-   * save leaves the last saved plan intact.
+   * Looks for a meal that an earlier attempt already saved.
+   *
+   * @param meal The meal that the user wants to save.
+   * @returns The saved meal, or undefined when the id is not in use.
+   * @throws MealIdConflictError when the id belongs to a meal with another planner, week, date or recipe.
+   */
+  findSavedMeal(meal: NewMeal): PlannedMeal | undefined {
+    const row = this.#database
+      .prepare(
+        `SELECT plan.planner_id AS plannerId, plan.week, meal.date, meal.recipe_id AS recipeId, meal.state
+         FROM planned_meal AS meal
+         JOIN plan ON plan.id = meal.plan_id
+         WHERE meal.id = ?`,
+      )
+      .get(meal.id);
+    if (!row) {
+      return undefined;
+    }
+    const isSameMeal =
+      row.plannerId === meal.plannerId &&
+      row.week === meal.week &&
+      row.date === meal.date &&
+      row.recipeId === meal.recipeId;
+    if (!isSameMeal) {
+      throw new MealIdConflictError(meal.id);
+    }
+    return { id: meal.id, date: meal.date, recipeId: meal.recipeId, state: row.state as MealState };
+  }
+
+  /**
+   * Saves one planned meal and creates the plan of that week when it does not
+   * exist. Both changes succeed together or fail together, so a failed save
+   * leaves the last saved plan intact. A repeated save of the same meal
+   * changes nothing and returns the meal that is already there.
    *
    * @param meal The meal to save.
-   * @returns The saved meal with its own new id.
+   * @returns The saved meal.
    * @throws InvalidWeekError when the week does not exist.
    * @throws RangeError when the date is not in the week.
+   * @throws MealIdConflictError when the id belongs to a meal with other content.
    */
   saveMeal(meal: NewMeal): PlannedMeal {
     if (!datesOfWeek(meal.week).includes(meal.date)) {
       throw new RangeError(`The date ${meal.date} is not in week ${meal.week}.`);
     }
-    const id = randomUUID();
     this.#database.exec("BEGIN IMMEDIATE");
     try {
-      this.#database
-        .prepare("INSERT INTO plan (id, planner_id, week) VALUES (?, ?, ?) ON CONFLICT (planner_id, week) DO NOTHING")
-        .run(randomUUID(), meal.plannerId, meal.week);
-      this.#database
-        .prepare(
-          `INSERT INTO planned_meal (id, plan_id, date, recipe_id, state)
-           SELECT ?, plan.id, ?, ?, ? FROM plan WHERE plan.planner_id = ? AND plan.week = ?`,
-        )
-        .run(id, meal.date, meal.recipeId, meal.state, meal.plannerId, meal.week);
+      const saved = this.findSavedMeal(meal) ?? this.#insertMeal(meal);
       this.#database.exec("COMMIT");
+      return saved;
     } catch (error) {
       try {
         this.#database.exec("ROLLBACK");
@@ -113,7 +150,25 @@ export class PlanStore {
       }
       throw error;
     }
-    return { id, date: meal.date, recipeId: meal.recipeId, state: meal.state };
+  }
+
+  /**
+   * Writes a new meal, and its plan when necessary. The caller starts and ends the transaction.
+   *
+   * @param meal The meal to write.
+   * @returns The written meal.
+   */
+  #insertMeal(meal: NewMeal): PlannedMeal {
+    this.#database
+      .prepare("INSERT INTO plan (id, planner_id, week) VALUES (?, ?, ?) ON CONFLICT (planner_id, week) DO NOTHING")
+      .run(randomUUID(), meal.plannerId, meal.week);
+    this.#database
+      .prepare(
+        `INSERT INTO planned_meal (id, plan_id, date, recipe_id, state)
+         SELECT ?, plan.id, ?, ?, ? FROM plan WHERE plan.planner_id = ? AND plan.week = ?`,
+      )
+      .run(meal.id, meal.date, meal.recipeId, meal.state, meal.plannerId, meal.week);
+    return { id: meal.id, date: meal.date, recipeId: meal.recipeId, state: meal.state };
   }
 
   /** Closes the database file. */

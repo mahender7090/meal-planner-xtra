@@ -8,6 +8,8 @@ references:
   - spec-us-01-week-view-backend-result.md
   - "initiative-collaborative-meal-planner/Meal Planner - Business Requirements Traceability.xlsx"
   - solution-design-meal-planner/solution-design-meal-planner.md
+  - initiative-collaborative-meal-planner/pm-answers-to-architect-questions.md
+  - initiative-collaborative-meal-planner/e01-business-rule-examples.md
   - exercise/04-business-rules.md
   - exercise/05-customer-journey.md
 ---
@@ -75,17 +77,17 @@ The user app makes a new meal id (a UUID) each time the user starts to add a mea
 | REQ-08 | API test: a planner and a state in the request have no effect |
 | REQ-09, REQ-10, INV-1 | API test with an unknown recipe and with the pending buche, then read the week (PO AC-MP-08) |
 | REQ-11 | API tests with 3 and 11 January 2027 (refused) and with 4 and 10 January 2027 (accepted) (PO AC-MP-09) |
-| REQ-12 | API tests with `2027-1-5`, `2027-02-30`, a date with a time, an empty body and a meal id that is not a UUID |
+| REQ-12 | API tests with `2027-1-5`, `2027-02-30`, a date with a time, an empty body, a missing recipe (analyst example 8.4) and a meal id that is not a UUID |
 | REQ-02, REQ-13, REQ-15 | API tests in which one program is stopped |
 | REQ-14, INV-2, INV-3 | Test in which another connection locks the database file, then read the week |
 | INV-4 | The existing test on the stored row |
 | All | Live check: `npm start`, list the recipes, add a meal, restart, and read the week again |
 
-## Decisions for the Product Owner
+## Product decisions
 
-The PRD does not decide these two points (exercise file 04, questions 2 and 3). This spec uses the proposals below. Suresh must confirm them.
+The PM decided both open points on 2026-12-29 (PRD INV-23):
 
-1. **The user presses Save twice for the same meal:** the plan gets one meal (REQ-05).
-2. **The user deliberately adds the same recipe to the same day again:** the plan gets a second meal (REQ-06).
+1. **The user saves twice:** the plan gets one meal (REQ-05).
+2. **The same recipe twice on one day is allowed:** the plan gets two separate meals (REQ-06).
 
-The meal id tells the two cases apart. If the answer to point 2 is "not allowed", only REQ-06 changes.
+The meal id tells the two cases apart.
