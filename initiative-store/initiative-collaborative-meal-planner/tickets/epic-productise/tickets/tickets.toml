@@ -1,0 +1,85 @@
+# E03 Productise: one entry per user story in the requirements workbook (US-25 to US-30). Entry id = story number within this epic.
+
+[[entry]]
+id = 1
+type = "story"
+title = "US-25 Set the number of people"
+description = "As Xtra app user (planner), I want to set the number of people who will eat and see the list update when I change it, so that the amounts fit my household and I can try other numbers without starting again."
+verify = "AC-MP-51: The planner can set the number of people who will eat, and the list shows that number. AC-MP-52: When the planner changes the number of people, the list updates and the amounts change."
+covers = ["REQ-13.1", "REQ-13.2"]
+invariants = []
+after = ["1.3"]
+hitl = false
+risk = "low"
+notes = ["Workbook priority: Must have. Test cases: TC-MP-51, TC-MP-52."]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "US-26 Scaled shopping list"
+description = "As Xtra app user (planner), I get a shopping list of all meals planned in the week, with each amount scaled in proportion to the number of people against the recipe yield, so that I buy the right amount without calculating."
+verify = "AC-MP-53: The shopping list contains the ingredients of every meal planned in the week and nothing from other weeks. AC-MP-54: For Pompoenrisotto met pecorino (4 personen) planned for 8 people, '300 g arborio- of carnarolirijst' becomes 600 g on the list. AC-MP-55: After scaling, the catalogue recipe still shows its original amounts and yield."
+covers = ["REQ-14.1", "REQ-14.2", "REQ-14.7"]
+invariants = ["INV-6", "INV-18"]
+after = [1]
+hitl = false
+risk = "medium"
+notes = ["Workbook priority: Must have. Test cases: TC-MP-53, TC-MP-54, TC-MP-55."]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "US-27 To-taste items and whole pieces"
+description = "As Xtra app user (planner), I get an ingredient without a quantity to stay 'to taste', and a recipe yielded in pieces to scale in proportion and round up to whole pieces, so that I am not shown invented amounts and never plan half a piece."
+verify = "AC-MP-56: An ingredient without a quantity, such as 'peper', stays as 'to taste' and is not scaled. AC-MP-57: For a recipe yielded in pieces (for example '6 stuks'), a scaled amount is proportional and rounded up to a whole piece: 1.5 pieces is shown as 2."
+covers = ["REQ-14.3", "REQ-14.4"]
+invariants = ["INV-18"]
+after = [2]
+hitl = false
+risk = "low"
+notes = ["Workbook priority: Must have. Test cases: TC-MP-56, TC-MP-57."]
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "US-28 Merge units and round amounts"
+description = "As Xtra app user (planner), I want the same units to be merged across recipes, grams with grams and litres with litres, with amounts shown rounded to one decimal, so that each ingredient appears once and the list is easy to read."
+verify = "AC-MP-58: When two planned recipes need an ingredient in the same unit, the list shows one line with the summed amount (grams with grams, litres with litres). AC-MP-59: Amounts on the list are shown rounded to one decimal."
+covers = ["REQ-14.5", "REQ-14.6"]
+invariants = ["INV-18"]
+after = [2]
+hitl = false
+risk = "low"
+notes = ["Workbook priority: Must have. Test cases: TC-MP-58, TC-MP-59."]
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "US-29 Match items to mock products"
+description = "As Xtra app user (planner), I get each list item matched to a product from a mock product catalogue by ingredient name, using the Dutch names, and an item with no matching product to stay on the list marked 'no product found', so that the list can become a basket."
+verify = "AC-MP-60: Each list item whose ingredient name is in the mock product catalogue is shown with its matching product. AC-MP-61: The mock product catalogue uses the Dutch ingredient names, so a lookup by a recipe's ingredient name finds its product. AC-MP-71: A list item with no matching product stays on the list marked 'no product found', is not sent to the basket, and the user is told."
+covers = ["REQ-15.1", "REQ-15.2", "REQ-15.4"]
+invariants = ["INV-22", "INV-26"]
+after = [2]
+hitl = false
+risk = "medium"
+notes = ["Workbook priority: Must have. Test cases: TC-MP-60, TC-MP-61, TC-MP-71."]
+refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "US-30 Consistent list language"
+description = "As Xtra app user (planner), I get list labels in English with ingredient and product names as in the Dutch recipes, so that the screen is consistent and the names match the recipes."
+verify = "AC-MP-62: List headings and buttons are in English, and ingredient and product names appear in Dutch as in the recipes."
+covers = ["REQ-15.3"]
+invariants = ["INV-22"]
+after = [5]
+hitl = false
+risk = "low"
+notes = ["Workbook priority: Should have. Test cases: TC-MP-62."]
+refine = true

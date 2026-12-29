@@ -1,0 +1,36 @@
+# Epics of the Collaborative Meal Planner initiative, in build order (PRD Epic map: E01, E03, E02, E04).
+# Epic ids follow the PRD numbers (E01 = 1).
+
+[[epic]]
+id = 1
+slug = "epic-plan-and-propose"
+title = "Plan and propose"
+description = "A user creates a plan and adds meals to days, alone, each meal in a slot of its day."
+covers = ["CAP-1"]
+
+[[epic]]
+id = 3
+slug = "epic-productise"
+title = "Productise"
+description = "A user sets the number of people and gets a scaled shopping list matched to mock products."
+covers = ["CAP-3"]
+okrs = ["OKR-2"]
+after = [{ epic = 1, needs = "a saved plan with meals" }]
+
+[[epic]]
+id = 2
+slug = "epic-share-and-vote"
+title = "Share and vote"
+description = "A user shares a link for one week and household members vote yes or no, once each, and everyone sees the tally."
+covers = ["CAP-2"]
+okrs = ["OKR-1"]
+after = [{ epic = 1, needs = "a saved plan with proposed meals" }]
+
+[[epic]]
+id = 4
+slug = "epic-list-to-basket"
+title = "List to basket stub and end-to-end tests"
+description = "The list goes to a basket stub or stays a list for a physical store, and the whole flow passes end to end."
+covers = ["CAP-4"]
+okrs = ["OKR-3"]
+after = [{ epic = 3, needs = "a productised list" }, { epic = 2, needs = "sharing and voting, for the household journey test (US-33)" }]

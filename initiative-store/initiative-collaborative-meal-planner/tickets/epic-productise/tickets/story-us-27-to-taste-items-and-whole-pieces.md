@@ -1,0 +1,51 @@
+---
+tracker_id: ""
+id: 3
+type: story
+title: "US-27 To-taste items and whole pieces"
+parent: "epic-productise"
+covers: ["REQ-14.3", "REQ-14.4"]
+okrs: []
+invariants: ["INV-18"]
+context: ["initiative-store/initiative-collaborative-meal-planner/prd-collaborative-meal-planner/prd-collaborative-meal-planner.md", "initiative-store/initiative-collaborative-meal-planner/Meal Planner - Business Requirements Traceability.xlsx"]
+after: [2]
+assignee: ""
+refined: false
+hitl: false
+risk: low
+---
+
+# US-27 To-taste items and whole pieces
+
+## Description
+
+As Xtra app user (planner), I get an ingredient without a quantity to stay 'to taste', and a recipe yielded in pieces to scale in proportion and round up to whole pieces, so that I am not shown invented amounts and never plan half a piece. Priority in the workbook: Must have.
+
+## Requirements
+
+- **REQ-14.3 — To taste:** The system shall keep an ingredient without a quantity as 'to taste' and shall not scale it.
+- **REQ-14.4 — Whole pieces:** The system shall scale a recipe yielded in pieces in proportion and round up to whole pieces.
+
+## Invariants & Boundaries
+
+- Binding invariants: `INV-18` (Scaling)
+- Must not change: the catalogue recipes, and any behaviour owned by another story in this epic.
+
+## Verification
+
+| Case / ID | Condition | Expected observable output | Check method |
+| --- | --- | --- | --- |
+| TC-MP-56 (REQ-14.3) | Scaling rules | An ingredient without a quantity, such as 'peper', stays as 'to taste' and is not scaled. | Automated test at the public interface, or live app check with demo data |
+| TC-MP-57 (REQ-14.4) | Scaling rules | For a recipe yielded in pieces (for example '6 stuks'), a scaled amount is proportional and rounded up to a whole piece: 1.5 pieces is shown as 2. | Automated test at the public interface, or live app check with demo data |
+
+Verify: AC-MP-56: An ingredient without a quantity, such as 'peper', stays as 'to taste' and is not scaled. AC-MP-57: For a recipe yielded in pieces (for example '6 stuks'), a scaled amount is proportional and rounded up to a whole piece: 1.5 pieces is shown as 2.
+
+## References
+
+- parent — initiative-store/initiative-collaborative-meal-planner/tickets/epic-productise/epic-productise.md
+- workbook — initiative-store/initiative-collaborative-meal-planner/Meal Planner - Business Requirements Traceability.xlsx, tabs User stories, Business requirement and Test Cases (US-27)
+- prd — initiative-store/initiative-collaborative-meal-planner/prd-collaborative-meal-planner/prd-collaborative-meal-planner.md, section Invariants
+
+## Notes
+
+- Assumption: the requirement IDs are the workbook's REQ numbers, because the epic has no requirement IDs of its own yet (the epic is unrefined). To be confirmed by the PO at approval.
