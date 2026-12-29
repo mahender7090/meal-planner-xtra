@@ -5,7 +5,7 @@ title: "Share and vote"
 parent: "initiative-collaborative-meal-planner"
 covers: ["CAP-2"]
 okrs: ["OKR-1"]
-invariants: ["INV-2", "INV-3", "INV-4", "INV-5", "INV-14", "INV-15", "INV-16", "INV-17", "INV-20", "INV-21"]
+invariants: ["INV-2", "INV-3", "INV-4", "INV-5", "INV-14", "INV-15", "INV-16", "INV-17", "INV-20", "INV-21", "INV-24"]
 sources: ["initiative-store/initiative-collaborative-meal-planner/prd-collaborative-meal-planner/prd-collaborative-meal-planner.md", "initiative-store/initiative-collaborative-meal-planner/Meal Planner - Business Requirements Traceability.xlsx"]
 companions: []
 after: ["epic-plan-and-propose"]
@@ -41,6 +41,7 @@ A user shares a link for one week and household members vote yes or no, once eac
 - **INV-17 — Edits during voting:** IF the planner removes a proposed meal while voting is open, THEN the system shall discard its votes and tell voters why; IF the planner moves it, THEN the system shall keep its votes.
 - **INV-20 — A plan is one week:** The system shall hold a plan as exactly one ISO week (Monday to Sunday, so 1 to 3 January 2027 belong to week 2026-W53), and the share link shall share that week only. Days that cross a week boundary belong to two plans, each with its own link.
 - **INV-21 — Vote record:** The system shall keep each vote as its own record tied to one plan, one day, one catalogue recipe by `@id`, and one voter name, so the same recipe proposed on two days has two separate sets of votes.
+- **INV-24 — Decision closes voting:** WHEN the planner decides on a proposed meal, the system shall close voting for the whole plan.
 
 ## Done when
 

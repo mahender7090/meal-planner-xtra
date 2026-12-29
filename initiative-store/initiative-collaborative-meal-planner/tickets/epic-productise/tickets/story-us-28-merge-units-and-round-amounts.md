@@ -6,7 +6,7 @@ title: "US-28 Merge units and round amounts"
 parent: "epic-productise"
 covers: ["REQ-14.5", "REQ-14.6"]
 okrs: []
-invariants: ["INV-18"]
+invariants: ["INV-18", "INV-26"]
 context: ["initiative-store/initiative-collaborative-meal-planner/prd-collaborative-meal-planner/prd-collaborative-meal-planner.md", "initiative-store/initiative-collaborative-meal-planner/Meal Planner - Business Requirements Traceability.xlsx"]
 after: [2]
 assignee: ""
@@ -24,11 +24,13 @@ As Xtra app user (planner), I want the same units to be merged across recipes, g
 ## Requirements
 
 - **REQ-14.5 — Merge units:** The system shall merge the same units across recipes, grams with grams and litres with litres.
+- **REQ-14.5 — Merge by product (INV-26):** The system shall merge ingredient lines that match the same mock product, and IF a line matches no product, THEN the system shall keep it as a separate line and mark it 'no product found'.
 - **REQ-14.6 — One decimal:** The system shall show amounts rounded to one decimal.
 
 ## Invariants & Boundaries
 
 - Binding invariants: `INV-18` (Scaling)
+- `INV-26` (Merge by product)
 - Must not change: the catalogue recipes, and any behaviour owned by another story in this epic.
 
 ## Verification
@@ -49,3 +51,4 @@ Verify: AC-MP-58: When two planned recipes need an ingredient in the same unit, 
 ## Notes
 
 - Decision: approved by the PO (Suresh), 2026-12-29. The requirement IDs are the workbook's REQ numbers, because the epic has no requirement IDs of its own yet.
+- Decision: updated by the PO (Suresh), 2026-12-29, after the PM's answers (pm-answers-to-architect-questions.md): Q17 answered: lines that match the same mock product merge, and an unmatched line stays separate (INV-26). Status and approval unchanged.

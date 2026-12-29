@@ -6,7 +6,7 @@ title: "US-20 Close voting early or choose alone"
 parent: "epic-share-and-vote"
 covers: ["REQ-10.4", "REQ-10.5"]
 okrs: []
-invariants: ["INV-3"]
+invariants: ["INV-3", "INV-24"]
 context: ["initiative-store/initiative-collaborative-meal-planner/prd-collaborative-meal-planner/prd-collaborative-meal-planner.md", "initiative-store/initiative-collaborative-meal-planner/Meal Planner - Business Requirements Traceability.xlsx"]
 after: [2]
 assignee: ""
@@ -29,6 +29,7 @@ As Xtra app user (planner), I want to close voting early by deciding, and to cho
 ## Invariants & Boundaries
 
 - Binding invariants: `INV-3` (Vote window)
+- `INV-24` (Decision closes voting)
 - Must not change: the catalogue recipes, and any behaviour owned by another story in this epic.
 
 ## Verification
@@ -49,3 +50,4 @@ Verify: AC-MP-41: When the planner decides before the hour is over, the vote win
 ## Notes
 
 - Decision: approved by the PO (Suresh), 2026-12-29. The requirement IDs are the workbook's REQ numbers, because the epic has no requirement IDs of its own yet.
+- Decision: updated by the PO (Suresh), 2026-12-29, after the PM's answers (pm-answers-to-architect-questions.md): Q15 answered: the planner's decision closes voting for the whole plan (INV-24). Status and approval unchanged.
