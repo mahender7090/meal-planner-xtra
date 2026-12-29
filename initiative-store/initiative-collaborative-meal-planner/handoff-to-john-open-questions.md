@@ -79,7 +79,7 @@ The PRD is a sound base for E01 to E04 and reads well. It is **not yet ready to 
 
 ## E. Not for John (route separately)
 - **Winston (architect), fresh chat:** a shared link with voting from other devices needs something shared between devices. The brief assumes one customer, local storage and a locked-down laptop with no installs. Decide whether sharing is real or simulated before the share-and-vote epic is written. Also the vote clock, if it must be the same for everyone.
-  - Answer: Open: sharing across devices real or simulated, and the vote clock. Raised as OQ-3 in the PRD for Winston.
+  - Answer: Decision: sharing is real in logic and local in deployment (everything on one machine, localhost). The vote clock is the server's, so it is the same for everyone. The Voter is demonstrated in a second browser profile or tab on a real link page. Nothing is faked. See Decision D1 in the solution design. (Anand, Architect, 2026-12-29)
 - **Facilitator:** confirm the scope deviation (sharing, voting, shopping list and basket are listed as out of scope or absent in the brief).
   - Answer: Open: scope deviation confirmation. Raised as OQ-4 in the PRD for the facilitator.
 
