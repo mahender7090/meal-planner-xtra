@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meal Planner — Mobile visual directions</title>
+<style>
+body{margin:0;font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;background:#eceae6;color:#222;padding:24px}
+h1{margin:0 0 4px}h2{margin:36px 0 4px}p.lead{max-width:760px;color:#555;margin:0 0 12px}
+.dir{margin-bottom:32px}.row{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;background:#222;color:#fff;font-size:12px;margin-left:8px}
+.phone{width:300px;height:600px;border-radius:36px;border:8px solid #111;background:var(--bg);color:var(--ink);overflow:hidden;position:relative;font-family:var(--font);box-shadow:0 8px 24px #0003;display:flex;flex-direction:column}
+.phone .status{height:24px;font-size:11px;display:flex;justify-content:space-between;padding:6px 18px 0}
+.top{padding:10px 16px 6px}.top .wk{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.top .t{font-size:22px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.top .arrows span{display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:var(--r);background:var(--card);margin-left:6px;font-size:14px}
+.days{flex:1;overflow:hidden;padding:4px 12px;display:flex;flex-direction:column;gap:7px}
+.day{background:var(--card);border-radius:var(--r);padding:8px 12px;display:flex;gap:10px;align-items:center;min-height:38px}
+.day.today{outline:2px solid var(--accent)}
+.day .d{width:34px;text-align:center;font-size:11px;color:var(--mute)}.day .d b{display:block;font-size:17px;color:var(--ink)}
+.meal{flex:1;font-size:13px;font-weight:600;line-height:1.25}.meal small{display:block;font-weight:400;color:var(--mute);font-size:11px}
+.empty{flex:1;font-size:12px;color:var(--mute);border:1.5px dashed var(--line);border-radius:calc(var(--r) - 4px);padding:7px 10px}
+.fab{position:absolute;right:16px;bottom:66px;background:var(--accent);color:var(--onaccent);height:46px;padding:0 18px;border-radius:var(--rb);display:flex;align-items:center;font-weight:700;font-size:14px;box-shadow:0 4px 12px #0004}
+.tabs{height:52px;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;font-size:11px;color:var(--mute);background:var(--card)}
+.tabs .on{color:var(--accent);font-weight:700}
+.hero{height:150px;background:var(--accent);opacity:.9;display:flex;align-items:flex-end;padding:12px 16px;color:var(--onaccent)}
+.hero b{font-size:20px;line-height:1.2}
+.chips{display:flex;gap:6px;padding:10px 12px;overflow:hidden}.chip{padding:5px 12px;border-radius:99px;background:var(--card);font-size:12px;white-space:nowrap}.chip.on{background:var(--accent);color:var(--onaccent)}
+.sec{padding:6px 16px;font-size:13px}.sec h4{margin:8px 0 4px;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.sec li{margin:2px 0}
+.rc{margin:0 12px 8px;background:var(--card);border-radius:var(--r);display:flex;gap:10px;padding:8px;align-items:center}
+.rc i{width:48px;height:48px;border-radius:calc(var(--r) - 4px);background:var(--accent);opacity:.8;flex:none}
+.rc div{font-size:13px;font-weight:600;line-height:1.2}.rc small{font-weight:400;color:var(--mute);display:block;font-size:11px}
+.toast{position:absolute;left:16px;right:16px;bottom:64px;background:var(--ink);color:var(--bg);border-radius:var(--r);padding:10px 14px;font-size:13px}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:var(--r) var(--r) 0 0;padding:16px;box-shadow:0 -6px 20px #0003}
+.sheet .btn{margin-top:10px;background:var(--accent);color:var(--onaccent);text-align:center;border-radius:var(--rb);padding:11px;font-weight:700}
+.cap{width:300px;font-size:13px;text-align:center;color:#555;margin-top:6px}
+.sw{display:flex;gap:6px;margin:6px 0}.sw span{width:34px;height:34px;border-radius:8px;border:1px solid #0002}
+.card{background:#fff;border-radius:12px;padding:16px;max-width:340px}
+.A{--bg:#FAF6EE;--card:#FFFFFF;--ink:#1F2A1F;--mute:#6B7568;--accent:#2F7D4F;--onaccent:#fff;--line:#D9D2C0;--r:16px;--rb:99px;--font:'Avenir Next',Roboto,sans-serif}
+.B{--bg:#FFFFFF;--card:#F2F4F7;--ink:#101828;--mute:#667085;--accent:#E8522E;--onaccent:#fff;--line:#D0D5DD;--r:8px;--rb:10px;--font:-apple-system,Roboto,sans-serif}
+.C{--bg:#17191C;--card:#23272C;--ink:#F3EFE6;--mute:#9AA0A6;--accent:#F2B84B;--onaccent:#1b1b1b;--line:#3A3F45;--r:20px;--rb:20px;--font:Georgia,'Noto Serif',serif}
+</style></head><body>
+<h1>Plan My Week — mobile visual directions</h1>
+<p class="lead">Hybrid app (one design, runs on iOS and Android). Three looks for the same screens: the week view, a recipe, and the “add to day” confirmation. Real catalogue names (Dutch) are used; screen text is English. Recommendation: <b>A — Fresh Market</b>.</p>
+<div id="root"></div>
+<script>
+const dirs=[
+{k:'A',n:'A — Fresh Market',rec:true,why:'Warm, food-first and friendly. Soft green + cream, large rounded cards, easy to scan on a busy shopping day. Feels like Xtra, not a spreadsheet.',sw:['#FAF6EE','#2F7D4F','#1F2A1F','#D9D2C0']},
+{k:'B',n:'B — Clean Utility',why:'Crisp white, tight 8px corners, one orange accent. Fastest to read and the most “native”; least personality.',sw:['#FFFFFF','#E8522E','#101828','#F2F4F7']},
+{k:'C',n:'C — Evening Table',why:'Dark, editorial serif, gold accent. Cosy and premium for evening planning; needs more care for outdoor/bright-light legibility.',sw:['#17191C','#F2B84B','#F3EFE6','#23272C']}];
+const days=[['Mon',4,['Pompoenrisotto met pecorino','Hoofdgerecht · 4 persons']],['Tue',5,null],['Wed',6,['Hindestoofpot met vijgen en chocolade','Hoofdgerecht · 4 persons']],['Thu',7,null],['Fri',8,null],['Sat',9,['Marmercake met chocoladeglazuur','Dessert · 10 persons']],['Sun',10,null]];
+const week=d=>`<div class="status"><span>9:41</span><span>●●●</span></div>
+<div class="top"><div class="wk">2027 · Week 1</div><div class="t">4 – 10 Jan<span class="arrows"><span>‹</span><span>›</span></span></div></div>
+<div class="days">${days.map(([n,d,m],i)=>`<div class="day ${i==0?'today':''}"><div class="d">${n}<b>${d}</b></div>${m?`<div class="meal">${m[0]}<small>${m[1]}</small></div>`:`<div class="empty">Nothing planned · tap to add</div>`}</div>`).join('')}</div>
+<div class="fab">＋ Add meal</div><div class="tabs"><span class="on">Week</span><span>Recipes</span></div>`;
+const recipe=()=>`<div class="status"><span>9:41</span><span>●●●</span></div>
+<div class="top"><div class="wk">‹ Recipes</div></div>
+<div class="chips"><span class="chip on">All</span><span class="chip">Hapje</span><span class="chip">Voorgerecht</span><span class="chip">Hoofd</span></div>
+${[['Camembertkroketjes','Hapje · 4 persons'],['Lamsschenkel met kruidenrisotto','Hoofdgerecht · 4 persons'],['Pompoenrisotto met pecorino','Hoofdgerecht · 4 persons'],['Rudolfjes','Dessert · 25 pieces']].map(r=>`<div class="rc"><i></i><div>${r[0]}<small>${r[1]}</small></div></div>`).join('')}
+<div class="sheet"><b>Pompoenrisotto met pecorino</b><div style="font-size:12px;color:var(--mute)">4 persons · 13 ingredients</div><div style="margin-top:8px;font-size:13px">Day: <b>Tue 5 Jan ▾</b></div><div class="btn">Add to Tuesday</div></div>`;
+const detail=()=>`<div class="status"><span>9:41</span><span>●●●</span></div>
+<div class="hero"><b>Pompoenrisotto<br>met pecorino</b></div>
+<div class="chips"><span class="chip on">Hoofdgerecht</span><span class="chip">4 persons</span><span class="chip">Mon 4 Jan</span></div>
+<div class="sec"><h4>Ingredients</h4><ul style="margin:0;padding-left:18px"><li>…13 items from the catalogue</li></ul><h4>Steps</h4><ol style="margin:0;padding-left:18px"><li>3 steps, read live by recipe id</li></ol></div>
+<div class="toast">Added to Tuesday 5 Jan ✓</div>`;
+const cap=(h,c)=>`<div><div class="phone ${h.k}">${c}</div><div class="cap">${h.cap}</div></div>`;
+document.getElementById('root').innerHTML=dirs.map(d=>`<div class="dir"><h2>${d.n}${d.rec?'<span class="tag">Recommended</span>':''}</h2><p class="lead">${d.why}</p><div class="sw">${d.sw.map(c=>`<span style="background:${c}"></span>`).join('')}</div><div class="row">${[[week,'Week view'],[recipe,'Pick recipe → choose day'],[detail,'Recipe detail + saved confirmation']].map(([f,t])=>`<div><div class="phone ${d.k}">${f()}</div><div class="cap">${t}</div></div>`).join('')}</div></div>`).join('');
+</script></body></html>
