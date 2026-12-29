@@ -12,6 +12,9 @@ sources:
   - initiative-store/exercise/05-customer-journey.md
 companions:
   - initiative-store/epic-plan-my-week/business-rule-decisions.md
+  - initiative-store/epic-plan-my-week/ux-epic-meal-planner/ux-epic-meal-planner.md
+  - initiative-store/epic-plan-my-week/ux-epic-meal-planner/EXPERIENCE.md
+  - initiative-store/epic-plan-my-week/ux-epic-meal-planner/DESIGN.md
 after: []
 refined: true
 risk: medium
@@ -93,12 +96,18 @@ The targets are proposed product validation targets for a fictional case, not cu
 - source — initiative-store/exercise/02-scope-and-requirements.md, requirements R1 to R5 and working assumptions
 - source — initiative-store/exercise/04-business-rules.md, BR1 to BR6
 - companion — initiative-store/epic-plan-my-week/business-rule-decisions.md
+- design — initiative-store/epic-plan-my-week/ux-epic-meal-planner/ux-epic-meal-planner.md (UX summary and open questions)
+- design — initiative-store/epic-plan-my-week/ux-epic-meal-planner/EXPERIENCE.md (screens, states, flows, messages; maps REQ-01 to REQ-17)
+- design — initiative-store/epic-plan-my-week/ux-epic-meal-planner/DESIGN.md (Xtra tokens, components, motion)
+- design — initiative-store/epic-plan-my-week/ux-epic-meal-planner/mockups/meal-planner-xtra.html (clickable prototype)
 - data — initiative-store/exercise/data/README.md
 
 ## Notes
 
 - Decision: 2026-12-29 — one standalone epic with two stories; story 2 stays thin until story 1 is verified.
-- Open question: can a planned meal move to a different week, or only within the open week? Owner: Sofia. Settle before refining S2.
+- Decision: 2026-12-29 — a planned meal can move to a different week, not only within the open week (UX team decision, Sofia informed). REQ-15 and REQ-17 apply to any date.
 - Open question: KR3 (OKR-3) has no owning story. Owner: Sofia. Parked: it needs a two-week pilot outside the exercise.
 - Assumption: a locked-down work laptop may block installs, so design and architecture prefer a solution needing none (brief, working assumptions).
-- Assumption: no UX or architecture design exists yet. Offer Sally (UX) and Winston (architecture) in fresh chats before story 1 is built.
+- Design: UX design exists for both stories (Sally, 2026-12-29). Builders follow `EXPERIENCE.md` and `DESIGN.md` in the design folder. Architecture design (Winston) does not exist yet.
+- Decision: 2026-12-29 — recipe photos are included in the design (UX team decision, Sofia informed). The catalogue has no image field; where the photo files come from and whether Xtra may use them are open. REQ-03 and REQ-14 do not mention photos yet; Sofia to decide whether to add a requirement.
+- Decision: 2026-12-29 — removing a meal asks for confirmation and then offers Undo for a few seconds (UX team decision, Sofia informed). Not yet written as a requirement.

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meal Planner – 3 design directions</title>
+<style>
+/* Placeholder Xtra-style tokens: swap for official brand values */
+:root{--xtra:#F5620F;--xtra-dark:#C94A06;--xtra-tint:#FFE9DB;--ink:#1F1A17;--mute:#6B625C;--line:#E7DFD8;--ok:#1E7A4C;--err:#B3261E;}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#2b2724;color:var(--ink)}
+.bar{position:sticky;top:0;z-index:9;background:#111;color:#fff;padding:10px 14px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px}
+.bar b{margin-right:4px}.grp{display:flex;gap:4px;align-items:center}.grp span{opacity:.6;margin-right:4px}
+.bar button{background:#2a2a2a;color:#fff;border:1px solid #444;border-radius:8px;padding:6px 11px;cursor:pointer;font:inherit}
+.bar button.on{background:var(--xtra);border-color:var(--xtra)}
+.why{max-width:1180px;margin:14px auto 0;color:#ddd;font-size:14px;padding:0 14px}
+.stage{display:flex;justify-content:center;padding:18px 10px 60px}
+.frame{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 40px #0008;width:390px;height:780px;position:relative;display:flex;flex-direction:column}
+.frame.desk{width:min(1140px,100%);height:720px;border-radius:12px}
+.app{flex:1;overflow:auto;position:relative}
+button.x{font:inherit;cursor:pointer}
+.sr{position:absolute;left:-9999px}
+.toast{margin:10px 14px 0;padding:10px 12px;border-radius:10px;font-size:14px;display:flex;gap:8px;align-items:flex-start}
+.toast.err{background:#FCE8E6;color:#7a130d;border:1px solid #f2b8b5}
+.add{border:1.5px dashed #c9bfb6;border-radius:12px;background:transparent;color:var(--mute);padding:10px;width:100%}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 14px}
+.nav .circ{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px}
+.install{font-size:12px;color:var(--mute);text-align:center;padding:6px}
+/* ---------- A: Agenda ---------- */
+.A .hd{background:#fff;border-bottom:1px solid var(--line)}
+.A h1{margin:0;font-size:20px}.A .sub{color:var(--mute);font-size:13px}
+.A .day{display:flex;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.A .dt{width:52px;text-align:center;flex:none}.A .dt b{display:block;font-size:22px}.A .dt small{color:var(--mute);text-transform:uppercase;font-size:11px;letter-spacing:.06em}
+.A .today .dt b{background:var(--xtra);color:#fff;border-radius:50%;width:36px;height:36px;line-height:36px;margin:auto}
+.A .meals{flex:1;display:flex;flex-direction:column;gap:8px}
+.A .meal{background:var(--xtra-tint);border-radius:12px;padding:11px 12px;display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:15px;border:0;text-align:left;width:100%}
+.A .meal small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.A .empty{color:var(--mute);font-size:14px;padding:6px 0}
+.A .fab{position:absolute;right:16px;bottom:16px;background:var(--xtra);color:#fff;border:0;border-radius:28px;padding:14px 20px;font-weight:700;box-shadow:0 6px 18px #f5620f66}
+.A.deskwrap{display:grid;grid-template-columns:1fr 340px;height:100%}
+.A .side{border-left:1px solid var(--line);padding:18px;background:#FBF8F5}
+.A .side h3{margin:0 0 4px}.A .side ul{padding-left:18px;color:var(--mute);font-size:14px}
+/* ---------- B: Recipe-first ---------- */
+.B{background:#FFF8F1;min-height:100%}
+.B .top{padding:16px 16px 4px}.B h1{font-family:Georgia,serif;font-size:30px;margin:0;letter-spacing:-.5px}
+.B .tabs{display:flex;gap:6px;padding:10px 12px;overflow:auto}
+.B .tab{flex:1;min-width:0;padding:8px 0;border-radius:16px;border:1.5px solid var(--line);background:#fff;text-align:center;font:inherit;cursor:pointer}
+.B .tab small{display:block;color:var(--mute);font-size:11px}.B .tab b{font-size:17px}
+.B .tab.sel{background:var(--ink);color:#fff;border-color:var(--ink)}.B .tab.sel small{color:#ddd}
+.B .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--xtra);margin-top:2px}
+.B .sec{padding:6px 16px;font-weight:700;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.B .grid{display:grid;gap:12px;padding:6px 16px 20px;grid-template-columns:1fr}
+.B.d .grid{grid-template-columns:repeat(3,1fr)}
+.B .card{border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);text-align:left;padding:0;cursor:pointer;font:inherit}
+.B .art{height:96px;display:flex;align-items:flex-end;padding:10px;color:#fff;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.B .card .t{padding:10px 12px 12px;font-family:Georgia,serif;font-size:17px;line-height:1.2}.B .card .t small{display:block;font-family:system-ui;color:var(--mute);font-size:12px;margin-top:4px}
+.B .planned{border:2px solid var(--xtra)}
+.B .cta{position:sticky;bottom:0;padding:12px 16px;background:linear-gradient(#fff0,#FFF8F1 40%)}
+.B .cta button{width:100%;background:var(--xtra);color:#fff;border:0;border-radius:16px;padding:15px;font-size:16px;font-weight:700}
+/* ---------- C: Grid ---------- */
+.C{background:#F4F5F7;min-height:100%;font-size:14px}
+.C .hd{background:#fff;border-bottom:1px solid #dcdfe4;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.C .hd h1{font-size:16px;margin:0;flex:1}
+.C .hd .btn{border:1px solid #cdd1d8;background:#fff;border-radius:6px;padding:6px 10px}
+.C .hd .pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.C .strip{display:flex;justify-content:space-around;background:#fff;padding:8px 6px;border-bottom:1px solid #dcdfe4}
+.C .sd{width:44px;text-align:center;border:0;background:none;font:inherit;padding:4px 0;border-radius:10px;cursor:pointer}
+.C .sd small{display:block;color:#6b7280;font-size:11px}.C .sd b{display:block;font-size:16px}
+.C .sd.sel{background:var(--ink);color:#fff}.C .sd.sel small{color:#ccc}
+.C .dots{height:6px;display:flex;gap:2px;justify-content:center}.C .dots i{width:5px;height:5px;border-radius:50%;background:var(--xtra)}
+.C .list{padding:12px;display:flex;flex-direction:column;gap:8px}
+.C .chip{background:#fff;border:1px solid #dcdfe4;border-left:4px solid var(--xtra);border-radius:6px;padding:9px 10px;text-align:left;font:inherit;cursor:pointer}
+.C .chip small{display:block;color:#6b7280;font-size:12px}
+.C .wk{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:#dcdfe4;margin:12px;border:1px solid #dcdfe4;border-radius:8px;overflow:hidden;min-height:520px}
+.C .col{background:#fff;display:flex;flex-direction:column;gap:6px;padding:8px}
+.C .col h4{margin:0 0 4px;font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em}
+.C .col h4 b{display:block;font-size:20px;color:var(--ink);letter-spacing:0}
+.C .col.today{background:#FFF7F1}.C .col.today h4 b{color:var(--xtra-dark)}
+.C .plus{margin-top:auto;border:1px dashed #b9bec7;background:none;border-radius:6px;padding:6px;color:#6b7280;cursor:pointer}
+.C .empty{color:#9aa1ac;font-size:12px}
+</style></head><body>
+<div class="bar">
+  <b>Meal Planner – design directions</b>
+  <div class="grp"><span>Direction</span>
+    <button data-d="A" class="on">A · Agenda</button><button data-d="B">B · Recipe-first</button><button data-d="C">C · Week grid</button></div>
+  <div class="grp"><span>Screen</span><button data-v="m" class="on">Phone</button><button data-v="d">Desktop</button></div>
+  <div class="grp"><span>State</span><button data-s="pop" class="on">Planned week</button><button data-s="emp">Empty week</button><button data-s="err">Can't save</button></div>
+</div>
+<div class="why" id="why"></div>
+<div class="stage"><div class="frame" id="frame"><div class="app" id="app"></div></div></div>
+<script>
+const WHY={
+ A:"<b>A · Agenda</b> – calm, list-like, one row per day (like Google Calendar's agenda or Plan to Eat's list). Fastest to scan: “what's on Tuesday?” Best for the 30-second retrieval goal. Quiet, trustworthy, very low effort to build.",
+ B:"<b>B · Recipe-first</b> – big, appetising cards and day tabs (like Mealime / Yummly). Inspiring, makes choosing a recipe the star. More visual, but the catalogue has no photos, so cards use colour + typography per category.",
+ C:"<b>C · Week grid</b> – the whole week at once as a calendar (like Notion / Paprika's meal plan). On desktop you see all seven days side by side; on phone it collapses to a week strip + day list. Most efficient for planners, densest and most ‘tool-like’."};
+const DAYS=[["Mon",4],["Tue",5],["Wed",6],["Thu",7],["Fri",8],["Sat",9],["Sun",10]];
+const FULLDAY=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const R={pomp:["Pompoenrisotto met pecorino","Hoofdgerecht","4 personen","#C9741B"],rud:["Rudolfjes","Dessert","12 stuks","#A33B3B"],lam:["Lamsschenkel met kruidenrisotto","Hoofdgerecht","4 personen","#6B4A2F"],
+ hind:["Hindestoofpot met vijgen en chocolade","Hoofdgerecht","6 personen","#5B3A57"],cam:["Camembertkroketjes","Voorgerecht","24 stuks","#B88A12"],groen:["Groentetaartje met drie kazen","Hoofdgerecht","6 personen","#3C7A4F"]};
+const PLAN={1:["pomp","rud"],3:["pomp"],6:["lam"]};
+let S={d:"A",v:"m",s:"pop",sel:1};
+const plan=()=>S.s==="emp"?{}:PLAN;
+const err=()=>S.s==="err"?`<div class="toast err" role="alert"><span>⚠️</span><span><b>Not saved.</b> Pompoenrisotto met pecorino is already planned on Tue 5 Jan. Your plan hasn't changed.</span></div>`:"";
+const wk=()=>`<div class="nav"><button class="circ x" aria-label="Previous week">‹</button><div style="text-align:center"><b>4 – 10 Jan 2027</b><div style="font-size:12px;color:var(--mute)">Week 1</div></div><button class="circ x" aria-label="Next week">›</button></div>`;
+const meal=(k)=>`<button class="meal x"><span>${R[k][0]}<small>${R[k][1]} · ${R[k][2]}</small></span><span aria-hidden="true">›</span></button>`;
+
+function A(){
+  const rows=DAYS.map(([n,d],i)=>{const m=plan()[i]||[];
+    return `<div class="day ${i===2?'today':''}"><div class="dt"><small>${n}</small><b>${d}</b></div><div class="meals">${m.length?m.map(meal).join(""):`<div class="empty">Nothing planned yet</div>`}<button class="add x">+ Add a meal</button></div></div>`}).join("");
+  const head=`<div class="hd"><div class="nav"><button class="circ x" aria-label="Previous week">‹</button><div style="text-align:center"><h1>4 – 10 Jan 2027</h1><div class="sub">This week · Wed 6 Jan is today</div></div><button class="circ x" aria-label="Next week">›</button></div></div>`;
+  const main=`<div>${head}${err()}${rows}</div>`;
+  if(S.v==="m")return `<div class="A">${main}<button class="fab x">+ Plan a meal</button></div>`;
+  return `<div class="A deskwrap"><div style="overflow:auto">${main}</div><aside class="side"><h3>Pompoenrisotto met pecorino</h3><div class="sub">Tue 5 Jan · Hoofdgerecht · 4 personen</div><h4>Ingredients</h4><ul><li>Pompoen</li><li>Risottorijst</li><li>Pecorino</li><li>…read live from the catalogue</li></ul><h4>Steps</h4><ul><li>…read live from the catalogue</li></ul></aside></div>`;
+}
+function B(){
+  const tabs=DAYS.map(([n,d],i)=>`<button class="tab x ${S.sel===i?'sel':''}" data-sel="${i}"><small>${n}</small><b>${d}</b>${(plan()[i]||[]).length?'<span class="dot"></span>':''}</button>`).join("");
+  const m=plan()[S.sel]||[];
+  const planned=m.length?`<div class="sec">Planned for ${FULLDAY[S.sel]}</div><div class="grid">${m.map(k=>`<button class="card planned x"><div class="art" style="background:${R[k][3]}">${R[k][1]}</div><div class="t">${R[k][0]}<small>${R[k][2]} · tap for recipe</small></div></button>`).join("")}</div>`:`<div class="sec">${FULLDAY[S.sel]}</div><div style="padding:6px 16px 14px;color:var(--mute)">Nothing planned. Pick something below 👇</div>`;
+  const pick=["hind","cam","groen"].map(k=>`<button class="card x"><div class="art" style="background:${R[k][3]}">${R[k][1]}</div><div class="t">${R[k][0]}<small>${R[k][2]}</small></div></button>`).join("");
+  return `<div class="B ${S.v==='d'?'d':''}"><div class="top"><div style="font-size:12px;color:var(--mute)">Week 1 · 4–10 Jan 2027</div><h1>What's for dinner?</h1></div><div class="tabs">${tabs}</div>${err()}${planned}<div class="sec">Add a meal on ${FULLDAY[S.sel]}</div><div class="grid">${pick}</div><div class="cta"><button class="x">Save to ${FULLDAY[S.sel]}</button></div></div>`;
+}
+function C(){
+  const hd=`<div class="hd"><button class="btn x">‹</button><h1>4 – 10 Jan 2027</h1><button class="btn x">›</button><button class="btn pri x">+ Plan meal</button></div>`;
+  if(S.v==="d"){
+    const cols=DAYS.map(([n,d],i)=>`<div class="col ${i===2?'today':''}"><h4>${n}<b>${d}</b></h4>${(plan()[i]||[]).map(k=>`<button class="chip x">${R[k][0]}<small>${R[k][1]}</small></button>`).join("")||'<div class="empty">Empty</div>'}<button class="plus x">+</button></div>`).join("");
+    return `<div class="C">${hd}${err()}<div class="wk">${cols}</div></div>`;}
+  const strip=DAYS.map(([n,d],i)=>`<button class="sd x ${S.sel===i?'sel':''}" data-sel="${i}"><small>${n}</small><b>${d}</b><div class="dots">${(plan()[i]||[]).map(()=>'<i></i>').join("")}</div></button>`).join("");
+  const m=plan()[S.sel]||[];
+  return `<div class="C">${hd}<div class="strip">${strip}</div>${err()}<div class="list"><b>${FULLDAY[S.sel]} ${DAYS[S.sel][1]} Jan</b>${m.map(k=>`<button class="chip x">${R[k][0]}<small>${R[k][1]} · ${R[k][2]}</small></button>`).join("")||'<div class="empty">Nothing planned</div>'}<button class="add x">+ Add a meal</button></div></div>`;
+}
+function render(){
+  document.getElementById("frame").className="frame "+(S.v==="d"?"desk":"");
+  document.getElementById("app").innerHTML={A,B,C}[S.d]();
+  document.getElementById("why").innerHTML=WHY[S.d]+" · Installable as a PWA on phone and desktop.";
+  document.querySelectorAll(".bar button").forEach(b=>{const k=b.dataset;b.classList.toggle("on",!!((k.d&&k.d===S.d)||(k.v&&k.v===S.v)||(k.s&&k.s===S.s)))});
+  document.querySelectorAll("[data-sel]").forEach(b=>b.onclick=()=>{S.sel=+b.dataset.sel;render()});
+}
+document.querySelector(".bar").onclick=e=>{const k=e.target.dataset;if(!k)return;if(k.d)S.d=k.d;if(k.v)S.v=k.v;if(k.s)S.s=k.s;render()};
+render();
+</script></body></html>
