@@ -1,7 +1,7 @@
 ---
 title: "Collaborative Meal Planner: High-Level Solution Design"
 template: solution-design
-version: 4.1.0
+version: 4.2.0
 status: draft
 created: "2026-12-29"
 updated: "2026-12-29"
@@ -75,6 +75,23 @@ A User plans meals, optionally shares a link so Voters (no login) vote per meal 
 
 **Decision D1 (2026-12-29, Anand): sharing is simulated in deployment, real in logic.** The vote, share-link and role logic is built for real (one-hour window on the **server clock**, one vote per person per recipe and day, link token validation, Voter refused planner actions in the BFF). Everything runs on **one machine, on localhost, from one start script**. The Voter is shown in a second browser profile or tab on a real `/vote/<token>` page; a phone on the same network works if the network allows it, but it is not promised. Nothing is hard-coded or faked in the UI. Moving to a shared host later changes an address, not code. Consequences: the vote clock is the same for everyone because there is one server; Q9 and Q10 are narrowed below; the deviation from the brief's "one customer, local storage" remains (Q2).
 
+**Decision D4 (2026-12-29, Anand): a planned meal carries a state, proposed or chosen, held by Planning.** Voting owns only votes, which point at a planned meal id. Solo meals are chosen from the start; in a shared plan meals start proposed and the User marks the winner chosen. Voters see proposed meals; Productise uses chosen meals only. This supports one or several chosen meals per day, so it does not pre-empt Q4.
+
+**Decision D5 (2026-12-29, Anand): the plan status (draft, shared, productised) is derived, never stored.** The BFF works it out on request: *shared* if a share link exists for the plan (asked of Voting), *productised* if a shopping list exists for it (asked of Productise), otherwise *draft*. Each context stays the only owner of its own facts and there is no second write that could fail halfway. If a context is unreachable, the BFF shows the status as unknown rather than guessing. A stored copy in Planning can be added later only if listing plans becomes slow.
+
+**Decision D6 (2026-12-29, Anand): the Voter sees proposed meals through a live, read-only read.** A share link points at a plan id. On each page load the BFF reads the proposed meals from plan-service through a **voter-only, read-only route** and the recipe names from the recipe catalogue; Voting stores no copy of plan data. That route returns only proposed meals and the tally, never planner data (INV-5). If plan-service is unreachable, the Voter sees a clear message and cannot vote. If the User removes a proposal, the Voter sees it gone and its votes are void (see the edge paths).
+
+**Decision D7 (2026-12-29, Anand): insights are built from small events sent by each context, not by querying the contexts.** Events carry ids only, never names. They are best effort and must never block or fail a user action; lost events are accepted in the exercise (T12).
+
+| Event | Sent by | Used for |
+|---|---|---|
+| plan created (plan id) | plan-service | funnel start, weekly trend |
+| meal chosen / meal removed (plan id, planned meal id) | plan-service | OKR-2 denominator: plans with 3 or more chosen meals |
+| plan shared (plan id) | share-link-service | OKR-1 denominator, funnel |
+| vote cast (plan id, anonymous voter token id, planned meal id) | vote-service | OKR-1 numerator: shared plans with 2 or more distinct voter token ids |
+| plan productised (plan id, list id) | shopping-list-service | OKR-2 numerator, OKR-3 denominator |
+| list sent to basket (plan id, list id) | basket-handoff-service | OKR-3 numerator |
+
 **Decision D3 (2026-12-29, Anand): BEES is shown in the target diagram only.** For the exercise, developers may use any mock APIs for identity, recipes, products and the basket. No BEES owner is contacted and BEES capabilities are not verified now (Q1, Q11 closed for the exercise).
 
 **Recommendation:** Option C, as directed. Split by **context first**; add services inside a context only when a clear reason exists (T1). Keep everything in one repository with one start script and light per-service storage in development.
@@ -136,6 +153,7 @@ flowchart TB
   BFF --> BH
   PS -. events .-> IS
   VS -. events .-> IS
+  SL -. events .-> IS
   SH -. events .-> IS
   BH -. events .-> IS
 
@@ -184,6 +202,7 @@ flowchart TB
   BFF --> IS
   PS -. events .-> IS
   VS -. events .-> IS
+  SL -. events .-> IS
   SH -. events .-> IS
   BH -. events .-> IS
 
@@ -222,8 +241,9 @@ flowchart TB
 | Data | Owner | Notes |
 |---|---|---|
 | Recipe | Recipe catalogue (BEES target; mock in exercise) | Read-only; never copied into a plan (K6, INV-6). |
-| Planned meal (own id, date, recipe `@id`) | Planning | Same recipe on two dates = two planned meals (BR4). |
-| Share link, vote, window | Voting | Link is an unguessable token. States: active, closed after the window. |
+| Planned meal (own id, date, recipe `@id`, **state: proposed or chosen**) | Planning | Same recipe on two dates = two planned meals (BR4). A solo user's meals are **chosen** from the start. In a shared plan, meals start **proposed**; the User marks a winner **chosen** (D4). Voters see proposed meals only; Productise uses chosen meals only. |
+| Plan status (draft, shared, productised) | **Derived by the BFF, not stored** (D5) | From Voting (share link exists) and Productise (list exists); draft otherwise. |
+| Share link, vote, window | Voting | Link is an unguessable token. States: active, closed after the window. A vote points at a planned meal id and holds no recipe data. |
 | People count, scaled list | Productise | Derived from recipe and people; recipes never changed. |
 | Hand-off status | Basket hand-off | Points to the basket. |
 | Event log, weekly measures | Insights | Feeds OKR-1 to OKR-3. |
@@ -235,9 +255,9 @@ The PRD's four capabilities are **CAP-1 to CAP-4**. The numbered capabilities be
 
 | # | Capability | PRD CAP / Epic | Context / services | Source |
 |---|---|---|---|---|
-| **C1** | Create a plan for a few days or a week (ISO week, Brussels today, week navigation). | CAP-1 / E01 | Planning / plan-service | UJ-1 |
-| **C2** | Browse recipes and open a recipe's details. | CAP-1 / E01 | Recipe catalogue (BEES; mock) | R2, R5 |
-| **C3** | Add a meal to a day (invalid rejected; empty days valid). | CAP-1 / E01 | Planning / plan-service | UJ-1, BR1 to BR5 |
+| **C1** | Create a plan for a few days or a week (ISO week, Brussels today, week navigation) and show each day of the week with its planned meals. | CAP-1 / E01 | Planning / plan-service | UJ-1, R1 |
+| **C2** | Browse recipes; open a planned meal to see its recipe's details (name, category, yield, ingredients, steps), read from the recipe `@id` at display time and never copied into the plan. A recipe's source is shown as text only and is never followed or fetched. | CAP-1 / E01 | Recipe catalogue (BEES; mock) | R2, R5 |
+| **C3** | Add a meal to a day as **chosen** (solo) or **proposed** (to be voted on); invalid rejected; empty days valid. | CAP-1 / E01 | Planning / plan-service | UJ-1, BR1 to BR5 |
 | **C4** | Persist the plan and restore it on return. | CAP-1 / E01 | Planning / plan-service | R3, K8 |
 | **C5** | Suggest meals into someone else's plan. **Later.** | (OQ-1) | Suggestions / suggestion-service | OQ-1 |
 | **C6** | Move or remove a planned meal without touching the recipe. | CAP-1 / E01 | Planning / plan-service | R4, BR6 |
@@ -246,13 +266,13 @@ The PRD's four capabilities are **CAP-1 to CAP-4**. The numbered capabilities be
 | **C9** | Voter votes yes/no once per recipe and day. | CAP-2 / E02 | Voting / vote-service | INV-2 |
 | **C10** | Everyone with the link sees everyone's votes. | CAP-2 / E02 | Voting / vote-service | INV-4 |
 | **C11** | One-hour vote window; User can close early; popularity shown. | CAP-2 / E02 | Voting / vote-service | INV-3 |
-| **C12** | User adds the chosen meal to a day; with no votes, chooses alone. | CAP-1, CAP-2 / E01, E02 | Planning, Voting | INV-1, INV-3 |
+| **C12** | User marks a proposed meal **chosen** (state change in Planning); with no votes, chooses alone. | CAP-1, CAP-2 / E01, E02 | Planning, Voting | INV-1, INV-3 |
 | **C13** | Set how many people eat; scale ingredient amounts (recipe unchanged). | CAP-3 / E03 | Productise / scaling-service | INV-6 |
-| **C14** | Generate a shopping list from the plan. | CAP-3 / E03 | Productise / shopping-list-service | UJ-1 |
+| **C14** | Generate a shopping list from the plan's **chosen** meals only. | CAP-3 / E03 | Productise / shopping-list-service | UJ-1 |
 | **C15** | Match list items to the (mock) product catalogue. | CAP-3 / E03 | shopping-list-service → Product catalogue | K5 |
 | **C16** | Keep the list for a physical store (list mode). | CAP-4 / E04 | Productise / shopping-list-service | UJ-1 |
 | **C17** | Send the list to the existing Collect and Go basket. | CAP-4 / E04 | Basket hand-off / basket-handoff-service | K13 |
-| **C18** | Record the events behind OKR-1 to OKR-3 (plan shared, distinct voters, plan productised, list sent to basket) and show weekly measures. | all | Insights / insights-service | K12 |
+| **C18** | Record the events behind OKR-1 to OKR-3 (plan created, meal chosen or removed, plan shared, vote cast with an anonymous voter token id, plan productised, list sent to basket; see D7) and show weekly measures. | all | Insights / insights-service | K12 |
 | **C19** | End-to-end test of the whole flow, plan to basket. | CAP-4 / E04 | all contexts (with mocks) | PRD scope |
 | **C20** | **Exercise:** insights dashboard, a read-only web page for the PM and PO: OKR-1 to OKR-3 against Passable / Good / Excellent, the plan-to-basket funnel (plans, shared, voted, productised, sent to basket) and the weekly trend. | all | Insights / dashboard page, insights-service | K14 |
 
@@ -281,12 +301,13 @@ flowchart LR
   C18 --> C20
   C4 --> C7
   C11 --> C12
-  C12 --> C13
   C4 --> C13
   C15 --> C16
   C15 --> C17
   C17 --> C19
 ```
+
+**Dependencies:** Productise (C13) needs only a saved plan with chosen meals (C4), as the PRD says E03 needs only E01. A shared plan reaches Productise through C12 at run time, not as a build dependency, so E03 can be built before E02.
 
 **First slice (PRD: first epic is E01):** C1 to C4 end to end through the BFF, against the recipe and identity mocks. The PM is least sure of E02 and E04, so those depend on OQ-1 to OQ-3 and the basket. `[ASSUMPTION: the PO decides slicing.]`
 
@@ -307,6 +328,9 @@ sequenceDiagram
   participant BH as basket-handoff-service
   participant EXT as External APIs (BEES target, mocks in exercise)
 
+  U->>BFF: propose meals for days
+  BFF->>PS: add planned meals (state: proposed)
+  PS->>EXT: recipe exists?
   U->>BFF: share plan
   BFF->>SL: create link
   SL->>VS: open one-hour window
@@ -314,14 +338,16 @@ sequenceDiagram
   U-->>V: sends link (outside the system)
   V->>BFF: open link, give name
   BFF->>SL: validate link, record voter
-  V->>BFF: vote yes/no (recipe, day)
-  BFF->>VS: record vote (one per voter, recipe, day)
+  BFF->>PS: read proposed meals of the link's plan (voter route, read-only)
+  BFF->>EXT: read recipe names
+  BFF-->>V: proposed meals and votes so far
+  V->>BFF: vote yes/no (on a proposed meal)
+  BFF->>VS: record vote (one per voter and planned meal id)
   VS-->>V: all votes so far
   Note over VS: window ends after 1 hour (server clock)
   U->>BFF: see popularity, choose meal
-  BFF->>PS: add chosen meal
-  PS->>EXT: recipe exists?
-  U->>BFF: set people, productise
+  BFF->>PS: mark meal chosen (proposed becomes chosen)
+  U->>BFF: set people, productise (chosen meals only)
   BFF->>SC: scale amounts
   SC->>EXT: read recipe
   BFF->>SH: build list
@@ -330,6 +356,36 @@ sequenceDiagram
   U->>BFF: send to basket
   BFF->>BH: hand off lines and quantities
   BH->>EXT: create basket
+```
+
+**Alternative paths: close early, nobody votes, keep as a list**
+
+```mermaid
+sequenceDiagram
+  actor U as User
+  actor V as Voter
+  participant BFF
+  participant PS as plan-service
+  participant VS as vote-service
+  participant SH as shopping-list-service
+
+  Note over U,SH: Path 1: the User closes voting early (UJ-2)
+  U->>BFF: close voting now
+  BFF->>VS: close the window
+  V->>BFF: opens the link later
+  BFF-->>V: read-only view with a message
+  U->>BFF: see popularity, choose meal
+  BFF->>PS: mark meal chosen
+
+  Note over U,SH: Path 2: nobody votes (INV-3)
+  Note over VS: window ends after 1 hour with no votes
+  U->>BFF: choose meal without votes
+  BFF->>PS: mark meal chosen
+
+  Note over U,SH: Path 3: keep the list for a physical store (UJ-1, C16)
+  U->>BFF: keep as list
+  BFF->>SH: keep list in list mode
+  SH-->>U: list kept, no basket call
 ```
 
 **Failure and edge paths**
@@ -352,7 +408,7 @@ sequenceDiagram
 - **Abuse:** loose vote enforcement allows repeat voting; accepted for households. Rate-limit votes, cap names, validate ids and dates, render names and recipe text as text only.
 - **Privacy:** plans and votes reveal eating habits; link expiry and the one-hour window limit exposure. Insights stores counts and ids, not names. `[ASSUMPTION: no GDPR work for the exercise; flag before real use.]`
 - **Insights dashboard (exercise, K14):** one read-only web page served through the BFF. It shows counts and ratios only (no names), so it can be opened by the PM and PO without a login in the exercise. `[ASSUMPTION: the exercise needs no real access control; a real release would restrict it to the PM and PO.]` Which charts it shows is a PM/PO decision (Q13); the starting set is in C20.
-- **Telemetry for OKRs (K12):** insights-service records the four events and computes OKR-1 (shared plans with at least 2 distinct voters), OKR-2 (plans with 3 or more meals that are productised) and OKR-3 (lists sent to the basket) weekly. CM-1 (first plan stays fast) is measured by a first-use task, not in production.
+- **Telemetry for OKRs (K12):** insights-service records the events listed in D7 and computes OKR-1 (shared plans with at least 2 distinct voters), OKR-2 (plans with 3 or more meals that are productised) and OKR-3 (lists sent to the basket) weekly. CM-1 (first plan stays fast) is measured by a first-use task, not in production.
 - **Observability:** a correlation id from the BFF through every service call and external call, structured logs per service, a health endpoint per service.
 - **Time:** window and week logic on the server in Europe/Brussels, in one place per context.
 - **Interfaces:** API shapes, payloads and test approach per service are developer decisions made when each context is built. The architecture requires only that a mock and the real BEES API are interchangeable, with only the address changing.
