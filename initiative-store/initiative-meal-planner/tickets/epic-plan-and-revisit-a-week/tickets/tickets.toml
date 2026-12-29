@@ -1,0 +1,27 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Customers plan meals in a week and see them after a restart"
+description = "A customer opens the current week, steps to another week, schedules catalogue recipes on days and finds them on the same days after fully restarting. A day may hold several meals, including the same recipe twice."
+verify = "In week 2027-W01 schedule Pompoenrisotto met pecorino on Tuesday 5 January, quit and reopen the browser in a normal window, return to that week and see it on 5 January."
+covers = ["E01-REQ-01", "E01-REQ-02", "E01-REQ-03", "E01-REQ-04", "E01-REQ-05", "E01-REQ-06", "E01-REQ-07", "E01-REQ-08", "E01-REQ-09", "E01-REQ-10"]
+okrs = ["OKR-1", "OKR-2"]
+invariants = ["INV-1", "INV-2", "INV-3", "INV-4", "INV-5"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Customers open a planned meal and read its recipe"
+description = "A customer opens a planned meal and sees its name, category, yield, ingredients and steps, read from the catalogue each time."
+verify = "Open the planned Pompoenrisotto met pecorino and see its catalogue details; change nothing in the stored plan except the recipe reference."
+covers = ["E01-REQ-11", "E01-REQ-12", "E01-REQ-13"]
+okrs = ["OKR-2"]
+invariants = ["INV-7", "INV-8"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true
