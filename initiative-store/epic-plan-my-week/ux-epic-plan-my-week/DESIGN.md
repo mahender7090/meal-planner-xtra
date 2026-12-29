@@ -3,7 +3,7 @@ name: Xtra Meal Planner
 description: Mobile meal planner that follows the look of the Xtra app. Clean white surfaces on a cool grey page, one teal accent, bold dark titles.
 status: draft
 sources:
-  - Xtra app screenshot "My Weekly Schedule" (provided by Ranjith Kumar Nyalapally)
+  - Xtra app screenshot "My Weekly Schedule" (provided by Ranjith Kumar Nyalapally; not stored in this repository)
 colors:
   surface-base: '#F0F2F8'
   surface-raised: '#FFFFFF'
@@ -97,11 +97,11 @@ No shadows on cards. Cards are white on the grey page. The bottom sheet and the 
 - **Recipe list row** — recipe name (`body-strong`), category and yield in `meta`, and the add button on the right. Divided by hairlines inside one white card.
 - **Recipe image** — 64 px square at the left of the recipe list row (48 px on the week view meal rows), `{rounded.sm}` corners, image cropped to fill. When the recipe has no image, or the image cannot load, show the **placeholder**: `{colors.accent-tint}` tile with a thin fork-and-knife icon in `{colors.accent-text}` (the same icon the Xtra Recipes tab uses).
 - **Recipe hero image** — full width, 150 px high, at the top of the recipe details screen, image cropped to fill, no corner radius. Same placeholder rule as the list image: `{colors.accent-tint}` fill with a larger (48 px) fork-and-knife icon.
-- **Add-to-plan bar** — fixed to the bottom of the recipe details screen when it is opened from the recipe list. White, hairline top border, label "Add to day", seven day chips (shown week), then the primary button "Add to plan". The recipe content scrolls behind the bar and ends with bottom padding equal to the bar height.
+- **Add-to-plan bar** — fixed to the bottom of the recipe details screen (opened from the recipe list or from a planned meal). White, hairline top border, label "Add to day", seven day chips (shown week), then the primary button "Add to plan". The recipe content scrolls behind the bar and ends with bottom padding equal to the bar height.
 - **Toast** — `{colors.ink-primary}` fill, white bold text, `{rounded.md}`, 16 px from the bottom and sides. Shows for 2 seconds. Used for "Added to Tuesday 5 Jan".
 - **Add button (+)** — 44 px square, `{rounded.sm}`, white fill, 1.5 px `{colors.accent}` border, plus icon in `{colors.accent-text}`. One per recipe row; it adds the recipe in one tap.
 - **Category chips** — a row above the recipe list. Selected chip: `{colors.accent-tint}` fill, teal text. Not selected: white with a hairline border.
-- **Day chips** — Mo to Su with the date number, in the move sheet and in the add-to-plan bar. Selected chip looks like the Xtra selected day: mint tile, teal bold date.
+- **Day chips** — Mo to Su with the date number, in the move sheet and in the add-to-plan bar. A 6 px `{colors.accent}` dot under a chip marks a day that already holds the recipe (add-to-plan bar only). The legend "already planned" sits next to the bar label. Selected chip looks like the Xtra selected day: mint tile, teal bold date.
 - **Bottom sheet** — white, `{rounded.lg}` top corners, grab bar, scrim behind.
 - **Dialog** — white, `{rounded.md}`, centered, two buttons side by side. Used for the duplicate confirmation and for remove.
 - **Message banner** — `{colors.error-tint}` fill, `{colors.error}` text and a small warning icon, `{rounded.sm}`. Sits above the recipe list where the problem happened.

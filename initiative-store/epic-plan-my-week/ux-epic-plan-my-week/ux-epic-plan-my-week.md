@@ -9,7 +9,7 @@ sources:
   - initiative-store/epic-plan-my-week/epic-plan-my-week.md
   - initiative-store/epic-plan-my-week/tickets/story-customer-plans-a-meal-and-finds-it-again.md
   - initiative-store/exercise/05-customer-journey.md
-  - Xtra app screenshot "My Weekly Schedule" (provided by Ranjith Kumar Nyalapally)
+  - Xtra app screenshot "My Weekly Schedule" (provided by Ranjith Kumar Nyalapally; not stored in this repository)
 status: draft
 created: "2026-12-29"
 updated: "2026-12-29"
@@ -49,7 +49,7 @@ Seven surfaces (full table in [EXPERIENCE.md#information-architecture](EXPERIENC
 | S-1 Week view | App entry | Show the week, its days and meals | REQ-01, 02, 05, 11, 17, 18 |
 | S-2 Choose recipe and add | "Add meal" on a day | List the 11 recipes; + adds one to that day in one step; the recipe name opens S-4 | REQ-03, 04, 06, 07, 10 |
 | S-3 Repeat confirmation | + on a repeat | "Add again" or "Cancel" | REQ-08, 09 |
-| S-4 Recipe details | A meal row, or a recipe name on S-2 | Read the recipe with its image; from S-2 also pick a day and add it | REQ-12, 13, 04 |
+| S-4 Recipe details | A meal row, or a recipe name on S-2 | Read the recipe with its image, pick a day and add it; a repeat on a day opens S-3 | REQ-12, 04, 08 |
 | S-5 Meal actions (sheet) | Dots on a meal row | View, move, remove | REQ-14, 15 |
 | S-6 Move to day (sheet) | "Move to another day" | Pick a new day | REQ-14 |
 | S-7 Remove confirmation | "Remove from plan" | Confirm removal | REQ-15 |
@@ -65,7 +65,7 @@ Five named flows with Sofie as protagonist, in [EXPERIENCE.md#key-flows](EXPERIE
 1. First plan: day link, then + on a recipe; a toast confirms. Two taps per meal, so three meals fit well inside three minutes (REQ-16).
 2. Find it again after a restart (REQ-11, REQ-17).
 3. Repeat a recipe on one day (REQ-08, REQ-09).
-4. Read the recipe from the list, pick a day, add it (REQ-12, REQ-04).
+4. Read the recipe from the list or from a planned meal, pick a day, add it (REQ-12, REQ-04).
 5. Change plans: move, remove, then plan next week (REQ-14, REQ-15, REQ-18).
 
 ## States and edge cases
@@ -104,7 +104,7 @@ Recipe details on screen 9 use placeholder ingredient and step lines; the real t
 
 ## Open questions
 
-- **Recipe details from the recipe list (PO, stories S1 and S2).** Added by the UX designer: tapping a recipe name on the list opens the details with a day picker and "Add to plan". The epic only asks for details of planned meals (REQ-12). Please confirm.
+- **Recipe details from the recipe list (PO, stories S1 and S2).** Added by the UX designer: tapping a recipe name on the list opens the details, and the details (from the list or from a planned meal) have a day picker and "Add to plan". The epic only asks for details of planned meals (REQ-12). Please confirm.
 - **Recipe images vs the epic (PO, story S1).** Decision by the UX designer: keep the placeholder. The epic lists "showing recipe images; the catalogue has none" as a non-goal, and the recipe files have no `image` field. `isBasedOn` is a link to a Libelle Lekker recipe page, not an image, and INV-5 forbids following it. The design has an image slot (48 px on planned meals, 64 px on the recipe list and a 150 px image on the recipe details) that shows the placeholder today. If the team wants real images later, the PO must add an `image` field to the catalogue or relax INV-5; the design needs no change.
 - **Epic still lists the persons dropdown (PO, story S2).** The UX designer confirmed with the PO that the dropdown is not required, so this design has none. REQ-13 and the S2 coverage in the epic should be updated to match. Yield shows as written (for example "4 personen", "25 stuks").
 - **Repeat confirmation wording (PO, story S3).** Proposal: title "Already planned", text "[Recipe] is already planned on [Day]. Add it again?", buttons "Cancel" and "Add again".
