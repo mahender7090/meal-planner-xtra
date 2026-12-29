@@ -1,0 +1,174 @@
+openapi: 3.1.0
+info:
+  title: Meal Planner backend API
+  version: 0.1.0
+  description: >
+    HTTP and JSON contract between the BFF and the .NET backend for epic E01.
+    Owned by the backend (spine AD-10). Local only, no authentication (AD-8).
+    Move and remove operations belong to E02 and are not defined here.
+servers:
+  - url: http://localhost:5000
+    description: Local backend. Port comes from configuration.
+paths:
+  /recipes:
+    get:
+      operationId: listRecipes
+      summary: List the catalogue recipes (E01-REQ-04)
+      responses:
+        "200":
+          description: All recipes of the catalogue, in catalogue name order. Never includes data/pending.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/RecipeSummary" }
+  /recipes/{recipeId}:
+    get:
+      operationId: getRecipe
+      summary: Read one recipe from the catalogue by its @id (E01-REQ-13 to 15)
+      parameters:
+        - name: recipeId
+          in: path
+          required: true
+          description: The recipe @id, URL-encoded (for example urn%3Axtra%3Amealplanner%3Afixture%3Alibelle-lekker-1991).
+          schema: { type: string }
+      responses:
+        "200":
+          description: The recipe, read from the catalogue files on this request.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Recipe" }
+        "404":
+          description: No recipe with this @id exists in the catalogue.
+  /weeks/{week}:
+    get:
+      operationId: getWeek
+      summary: Read one ISO week with its planned meals (E01-REQ-01 to 03, 12)
+      parameters:
+        - name: week
+          in: path
+          required: true
+          description: ISO week in the form YYYY-Www, for example 2026-W53.
+          schema: { type: string, pattern: "^[0-9]{4}-W[0-9]{2}$" }
+      responses:
+        "200":
+          description: Seven days, Monday to Sunday, each with its planned meals in planning order.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Week" }
+        "400":
+          description: The value is not a valid ISO week (for example 2027-W53).
+  /planned-meals:
+    post:
+      operationId: planMeal
+      summary: Plan a recipe on a date in a week (E01-REQ-05 to 11)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PlanMealRequest" }
+      responses:
+        "201":
+          description: Outcome saved. A new planned meal exists and is committed.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PlanMealResult" }
+        "200":
+          description: Outcome alreadyPlanned. No row added. The existing entry is returned.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PlanMealResult" }
+        "422":
+          description: Outcome dateOutsideWeek or recipeNotInCatalogue. Nothing saved.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PlanMealResult" }
+        "400":
+          description: The week or date is not well formed. Nothing saved.
+        "500":
+          description: Outcome saveFailed, or an unexpected fault. Nothing saved, last saved plan unchanged.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PlanMealResult" }
+components:
+  schemas:
+    RecipeSummary:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: string, description: "Catalogue @id, unchanged." }
+        name: { type: string, description: "Catalogue name, Dutch, unchanged." }
+        category: { type: string }
+    Recipe:
+      type: object
+      required: [id, name, category, yield, ingredients, steps]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        category: { type: string }
+        yield: { type: string, description: "For example 4 personen or 25 stuks." }
+        ingredients:
+          type: array
+          items: { type: string }
+        steps:
+          type: array
+          items:
+            type: object
+            required: [position, text]
+            properties:
+              position: { type: integer }
+              text: { type: string }
+        source:
+          type: [string, "null"]
+          description: The isBasedOn value as plain text. Never fetched (E01-REQ-14).
+    PlannedMeal:
+      type: object
+      required: [id, date, recipeId, recipeFound]
+      properties:
+        id: { type: string, format: uuid }
+        date: { type: string, format: date }
+        recipeId: { type: string }
+        recipeFound:
+          type: boolean
+          description: False when the recipe @id is no longer in the catalogue (E01-REQ-15).
+        recipeName:
+          type: [string, "null"]
+          description: Read from the catalogue on this request, never stored. Null when recipeFound is false.
+    Week:
+      type: object
+      required: [week, startDate, endDate, days]
+      properties:
+        week: { type: string, example: "2026-W53" }
+        startDate: { type: string, format: date }
+        endDate: { type: string, format: date }
+        days:
+          type: array
+          minItems: 7
+          maxItems: 7
+          items:
+            type: object
+            required: [date, meals]
+            properties:
+              date: { type: string, format: date }
+              meals:
+                type: array
+                items: { $ref: "#/components/schemas/PlannedMeal" }
+    PlanMealRequest:
+      type: object
+      required: [week, date, recipeId]
+      properties:
+        week: { type: string, pattern: "^[0-9]{4}-W[0-9]{2}$" }
+        date: { type: string, format: date }
+        recipeId: { type: string }
+    PlanMealResult:
+      type: object
+      required: [outcome]
+      properties:
+        outcome:
+          type: string
+          enum: [saved, alreadyPlanned, dateOutsideWeek, recipeNotInCatalogue, saveFailed]
+        plannedMeal:
+          description: Present for saved and alreadyPlanned only.
+          oneOf:
+            - { $ref: "#/components/schemas/PlannedMeal" }
+            - { type: "null" }
