@@ -62,16 +62,19 @@ The targets are proposed product validation targets for a fictional case, not cu
 - **REQ-12 (OKR-2) — Return later (R3, BR5):** WHEN the customer reopens a week after fully quitting and restarting the mobile app, the planner shall show every saved meal on its saved date.
 - **REQ-13 — Failed save (BR5):** IF saving fails, THEN the planner shall not show the meal as saved.
 - **REQ-14 — Recipe details (R5):** WHEN the customer opens a planned meal, the planner shall show the recipe's name, category, yield, ingredients and preparation steps from the catalogue.
-- **REQ-15 — Move a meal (R4, BR6):** WHEN the customer moves a planned meal to another date, the planner shall change that meal's date only.
+- **REQ-15 — Move a meal (R4, BR6):** WHEN the customer moves a planned meal to another date in any week, the planner shall change that meal's date only.
 - **REQ-16 — Remove a meal (R4, BR6):** WHEN the customer removes a planned meal, the planner shall delete that meal only.
 - **REQ-17 — Invalid move (R4, BR1):** IF the chosen new date is invalid, THEN the planner shall leave the meal on its saved date and tell the customer why.
+- **REQ-18 — Confirm removal, then undo (R4):** WHEN the customer confirms removing a planned meal, the planner shall remove that meal and offer Undo for 5 seconds.
+- **REQ-19 — Undo restores:** WHEN the customer chooses Undo within 5 seconds, the planner shall restore that meal on its previous date.
+- **REQ-20 — Failed change:** IF saving a move or removal fails, THEN the planner shall show the meal as it was before and tell the customer why.
 
 ## Story Coverage Matrix
 
 | Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants | OKRs Moved |
 | --- | --- | --- | --- | --- |
 | **S1** | Plan a meal and find it again | REQ-01 to REQ-14 | INV-1 to INV-6 | OKR-1, OKR-2 |
-| **S2** | Change my mind | REQ-15 to REQ-17 | INV-1 to INV-6 | none |
+| **S2** | Change my mind | REQ-15 to REQ-20 | INV-1 to INV-6 | none |
 
 ## Done when
 
