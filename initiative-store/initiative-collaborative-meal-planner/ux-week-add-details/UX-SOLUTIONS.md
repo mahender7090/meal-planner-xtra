@@ -1,10 +1,10 @@
 # UX SOLUTIONS: week view, add a meal, recipe details (E01)
 
-What we decided for the user, and why. Read with [DESIGN.md](DESIGN.md) (look and components). Clickable demo: [prototype-v4.html](prototype-v4.html). Everything side by side: [all-screens-v4.html](all-screens-v4.html).
+What we decided for the user, and why. Read with [DESIGN.md](DESIGN.md) (look and components). Clickable demo: [prototype-v5.html](prototype-v5.html). Everything side by side: [all-screens-v5.html](all-screens-v5.html).
 
 **Update (meal times decided).** Meal times stay: Breakfast, Lunch, Dinner (INV-28). They say *when* a meal is eaten and are chosen after the day. The course chips (All recipes, Hapje, Voorgerecht, Hoofdgerecht, Dessert) are only a *filter* on the recipe list. Both are in the design and kept clearly apart (section 1, S2). A dinner can hold a starter, a main and a dessert.
 
-Scope: US-01 week view, US-03 browse recipes and add one to a day, US-07 save-failed message, US-08 recipe details of a planned meal. Screen text English, recipe text Dutch, no images.
+Scope: US-01 week view, US-10 move or remove a meal, US-12 choose a meal, US-03 browse recipes and add one to a day, US-07 save-failed message, US-08 recipe details of a planned meal. Screen text English, recipe text Dutch, no images.
 
 ## 1. Solutions per screen
 
@@ -32,6 +32,20 @@ Scope: US-01 week view, US-03 browse recipes and add one to a day, US-07 save-fa
 | Slow connection. | The button turns into "Saving…" and every choice is disabled until the answer comes. |
 | Recipe or list unavailable. | Own messages for: list cannot load, list empty, recipe no longer in the catalogue (choose another), day outside this week. |
 
+### S4. Choose, move and remove a meal (US-12, US-10)
+All three start from the recipe details, because that is where the user is looking at one meal. Actions sit in a fixed footer so they are always in reach, and the destructive one is the least prominent.
+
+| Problem | Solution |
+|---|---|
+| A proposed meal must become the final choice, whatever the votes (REQ-10.3). | "Choose this meal" is the primary button, shown only on a proposed meal. The hint under it says "Other proposed meals on this day stay proposed." (PM answer U-V4). After saving, the user returns to the week and a message says "<recipe> is now chosen for Thursday 7 January, dinner." Failure keeps the meal proposed: "We couldn't choose this meal. It is still proposed. Please try again." |
+| Move a meal to another day (REQ-5.1) without damaging the rest of the plan (REQ-5.3). | A move sheet with **New day** and **Meal time**, prefilled with where the meal is now, so the user changes only what they mean to. Move meal stays disabled until something is different. The meal keeps its meal time unless the user changes it (UX recommendation for S6). Confirmation: "Moved <recipe> to Friday 8 January, lunch." |
+| Moving must not create a second identical meal. | Same rule as Add: allowed in different meal times, not twice in one. Notice: "<recipe> is already in dinner on Wednesday 6 January. Choose another meal time or another day." and Move is disabled. |
+| Removing is hard to undo. | A confirmation sheet that names the meal and where it is, says the recipe stays in the catalogue and other meals stay (REQ-5.2, 5.3), and offers "Remove meal" (red) and "Keep it". The safe answer is as easy to reach as the dangerous one. Confirmation: "Removed <recipe> from Thursday 7 January, dinner." |
+| Saving may fail. | Move and remove failures say what is still true: "We couldn't move this meal. It is still on Thursday 7 January, dinner." and "We couldn't remove this meal. It is still in your plan." Buttons become "Try again"; choices are kept. |
+| Motion. | Moving between the details, move and remove sheets crossfades the content instead of sliding the whole sheet again. |
+
+Not designed yet: moving a proposed meal that already has votes (E02, example 17.4 in the Analyst's rules), and a bulk remove.
+
 ### S3. Recipe details (US-08)
 | Problem | Solution |
 |---|---|
@@ -53,7 +67,7 @@ Principle: say what happened, say what is safe, offer one next step. No technica
 | Invalid week in the address | "We can't open that week." + "Go to this week" |
 | Loading | "Loading your week…" with skeleton rows (announced politely, no shimmer with reduced motion) |
 
-The documentation lists 58 error and edge cases (week view, add, details, move and remove, share and vote, productise and basket). 24 states are built in the prototype; pick them in the State dropdown. The cases that are not designed yet are in section 5.
+The documentation lists 58 error and edge cases (week view, add, details, move and remove, share and vote, productise and basket). 34 states are built in the prototype; pick them in the State dropdown. The cases that are not designed yet are in section 5.
 
 ## 3. Copy decisions
 | Decision | Reason |
@@ -82,7 +96,7 @@ The documentation lists 58 error and edge cases (week view, add, details, move a
 | 1 | **Meal times: decided in the design.** Breakfast, Lunch, Dinner (INV-28), chosen after the day; several courses per meal time; same recipe once per meal time, allowed in different ones (PO). The PRD still says only "twice on one day" (INV-23), so the slot part must be added there (handoff Q22). | Rik (PM) to update the PRD | Built in prototype v4. Open: whether snack times are needed (the reference prototype had two snack slots; v4 has three meal times only). |
 | 2 | "Add as: Chosen / Proposed" control. **Decided: hidden in the first slice, always Chosen; returns with E02.** | PO (decided) | Hint texts ("Chosen: you decided to cook this." / "Proposed: your household can vote on it.") are ready for E02. |
 | 3 | Approve and reject a suggested meal (E02) has no designed UI. | PO | Needs a design once E02 is planned. |
-| 4 | US-04 messages (move / remove). | PO | Not designed yet (no message written yet). |
+| 4 | US-04 messages (move / remove). | PO | Move, remove and choose are designed in v5 (S4). Remaining open: moving a meal that has votes (E02). |
 | 5 | People-count limits (F6) are undefined. | PM | Blocks the related messages. |
 | 6 | Brand tokens, font files, final illustration. | Product team | Swap tokens in DESIGN.md; layout does not change. |
 
@@ -91,7 +105,7 @@ Verified in the browser with the prototype: 23 states, three widths, three text 
 Not verified: real iPhone and Android devices (safe-area values in the simulation are illustrative), a screen reader, landscape, the on-screen keyboard, and any user testing.
 
 ## 7. For developers
-- Build from [prototype-v4.html](prototype-v4.html): single file, no external requests, recipe data embedded from `exercise/data/recipes`. The toolbar at the top is prototype-only (forces states, width, device, text size, zoom).
+- Build from [prototype-v5.html](prototype-v5.html) ([prototype-v4.html](prototype-v4.html) is the version before move, remove and choose): single file, no external requests, recipe data embedded from `exercise/data/recipes`. The toolbar at the top is prototype-only (forces states, width, device, text size, zoom).
 - Component and token names in [DESIGN.md](DESIGN.md) match the CSS classes and custom properties in that file.
 - The prototype shows the week 4 to 10 January 2027 with today fixed at Thursday 7 January. In the product, "today" is the device clock in Europe/Brussels and weeks are ISO weeks (Monday to Sunday); 1 to 3 January 2027 belong to week 53 of 2026.
 - Real data comes from the BFF: `GET /api/weeks/{week}` (503 when planning or identity is down; names empty plus a flag when the catalogue is down). Map those responses to the states in section 2.
