@@ -10,6 +10,7 @@ sources:
   - ../solution-design-meal-planner/solution-design-meal-planner.md
   - ../exercise/03-information-model.md
   - e01-journey-sequence-diagram.md
+  - e02-voting-rule-examples.md
   - tickets/epic-plan-and-propose/epic-plan-and-propose.md
 ---
 
@@ -46,11 +47,12 @@ stateDiagram-v2
 
 ## Meal
 
-The PRD table gives two states: proposed, chosen. A suggestion from another logged-in user is not a meal until the planner approves it (INV-15), so it is drawn as its own state **[ASSUMPTION]**.
+The PRD table gives two states: proposed, chosen. A suggestion from another logged-in user is not a meal until the planner approves it (INV-15), so it is drawn as its own state **[ASSUMPTION]**. In a solo plan a meal starts as chosen (INV-29, PM decision).
 
 ```mermaid
 stateDiagram-v2
   [*] --> Proposed: planner adds a catalogue recipe to a day and a slot (INV-8, INV-11, INV-28)
+  [*] --> Chosen: solo plan, the planner adds a meal and it is chosen from the start (INV-29)
   [*] --> Suggested: another logged-in user suggests a meal (INV-15)
   Suggested --> Proposed: planner approves
   Suggested --> Chosen: planner approves as chosen
@@ -65,10 +67,11 @@ stateDiagram-v2
 | Transition | Rule | Tag |
 |---|---|---|
 | Start to Proposed | INV-8 (catalogue recipe only), INV-11 (saved means saved), INV-28 (a slot is required). Refused instead, with a message, if the same recipe is already in that slot of that day (INV-23). | PRD |
+| Start to Chosen | INV-29: in a solo plan nobody votes, so a meal is chosen from the start and goes straight on the shopping list. How the app tells a solo plan from a shared one is open: see S7. | PRD |
 | Start to Suggested | INV-15: shown in the plan only after the planner approves. Voters never see suggestions. | PRD for approval, DESIGN for "voters never see" |
 | Suggested to Proposed or Chosen | Approved suggestion becomes proposed or chosen. | DESIGN (D8) |
 | Suggested to end | Rejected suggestion is deleted. | DESIGN (D8) |
-| Proposed to Proposed (move) | INV-17: votes stay with the meal. | PRD |
+| Proposed to Proposed (move) | INV-17: votes stay with the planned meal (INV-2, INV-21 now count one vote per planned meal). | PRD |
 | Proposed to Chosen | INV-1: the planner keeps the final choice. INV-24: deciding closes voting. INV-3a: with no votes the planner still chooses. | PRD |
 | Proposed to end (remove) | INV-17: votes discarded and voters told why, if voting is open. | PRD |
 | Chosen to Chosen (move) and Chosen to end | INV-12: only that entry changes. Next slice (R4). | PRD |
@@ -102,13 +105,14 @@ The window uses the server clock and its start and end times are stored, so a re
 
 ## What the PRD does not say yet
 
-These came out of drawing the states. Each is a transition or state that no rule covers. None is decided here. Checked against Suresh's ticket tree by keyword search: no story answers S1 to S4 or S6 (only US-24 covers link expiry and switch-off).
+These came out of drawing the states. Each is a transition or state that no rule covers. None is decided here. Checked against Suresh's ticket tree by keyword search: no story answers S1, S2, S4 or S6 (only US-24 covers link expiry and switch-off). **Update after the PM's decisions (INV-29, INV-30): S3 is partly answered and S7 is new.**
 
 | # | Question | Why it matters | Who decides |
 |---|---|---|---|
 | S1 | When the link expires or is turned off, does the Plan stay "shared"? | The Plan has no way back from Shared in the PRD table. | PM with PO |
 | S2 | Can a chosen meal go back to proposed (undo a decision)? | INV-24 closes voting on a decision, so an undo would need the window to reopen or stay closed. | PM with PO |
-| S3 | Can a Plan be productised with no chosen meals? The design says productising uses chosen meals only. | Decides whether a solo plan must mark meals chosen first, and what the first productise story needs. | PM with PO |
+| S3 | **Partly answered (INV-29).** Only chosen meals go on the list, and solo meals are chosen from the start, so a solo plan never needs a choose step. **Still open:** a shared plan with no chosen meal yet (all proposed, or a vote not decided). Is the list empty, or is productising refused with a message? | INV-29 says which meals are listed. It does not say what happens with zero. | PM with PO |
 | S4 | After a link expires or is turned off, can the planner share the same plan again with a new link and a new window? | INV-3 says "one vote window for the whole plan". It does not say if a second one may ever open. | PM with PO |
 | S5 | The PRD table says the link is "closed after the vote window". Should it say what INV-16 and the design say (window and link are separate)? | The table and the invariants read differently today. | PM (Rik) |
 | S6 | When a meal is moved to another day (US-10), does it keep its slot, and can a move change the slot? | US-10 only talks about days. INV-28 requires a slot for every meal. | PM with PO |
+| S7 | **New.** What makes a plan "solo" (INV-29)? Is it a flag set when the plan is created, or is it "never shared"? When a solo plan is shared later, do its chosen meals go back to proposed so the household can vote? | The Meal diagram needs a rule for which start state applies. Same question as U-V9 in [e02-voting-rule-examples.md](e02-voting-rule-examples.md). | PM (Rik) with PO |

@@ -36,6 +36,7 @@ sequenceDiagram
   Note over P,M: 1. Propose meals for a day
   P->>M: propose catalogue meals for a day and a slot
   M-->>P: saved as proposed (INV-8, INV-11, INV-28)
+  Note over M: In a solo plan the planner never shares, the meal is chosen from the start instead (INV-29). How the app tells which applies is open (U-V9).
 
   Note over P,M: 2. Share the plan
   P->>M: share the plan
@@ -111,8 +112,9 @@ sequenceDiagram
 
 ## To confirm with the team
 
-The questions U-V1 to U-V8 in [the examples](e02-voting-rule-examples.md#still-undecided) change this diagram if answered the other way. The ones that matter most here (U-V4 has since been answered by a story):
+The questions U-V1 to U-V9 in [the examples](e02-voting-rule-examples.md#still-undecided) change this diagram if answered the other way. The ones that matter most here (U-V2, a vote per planned meal, and U-V4 have since been answered):
 
+- **U-V9 (new):** meals in a solo plan are chosen from the start (INV-29). A meal in a plan that will be shared must be proposed, so voters can vote on it. How the app tells which applies in step 1 is open.
 - **U-V4 (answered, PM to confirm):** story US-12, test case TC-MP-24, says the other proposed meals of the day stay proposed when the planner decides one (step 6).
 - **U-V3:** whether step 5 also applies after voting closed, or to a chosen meal.
 - **U-V5:** whether an approved suggestion in step 3 becomes proposed or chosen, and who picks its slot.

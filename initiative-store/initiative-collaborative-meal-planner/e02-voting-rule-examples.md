@@ -19,7 +19,7 @@ sources:
 
 **Companion.** The flow behind these examples is drawn in [e02-household-vote-sequence-diagram.md](e02-household-vote-sequence-diagram.md).
 
-**What I found while writing them.** Seven rule gaps and one conflict between the PRD and the design (one of them, U-V4, has since been answered by a story). They have **no example outcome on purpose**: see [Still undecided](#still-undecided). Do not let an agent choose them silently.
+**What I found while writing them.** Seven rule gaps and one conflict between the PRD and the design (two of them have since been answered: U-V4 by a story, U-V2 by the PM. One new one was added: U-V9). They have **no example outcome on purpose**: see [Still undecided](#still-undecided). Do not let an agent choose them silently.
 
 Tags used below: **[PRD]** = stated in the PRD. **[STORY TC-MP-nn]** = stated in the test case of that story. **[DESIGN]** = stated only in the Architect's solution design. **[ASSUMPTION]** = my reading, to confirm.
 
@@ -76,7 +76,7 @@ Tags used below: **[PRD]** = stated in the PRD. **[STORY TC-MP-nn]** = stated in
 
 ## INV-5, INV-2, INV-21, INV-8 · US-15 · Vote without an account, once per meal
 
-> A person with the link votes yes or no on a proposed meal for a day. One vote per voter per recipe and day. Each vote is its own record tied to one plan, one day, one recipe `@id` and one voter name. **[PRD INV-2, INV-21; STORY REQ-8.x]**
+> A person with the link votes yes or no on a proposed meal for a day. One vote per voter per **planned meal**. Each vote is its own record tied to one planned meal (which holds its plan, day, slot and recipe `@id`) and one voter name. **[PRD INV-2 and INV-21 as the PM reworded them. The story REQ-8.x still says "recipe and day".]**
 
 | # | Given | When | Then |
 |---|---|---|---|
@@ -84,6 +84,8 @@ Tags used below: **[PRD]** = stated in the PRD. **[STORY TC-MP-nn]** = stated in
 | 2.2 | Same | Lies votes yes on Risotto, then **no** on Stoofpot | Two votes, one per meal. Risotto +1. Stoofpot −1. **[PRD INV-2]** |
 | 2.3 | Lies has voted yes on Risotto | She presses yes on Risotto again | Still **one** vote from Lies on Risotto. The tally is unchanged. **[STORY TC-MP-32]** |
 | 2.4 | Risotto is proposed on **Wed 6 Jan** and again on **Fri 8 Jan** (different dates, INV-10) | Lies votes yes on the Wednesday Risotto | The Friday Risotto still has **0 votes**. Same recipe, two days, two separate sets of votes. **[STORY TC-MP-33, PRD INV-21]** |
+| 2.8 | Risotto is planned on Wed 6 Jan in **lunch** and in **dinner** (INV-23: two separate planned meals) | Lies votes yes on the **lunch** Risotto | The dinner Risotto still has **0 votes**. A vote belongs to one planned meal, so two slots on one day are two separate sets of votes. **[PRD INV-2, INV-21 (reworded)]** |
+| 2.9 | Same, and Lies has voted yes on both | She changes only the lunch vote to no | Lunch Risotto: 0 yes, 1 no (score −1). Dinner Risotto: 1 yes, 0 no (score +1). Nothing is shared between them. **[PRD INV-2]** |
 | 2.5 | A voter holds the link | The voter tries to vote on a recipe that is not in the plan, for example `…libelle-lekker-99999` (no such record) | Refused. The system does not accept votes on a meal that is not a catalogue recipe in the plan. **[PRD INV-8]** |
 
 ### INV-5 · US-17 · A voter can only vote
@@ -161,7 +163,7 @@ Tags used below: **[PRD]** = stated in the PRD. **[STORY TC-MP-nn]** = stated in
 | 17.1 | 18:30. Hasselback on Wed has 1 yes, 2 no | The planner **removes** it | The meal and its votes are **discarded**. Voters see a notice saying why. The Wednesday tally shows Risotto and Stoofpot only. **[STORY TC-MP-43]** |
 | 17.2 | Same | The planner **moves** Hasselback to Thu 7 Jan | The meal shows on Thu 7 Jan with its **1 yes, 2 no kept**. **[STORY TC-MP-44]** |
 | 17.3 | Hasselback was removed in 17.1 | The planner later adds it to Wed again, window still open | It starts at **0 votes**: the earlier ones were discarded. **[ASSUMPTION: follows from "discard"]** |
-| 17.4 | Same as 17.2, a move | The record is read | The votes are now tied to Thu 7 Jan, the day the meal is on (INV-21 ties votes to a day). **[ASSUMPTION]** |
+| 17.4 | Same as 17.2, a move | The record is read | The votes stay with the planned meal, which now holds Thu 7 Jan (INV-21 ties a vote to a planned meal, not to a day). **[PRD INV-21, reworded]** |
 
 The wording of the notice in 17.3 is a proposal. The rule only requires that voters are told why. Example: "This meal was removed by the planner."
 
@@ -201,13 +203,14 @@ These are **rule gaps** and one **conflict**. None has an example outcome above.
 | # | Question | Why it matters | Blocks story | Who decides |
 |---|---|---|---|---|
 | **U-V1** | Two people give the **same name** (two "Jan" on two phones), or the same person writes "jan" and "Jan". Is that one voter or two? INV-2 says "enforced loosely (by name or device)". | Decides what "one vote per voter" means and whether a second "Jan" can overwrite the first. | US-15, US-16 | PM with PO |
-| **U-V2** | **Conflict.** INV-2 and INV-21 tie a vote to one **recipe and day**. INV-23 and INV-28 now allow the **same recipe twice on one day in different slots** (Risotto at lunch and at dinner on Wed). Then one vote could cover two meals. The design says one vote per **planned meal id**, which avoids it. | The PRD and the design disagree, and the PRD rule gives a wrong answer for the new slots. | US-15, US-21 | PM and Architect, PO informed |
+| **U-V2** | **Answered by the PM (Rik).** A vote belongs to one **planned meal**, not to a recipe and day. INV-2 and INV-21 are reworded. Examples 2.8 and 2.9 show it. The stories still use the old wording. | n/a | US-15, US-21 | PO rewords the stories |
 | **U-V3** | The planner removes or moves a meal **after** voting closed, or removes a **chosen** meal. INV-17 only covers a *proposed* meal *while voting is open*. Do the votes stay? | Decides what the planner may edit after a decision. | US-21 | PM with PO |
 | **U-V4** | **Answered, PM to confirm.** The planner chooses Risotto for Wed dinner. What happens to Stoofpot and Hasselback on the same day? Story US-12, test case **TC-MP-24**, says the other meal "is still shown as proposed". INV-24 already closes voting, so "add more" is not another vote. | Decides what the week view shows after a decision. | US-20 | PM to confirm |
 | **U-V5** | An approved suggestion becomes proposed or chosen (the design says either). And **who picks the slot** (INV-28) of a suggestion: the second user or the planner at approval? Can the planner approve after the window closed? | A suggestion cannot be saved without a slot, and approval changes whether voters can vote on it. | US-22, US-23 | PM with PO |
 | **U-V6** | **Exact boundaries**: a vote at exactly 19:00:00, and a link opened exactly 7 days after it was created. | A test needs a rule for the instant itself. | US-14, US-17, US-24 | PM; the Developer can propose, the PM confirms |
 | **U-V7** | The **order** of two tied meals on screen. | The tie is shown, but a screen needs an order. | US-19 | PM with UX |
 | **U-V8** | After the link expires or is turned off, can the planner share the same plan again with a new link and a new window? (This is S4 in the [state diagrams](state-diagrams-plan-meal-share-link.md).) | INV-3 says "one window for the whole plan". | US-14, US-24 | PM with PO |
+| **U-V9** | **New, from INV-29.** Meals in a solo plan are chosen from the start. A meal in a plan the planner shares must be *proposed* so people can vote on it (UJ-2 step 1). When a meal is added, how does the app know which it is? And when a plan with chosen meals is shared later, do those meals become proposed again? | Voting is only on proposed meals (INV-5, US-15). Without an answer, a shared plan can hold meals nobody can vote on. | US-11, US-15, US-20 | PM |
 
 ## What blocks which story
 
@@ -215,13 +218,13 @@ These are **rule gaps** and one **conflict**. None has an example outcome above.
 |---|---|---|
 | US-13 Create a share link | Yes (20.1 to 20.4) | none |
 | US-14 One-hour window | Yes (3.1 to 3.5) | U-V6 for the exact instant; U-V8 |
-| US-15 Vote without an account | Mostly (2.1 to 2.5, 5.1 to 5.3) | **U-V1, U-V2** |
+| US-15 Vote without an account | Yes (2.1 to 2.5, 2.8, 2.9, 5.1 to 5.3) | U-V1, **U-V9** |
 | US-16 Change a vote | Yes (2.6, 2.7) | U-V1 |
 | US-17 Late votes and limits | Yes (3.6, 3.7, 5.x) | U-V6 |
 | US-18 See every vote | Yes (4.1 to 4.4) | none |
 | US-19 Rank and ties | Yes (14.1 to 14.4) | U-V7 for on-screen order |
 | US-20 Close early or choose alone | Yes (24.1 to 24.5) | U-V4 is answered by TC-MP-24, the PM confirms |
-| US-21 Votes follow edits | Partly (17.1, 17.2) | **U-V2, U-V3** |
+| US-21 Votes follow edits | Partly (17.1, 17.2) | **U-V3** |
 | US-22, US-23 Suggestions | Partly (15.1 to 15.5) | **U-V5** |
 | US-24 Link expiry and switch-off | Yes (16.1 to 16.6) | U-V6, U-V8 |
 
@@ -230,4 +233,5 @@ These are **rule gaps** and one **conflict**. None has an example outcome above.
 - The demo voter names and the times (a share at 18:00 on Sun 3 Jan) are made up for the examples, so a test can use any names and times.
 - The assumptions: 14.3 (zero votes is a tie), 17.3 and 17.4 (discarded votes start again at zero, a move re-ties votes to the new day), 16.6 (the planner keeps the plan and votes after the link ends).
 - The wording of the messages (voting has closed, the removal notice, the link no longer active). The rules only ask that the person is told.
-- U-V1 to U-V8 above.
+- The stories US-15 (REQ-8.3, REQ-8.7, TC-MP-33) still say "per recipe and day". The PO should reword them like INV-2 and INV-21.
+- U-V1, U-V3, U-V5 to U-V9 above. U-V2 and U-V4 are answered.
