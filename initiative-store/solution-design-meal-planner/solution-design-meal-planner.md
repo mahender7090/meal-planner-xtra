@@ -1,7 +1,7 @@
 ---
 title: "Collaborative Meal Planner: High-Level Solution Design"
 template: solution-design
-version: 5.0.0
+version: 5.1.0
 status: draft
 created: "2026-12-29"
 updated: "2026-12-29"
@@ -127,6 +127,14 @@ A User plans meals, optionally shares a link so Voters (no login) vote per meal 
 - **Deployables:** one process per context, with services as internal modules (T1, Q9): `planning`, `voting` (share-link and vote modules), `productise` (scaling and shopping-list modules), `basket-handoff`, `insights`, plus the BFF (which also serves the user app, the voter page and the dashboard as static pages) and **one `mocks` process** that serves the four mock APIs (identity, recipes, products, basket) on separate paths. That is 7 processes, not 11 or more. A module may be split out later only for a clear reason.
 - **Basket stub:** the PRD calls E04 a stub screen. The `basket-handoff` module records the hand-off and the mock basket shows the lines; no further basket service is planned.
 - **Insights is optional and last in the build order.** The insights context, D7 events and the dashboard (C18, C20) are architect additions with **no PRD requirement and no PO story yet**. They are built only after E04 and only if the PM and PO say yes (Q13); the system must work without them, and events never block a user action.
+
+**Decision D15 (2026-12-29, Anand): the stack.** TypeScript everywhere on Node 22.13 or newer; Fastify for the BFF and the services; React with Vite for the user app, the voter page and the optional dashboard (one project, separate entry points); the SQLite built into Node (`node:sqlite`), **one database file per context**; Vitest for tests. Confirmed after a check on the architect's laptop (Node v22.23.4, `node:sqlite` works, npm registry reachable). Conditions:
+1. `node:sqlite` is still experimental: keep it behind a small repository module per context so it can be swapped; set `engines` to `>=22.13`; use WAL mode; silence the experimental warning in the start script.
+2. Run TypeScript with `tsx` (or compile it); do not rely on Node's built-in type stripping.
+3. The end-to-end test (C19) is a Vitest test against the HTTP APIs, with the injectable clock and a short vote window (D12). Playwright is optional, not required (its browser download may be blocked).
+4. "No installs" (INV-19) means: one `npm install` from the registry is fine; no global tools, no Docker, no extra runtimes. Commit the lockfile and keep dependencies few.
+5. One npm workspace for the repo and one start script. A small shared package holds the types and the ISO-week and Brussels date routine (T9); it is code, not data, so K11 still holds.
+6. Layout `[ASSUMPTION, subject to Q7]`: the contexts and the `mocks` module under `backend/`, the BFF in `bff/`, the React user app in `mobile-app/`.
 
 **Decision D3 (2026-12-29, Anand): BEES is shown in the target diagram only.** For the exercise, developers may use any mock APIs for identity, recipes, products and the basket. No BEES owner is contacted and BEES capabilities are not verified now (Q1, Q11 closed for the exercise).
 
@@ -466,7 +474,7 @@ sequenceDiagram
 | # | Risk | Mitigation |
 |---|---|---|
 | T1 | **Over-splitting.** Many microservices for a short workshop mean many processes and ports. | Per D14: one deployable per context with services as internal modules, and one `mocks` process: 7 processes in total (BFF, planning, voting, productise, basket-handoff, insights, mocks). Split out only when it earns it. Same repo, one start script. |
-| T2 | **Runtime and locked-down laptop.** Several services plus mocks may be blocked or heavy. | Per D1, everything runs on localhost from one start script. Node 22 and Python 3.12 are installed; Docker is not. One runtime for all services (stack not yet chosen, Q19; Node is the default candidate); **durable** embedded or file storage per context (D12); avoid containers unless already available. |
+| T2 | **Runtime and locked-down laptop.** Several services plus mocks may be blocked or heavy. | Per D1, everything runs on localhost from one start script. Node 22 and Python 3.12 are installed; Docker is not. One runtime for all services (stack: D15); **durable** embedded or file storage per context (D12); avoid containers unless already available. |
 | T3 | **BEES unknown or changing; mocks drift.** | BEES is well defined and owned by the same team; developers keep mocks aligned and re-check when BEES changes. |
 | T4 | **Scaling free-text ingredients.** Recipes are Dutch text strings ("300 g arborio- of carnarolirijst", "2 el geraspte pecorino", "pompoenpitolie" with no amount); yields vary ("4 personen", "25 stuks"). INV-6 forbids changing the recipe. | Decide a scaling rule (scale parseable leading amounts; show the rest unscaled and flagged; define pieces vs persons). Needs PO and analyst rules. |
 | T5 | **Product matching** from free text to the mock catalogue. | Mock covers the 11 recipes' ingredients; unmatched items stay on the list. |
@@ -514,12 +522,13 @@ Moderate to high for a workshop. `[ASSUMPTION: a small team can deliver E01 and 
 | Q16 | How does the people count map to a recipe yielded in pieces ("25 stuks", "6 stuks")? INV-18 says "in proportion", but to what? | PO / PM | Before E03 |
 | Q17 | How is the same ingredient written differently in two recipes recognised so the list merges it (PO REQ-14.5)? | PO / PM | Before E03 |
 | Q18 | Does the mock product catalogue carry a **pack size and unit**, so basket quantities become packs (D13)? What is shown for an item with no matching product (PO REQ-15.1)? | Rik (PM) / PO | Before E03 |
-| Q19 | Stack decision (AGENTS.md still says TODO). Default candidate: Node 22 for all processes with an embedded or file store; confirm with the team, and record it so developers can start. | Anand / team | Before E01 build |
+| Q19 | **Closed (D15, 2026-12-29).** TypeScript on Node 22.13+, Fastify, React with Vite, `node:sqlite` (one file per context), Vitest. | Anand / team | Done |
 | Q20 | The PO workbook still lists OQ-3 as open and blocking E02 and E04 (US-14, US-31, REQ-7.4, REQ-16.2, INV-3 "Unknown"). OQ-3 is settled by D1 and D3. The PO should update it; OQ-4 (facilitator) is still open. | PO (Suresh) | Before E02 stories |
 
 ## Change log
 
 | Version | Date | Change |
 |---|---|---|
+| 5.1.0 | 2026-12-29 | Added D15 (the stack: TypeScript on Node 22.13+, Fastify, React with Vite, `node:sqlite`, Vitest, with six conditions) and closed Q19. |
 | 5.0.0 | 2026-12-29 | Aligned with PRD v1.5.0 and the PO handoff answers. Fixed: suggestions now in scope (C5, D8); removing a proposed meal discards votes, moving keeps them (D9, replaces "kept but void"); a plan is exactly one ISO week (C1); "today" from the device clock (K7, D12); link expiry and turn-off (C7, D10). Added D8 to D14 (suggestions, vote record, link and window lifecycle, voter identity, durable storage and injectable time, Productise seams, deployment shape with insights optional), K15, K16, T13, T14 and questions Q15 to Q20. Closed Q3, Q5, Q8; narrowed Q4. |
 | 4.2.0 | 2026-12-29 | Previous draft (D1 to D7, C1 to C20). |
