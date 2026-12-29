@@ -1,7 +1,7 @@
 ---
 title: "Collaborative Meal Planner: High-Level Solution Design"
 template: solution-design
-version: 4.0.0
+version: 4.1.0
 status: draft
 created: "2026-12-29"
 updated: "2026-12-29"
@@ -72,6 +72,10 @@ A User plans meals, optionally shares a link so Voters (no login) vote per meal 
 | **B. One modular monolith** | Simplest to run on a laptop. | Contexts share a deployable; does not match the architect's direction. | Works functionally, not K11 as a deployment rule. |
 | **C. Bounded contexts, each with its own microservices** (chosen) | Clear ownership per context; contexts evolve and scale independently; BEES is called directly, mocks stand in during the exercise. | More processes to run, test and observe; network failures between services; harder on a locked-down laptop; risk of over-splitting for a workshop. | Meets K1 to K13 with mitigations below. |
 | **D. Backend-as-a-service** | Fast realtime and auth. | External accounts; data leaves the laptop. | Risky for K9. Ruled out. |
+
+**Decision D1 (2026-12-29, Anand): sharing is simulated in deployment, real in logic.** The vote, share-link and role logic is built for real (one-hour window on the **server clock**, one vote per person per recipe and day, link token validation, Voter refused planner actions in the BFF). Everything runs on **one machine, on localhost, from one start script**. The Voter is shown in a second browser profile or tab on a real `/vote/<token>` page; a phone on the same network works if the network allows it, but it is not promised. Nothing is hard-coded or faked in the UI. Moving to a shared host later changes an address, not code. Consequences: the vote clock is the same for everyone because there is one server; Q9 and Q10 are narrowed below; the deviation from the brief's "one customer, local storage" remains (Q2).
+
+**Decision D3 (2026-12-29, Anand): BEES is shown in the target diagram only.** For the exercise, developers may use any mock APIs for identity, recipes, products and the basket. No BEES owner is contacted and BEES capabilities are not verified now (Q1, Q11 closed for the exercise).
 
 **Recommendation:** Option C, as directed. Split by **context first**; add services inside a context only when a clear reason exists (T1). Keep everything in one repository with one start script and light per-service storage in development.
 
@@ -333,6 +337,8 @@ sequenceDiagram
 - A service or external API (or its mock) is down: the BFF returns a clear message for that capability only; others keep working. Calls to external APIs use timeouts and limited retries `[ASSUMPTION]`.
 - Link unknown or window closed: Voter sees a read-only view with a message.
 - Same voter votes twice: one vote counts; whether a changed vote replaces it is open (Q4).
+- User removes or changes a proposed meal while voting is open `[ASSUMPTION, architect's working default; PM decides (PO question 12)]`: its votes are kept, marked void and not counted; a changed meal is treated as a new proposal.
+- Vote window start `[ASSUMPTION, PM decides (PO question 5)]`: the window opens when the share link is created and runs one hour on the server clock; the design stores start and end times, so another rule changes only the trigger.
 - No votes after the window: User chooses alone (INV-3).
 - Basket unavailable: the list is kept; hand-off can be retried.
 
@@ -354,12 +360,12 @@ sequenceDiagram
 
 ## Rollout and risks
 
-**Rollout:** exercise only. Order: mocks first, then E01 (Planning), E02 (Voting), E03 (Productise), E04 (Basket hand-off and end-to-end test), with insight events added as each epic lands and the dashboard page growing with them. Real BEES is wired in later by changing the BEES address in configuration. No production deployment.
+**Rollout:** exercise only. Order: mocks first, then E01 (Planning), then E03 (Productise) and E02 (Voting) in the order the PO confirms (the PO suggests E03 before E02; the capability dependencies allow either, since C13 needs only C4), then E04 (Basket hand-off and end-to-end test), with insight events added as each epic lands and the dashboard page growing with them. Real BEES is wired in later by changing the BEES address in configuration. No production deployment.
 
 | # | Risk | Mitigation |
 |---|---|---|
 | T1 | **Over-splitting.** Many microservices for a short workshop mean many processes and ports. | Start with one deployable per context (services as clear internal modules) and split out only when it earns it; otherwise stay within the 7 ARTX services shown (8 with the later suggestion-service). Same repo, one start script. |
-| T2 | **Runtime and locked-down laptop.** Several services plus mocks may be blocked or heavy. | Check what is installed (Node and Python are present on this machine); one runtime for all services; in-memory or file storage per service; avoid containers unless already available. |
+| T2 | **Runtime and locked-down laptop.** Several services plus mocks may be blocked or heavy. | Per D1, everything runs on localhost from one start script. Node 22 and Python 3.12 are installed; Docker is not. One runtime for all services (stack not yet chosen; Node is the default candidate); in-memory or file storage per service; avoid containers unless already available. |
 | T3 | **BEES unknown or changing; mocks drift.** | BEES is well defined and owned by the same team; developers keep mocks aligned and re-check when BEES changes. |
 | T4 | **Scaling free-text ingredients.** Recipes are Dutch text strings ("300 g arborio- of carnarolirijst", "2 el geraspte pecorino", "pompoenpitolie" with no amount); yields vary ("4 personen", "25 stuks"). INV-6 forbids changing the recipe. | Decide a scaling rule (scale parseable leading amounts; show the rest unscaled and flagged; define pieces vs persons). Needs PO and analyst rules. |
 | T5 | **Product matching** from free text to the mock catalogue. | Mock covers the 11 recipes' ingredients; unmatched items stay on the list. |
@@ -375,8 +381,8 @@ sequenceDiagram
 |---|---|---|
 | Anand (Architect) | Architecture, OQ-3 | Draft |
 | Rik (PM) | Scope, OKR numbers, open PRD questions | Not yet reviewed |
-| PO `[ASSUMPTION]` | Epic and story slicing | Not yet reviewed |
-| BEES owners `[ASSUMPTION]` | Which capabilities BEES offers; basket hand-off | Not yet contacted |
+| PO (Suresh) | Epic and story slicing | Not yet reviewed |
+| BEES owners | Which capabilities BEES offers; basket hand-off | Not needed for the exercise (D3) |
 | Facilitator | Scope deviation from brief | Not yet raised |
 
 ## Cost and effort
@@ -387,7 +393,7 @@ Moderate to high for a workshop. `[ASSUMPTION: a small team can deliver E01 and 
 
 | # | Question | Owner | Needed by |
 |---|---|---|---|
-| Q1 | Which of identity, recipes, products and Collect and Go does BEES really offer in the target view? | Anand / BEES owners | Before epic design |
+| Q1 | **Closed for the exercise (D3).** Which of identity, recipes, products and Collect and Go does BEES really offer in the target view? BEES appears in the target diagram only; no BEES contact is needed now. Revisit before any real BEES wiring. | Anand / BEES owners | Not needed for the exercise |
 | Q2 | Is the scope deviation from the brief accepted? | Rik (PM) / facilitator | Before epics |
 | Q3 | Suggest meals into someone else's plan (PRD OQ-1): later, and which approval rules? | Rik (PM) | Before E02 |
 | Q4 | Vote rules: can a voter change their vote? Double submission? Several meals per day? Same recipe twice a day? | PM / PO / analyst | Before C9 story |
@@ -395,8 +401,9 @@ Moderate to high for a workshop. `[ASSUMPTION: a small team can deliver E01 and 
 | Q6 | Scaling rule for free-text ingredients and pieces vs persons (T4). | PO / analyst | Before E03 |
 | Q7 | Is the User app a new app or inside an existing Xtra app? | Rik / facilitator | Before E01 |
 | Q8 | Link lifetime and expiry after the window closes. | PM | Before E02 |
-| Q9 | Service granularity: one service per context at first, or the proposed 7? | Anand / team | Before story slicing |
-| Q10 | Can the workstation run several local services (runtime, ports)? | Anand / facilitator | Before E01 build |
-| Q11 | Confirm the basket hand-off proposal (PRD OQ-3) with the BEES owner. | Anand | Before E04 |
-| Q12 | Who formally approves this design? | Anand | Before sharing |
+| Q9 | Service granularity: working default is **one deployable per context** with services as internal modules (D1, T1); confirm with the team. | Anand / team | Before story slicing |
+| Q10 | Narrowed by D1: confirm localhost ports are allowed, and optionally whether a phone on the same network can reach the laptop (nice to have). Runtime: Node 22 and Python 3.12 present, no Docker. | Anand / facilitator | Before E01 build |
+| Q11 | **Closed for the exercise (D3).** The basket hand-off proposal (PRD OQ-3) stands as the architect's proposal; the exercise uses the basket mock. Confirm with the BEES owner before real wiring. | Anand | Not needed for the exercise |
+| Q12 | **Closed (2026-12-29).** Who formally approves this design? Anand (architecture), Rik (scope and OKR numbers) and the PO (epic and story slicing), as in the approver table. | Anand | Done |
+| Q14 | Who defines the mock product catalogue and the ingredient-to-product matching rule (PO question 14)? Architect owns only the interface (a mock and the real BEES API stay interchangeable). | PO / analyst | Before E03 |
 | Q13 | Which insights do the PM and PO want on the dashboard (OKR progress, funnel, trend, anything else)? Is the dashboard also needed in the target view? | Rik (PM) / PO | Before E01 build |
