@@ -419,11 +419,6 @@ function addParts(compact){
         <div class="seg slots" role="group" aria-labelledby="slotLbl">${SLOTS.map(([id,n])=>`<button data-act="slot" data-slot="${id}" aria-pressed="${id===ui.slot}" ${saving?'disabled':''}>${n}</button>`).join('')}</div>
         <p class="hint">When you eat it. A dinner can hold a starter, a main and a dessert.</p></div>
       ${dupe?bannerHtml('warn',`<span lang="nl">${esc(pick.name)}</span> is already in ${SLOT_NAME[ui.slot].toLowerCase()} on ${dayLabel(ui.day)}.`,'Choose another meal time or another recipe.','',''):''}
-      <div class="field"><span id="asLbl">Add as</span>
-        <div class="seg" role="group" aria-labelledby="asLbl">
-          <button data-act="as" data-as="chosen" aria-pressed="${ui.as==='chosen'}" ${saving?'disabled':''}>Chosen</button>
-          <button data-act="as" data-as="proposed" aria-pressed="${ui.as==='proposed'}" ${saving?'disabled':''}>Proposed</button></div>
-        <p class="hint">${STATE_HELP[ui.as]}</p></div>
       ${btns}</div>`;
   }
   return {main,form};
