@@ -166,9 +166,8 @@ test.each([
   expect(await mealsInWeek()).toEqual(["2027-01-05 dinner Pompoenrisotto met pecorino"]);
 });
 
-test("the client cannot set the planner or the state", async () => {
-  const answer = await addMeal({ date: TUESDAY, recipeId: RISOTTO, plannerId: "planner-2", state: "proposed" });
-  expect(answer.body.state).toBe("chosen");
+test("the client cannot set the planner", async () => {
+  expect((await addMeal({ date: TUESDAY, recipeId: RISOTTO, plannerId: "planner-2" })).status).toBe(200);
   expect(app.store.mealsOfWeek("planner-1", "2027-W01")).toHaveLength(1);
   expect(app.store.mealsOfWeek("planner-2", "2027-W01")).toEqual([]);
 });

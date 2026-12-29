@@ -10,7 +10,7 @@ invariants: ["INV-11"]
 context: ["initiative-store/initiative-collaborative-meal-planner/prd-collaborative-meal-planner/prd-collaborative-meal-planner.md", "initiative-store/initiative-collaborative-meal-planner/Meal Planner - Business Requirements Traceability.xlsx"]
 after: [3]
 assignee: ""
-refined: false
+refined: true
 hitl: false
 risk: low
 ---
@@ -38,12 +38,35 @@ As Xtra app user (planner), I want to be told when saving fails, and the meal no
 
 Verify: AC-MP-14: If saving fails, the planner does not show the meal as saved, tells the user the save failed and keeps the last saved plan.
 
+## Test scripts
+
+These scripts are the same as in the tab Test Cases of the workbook. If you change one, change both.
+
+### TC-MP-14: A failed save is reported and the plan stays the same
+
+- **Type:** Negative
+- **Priority:** Must have
+- **Status:** Blocked
+- **Test data:** Week 2027-W01; Pompoenrisotto met pecorino (libelle-lekker-1991); Hindestoofpot met vijgen en chocolade (libelle-lekker-79605)
+- **Notes:** Blocked: the screen does not exist yet (waits for UX). The backend part passes in automated tests: bff/test/add-meal.test.ts. The test locks the database file to make the save fail. A tester needs a developer to do the same.
+
+```gherkin
+Given Pompoenrisotto met pecorino is planned for dinner on Tuesday 5 January 2027
+And the system cannot store new meals
+When I add Hindestoofpot met vijgen en chocolade to dinner on Wednesday 6 January 2027
+Then I see a message that the meal is not saved
+And Wednesday 6 January does not list Hindestoofpot met vijgen en chocolade
+And dinner on Tuesday 5 January still lists Pompoenrisotto met pecorino
+```
+
 ## References
 
 - parent — initiative-store/initiative-collaborative-meal-planner/tickets/epic-plan-and-propose/epic-plan-and-propose.md
 - workbook — initiative-store/initiative-collaborative-meal-planner/Meal Planner - Business Requirements Traceability.xlsx, tabs User stories, Business requirement and Test Cases (US-07)
 - prd — initiative-store/initiative-collaborative-meal-planner/prd-collaborative-meal-planner/prd-collaborative-meal-planner.md, section Invariants
+- spec — initiative-store/spec-us-03-add-meal-backend.md
+- result — initiative-store/spec-us-03-add-meal-backend-result.md
 
 ## Notes
 
-- Assumption: the requirement IDs are the workbook's REQ numbers, because the epic has no requirement IDs of its own yet (the epic is unrefined). To be confirmed by the PO at approval.
+- Decision: approved by the PO (Suresh), 2026-12-29. The requirement IDs are the workbook's REQ numbers, because the epic has no requirement IDs of its own yet.
