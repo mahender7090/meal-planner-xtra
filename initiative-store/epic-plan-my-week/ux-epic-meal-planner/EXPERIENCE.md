@@ -20,7 +20,7 @@ A native app for iOS and Android, built with React Native. Phones are the main t
 
 - **Language (INV-5):** screen text is English. Recipe names and recipe content show exactly as in the catalogue (Dutch).
 - **Today (INV-4):** "today" comes from the device clock in the Europe/Brussels time zone. A week runs Monday to Sunday.
-- **Recipe photos (decision, 2026-12-29):** each recipe shows a photo. The UX team decided to include photos. The catalogue files have no image field today, so the photo files and their link to each recipe come from outside the catalogue and must not change a catalogue file (INV-2). The prototype uses the image Libelle Lekker publishes for each recipe. Still open for Sofia and Winston: where the photo files come from and whether Xtra may use them.
+- **Recipe photos (decision, 2026-12-29):** each recipe shows a photo. The UX team decided to include photos, and Sofia accepted them. The catalogue files have no image field today, so the photo files and their link to each recipe come from outside the catalogue and must not change a catalogue file (INV-2). The prototype uses the image Libelle Lekker publishes for each recipe. Still open for Sofia and Winston: where the photo files come from and whether Xtra may use them.
 - **Install and updates:** the app installs from the App Store and Google Play. It works fully offline, because the plan, the recipes and the photos are all on the device. No permissions are asked (no notifications, camera, location or contacts).
 
 ## Information Architecture
@@ -66,7 +66,7 @@ Behavioral rules. Visual specs are in [DESIGN.md](DESIGN.md#components).
 | Suggested recipe card | Week | Up to three recipes not yet planned on the selected day (up to six on tablets). Tap runs the choose animation, then opens Add a meal with this recipe and day already selected. |
 | Day chip | Add a meal | Seven chips, one for each day of the open week. The day selected on the Week screen is pre-selected. Only days of the open week are offered. |
 | Recipe row | Add a meal | One row for each catalogue recipe, 11 in total, by name only from `recipes/*.recipe.jsonld`. The Christmas buche in `pending/` is never listed (REQ-03). One row is selected at a time. |
-| Save button | Add a meal | Disabled with the label "Choose a recipe" until a recipe is chosen. Then the label is "Save to {day}". On the first press, disable it at once and change its label to "Saved ✓" on success (REQ-11). A second press does nothing. |
+| Save button | Add a meal | Disabled with the label "Choose a recipe" until a recipe is chosen. Then the label is "Save to {day}". On the first press, disable it at once (REQ-11); on success the app returns to the Week screen. A second press does nothing. |
 | Cancel button | Add a meal | Returns to Week. Saves nothing. |
 | Back arrow | Add a meal, Recipe details | Returns to Week with the same day selected. |
 | Planned chip | Recipe details | When opened from a planned meal, a chip shows the planned day, for example "Planned Tue 5 Jan". |
@@ -87,7 +87,7 @@ Behavioral rules. Visual specs are in [DESIGN.md](DESIGN.md#components).
 | Undo expired | Week | The Undo button disappears after 9 seconds. The meal stays removed. |
 | Invalid move: not a valid date | Move meal | The chips cannot produce this case, because every chip is a real day. If it happens anyway, do not move and show: "Not moved. That day is not valid. Your meal is still on {Day} {date}." (REQ-17). |
 | Move or remove fails to save (INV-3) | Move meal, Week | Do not change what the screen shows. Show: "Not changed. Something went wrong on this device. Your plan is as it was. Try again." (REQ-17, INV-3). |
-| Meal saved | Add a meal | Success message: "Saved. {Recipe} is on {Day} {date}." Save button shows "Saved ✓" and stays disabled. The customer goes back to see the meal on the Week screen. |
+| Meal saved | Add a meal | Success message: "Saved. {Recipe} is on {Day} {date}." The app returns to the Week screen on the saved day, scrolls to the new meal card and highlights it. The success message shows there (decision 2026-12-29: the brief's journey ends with "show updated week"). |
 | Duplicate on same day | Add a meal, Week | Error message: "Not saved. {Recipe} is already planned on {Day} {date}. Your plan has not changed." The plan shows one entry (REQ-09). |
 | Same recipe, other day | Add a meal | Allowed. Save works and the recipe shows on both days (REQ-10). |
 | Date outside the open week | Add a meal | The day chips cannot produce this case. If it happens anyway, do not save and show: "Not saved. {Date} is not in this week ({range}). Choose a day from this week." (REQ-05). |
@@ -110,7 +110,7 @@ Behavioral rules. Visual specs are in [DESIGN.md](DESIGN.md#components).
 | K1 Chosen | The tapped card shrinks, pops, shows a teal ring and a drawn check mark. The photo zooms in. About 0.55 s. |
 | K2 Add a meal | The Add a meal screen slides in. The recipe row is selected with a check mark. The day chip matches the day the customer was on. |
 | K3 Saving | Save disabled. |
-| K4a Success | Success message. Save shows "Saved ✓". |
+| K4a Success | The app returns to the Week screen. The new meal card is highlighted and the success message shows. |
 | K4b Failure | Error message. Save is enabled again. Nothing is saved. |
 
 ### Keyframes: move a meal

@@ -253,7 +253,7 @@ document.getElementById("app").onclick=e=>{
   if(d.pick2){S.pick=d.pick2;S.saved=false;S.dup=false;S.saveErr=false;render(true);return}
   if(d.day!==undefined){S.day=+d.day;S.saved=false;S.dup=false;S.saveErr=false;render(true);return}
   if(t.id==="save"){const a=S.w*7+S.day;if(S.s==="nostore"){S.saveErr=true;render(true);return}if((PLAN[a]||[]).includes(S.pick)){S.dup=true;render(true);return}
-    (PLAN[a]=PLAN[a]||[]).push(S.pick);S.saved=true;S.dup=false;render(true)}
+    (PLAN[a]=PLAN[a]||[]).push(S.pick);const k=S.pick;S.dup=false;S.saved=false;S.sel=S.day;S.fresh=k;setMsg({t:"ok",h:"Saved.",b:`${rec(k).n} is on ${full(a)}.`});S.g="week";render()}
 };
 render();
 </script></body></html>
