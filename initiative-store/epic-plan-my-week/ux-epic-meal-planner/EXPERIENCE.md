@@ -12,7 +12,7 @@ sources:
 
 # Xtra Meal Planner — Experience Spine
 
-> Scope: Story 1, "Plan a meal and find it again" (REQ-01 to REQ-14 and REQ-19), and Story 2, "Change my mind" (REQ-15 to REQ-17, and REQ-18 if accepted). The visual identity is in [DESIGN.md](DESIGN.md). Where this file and a mockup disagree, this file wins.
+> Scope: Story 1, "Plan a meal and find it again" (REQ-01 to REQ-14 and REQ-19), and Story 2, "Change my mind" (REQ-15 to REQ-18, REQ-20 and REQ-21). The visual identity is in [DESIGN.md](DESIGN.md). Where this file and a mockup disagree, this file wins.
 
 ## Foundation
 
@@ -62,7 +62,7 @@ Behavioral rules. Visual specs are in [DESIGN.md](DESIGN.md#components).
 | Move week switcher | Move meal | Same switcher as on Week (previous, range and week id, next). It starts on the week of the meal. The customer can step to any week. Stepping weeks here does not change the open week on the Week screen until the move is done. |
 | Move day chip | Move meal | Seven chips, Monday to Sunday of the week shown on the Move screen. The meal's current day is disabled and marked "now". Choosing a chip does not move anything. The "Move to {day}" button does. The button stays disabled until a day is chosen. |
 | Remove confirmation | Week (over the plan) | A dialog asks "Remove {recipe}?" and says that the recipe and the other meals stay. Two buttons: **Keep meal** (default, closes the dialog) and **Remove**. Remove deletes only that one meal (REQ-16). Tapping outside the dialog does not remove anything. |
-| Undo after remove | Week | After a removal, the success message has an **Undo** button. It stays for 9 seconds. Undo puts the meal back on its day, in its old place in the list. After 9 seconds the message and the button go away, and the removal stays. |
+| Undo after remove | Week | After a removal, the success message has an **Undo** button. It stays for 5 seconds (REQ-18). Undo puts the meal back on its day, in its old place in the list. After 5 seconds the message and the button go away, and the removal stays. |
 | Suggested recipe card | Week | Up to three recipes not yet planned on the selected day (up to six on tablets). Tap runs the choose animation, then opens Add a meal with this recipe and day already selected. |
 | Day chip | Add a meal | Seven chips, one for each day of the open week. The day selected on the Week screen is pre-selected. Only days of the open week are offered. |
 | Recipe row | Add a meal | One row for each catalogue recipe, 11 in total, by name only from `recipes/*.recipe.jsonld`. The Christmas buche in `pending/` is never listed (REQ-03). One row is selected at a time. |
@@ -84,9 +84,9 @@ Behavioral rules. Visual specs are in [DESIGN.md](DESIGN.md#components).
 | Meal removed | Week | Success message with an **Undo** button: "Removed. {Recipe} is no longer planned on {Day} {date}. Your other meals have not changed." The day count goes down by one. If it was the last meal, the day shows the empty state (REQ-16). |
 | Invalid move: recipe already on that day | Move meal | Error message: "Not moved. {Recipe} is already planned on {Day} {date}. Your meal is still on {Day} {date}." The meal stays on its saved day (REQ-17, REQ-09). |
 | Meal restored (undo) | Week | Success message: "Restored. {Recipe} is back on {Day} {date}." The restored card drops in. No second Undo. |
-| Undo expired | Week | The Undo button disappears after 9 seconds. The meal stays removed. |
+| Undo expired | Week | The Undo button disappears after 5 seconds. The meal stays removed. |
 | Invalid move: not a valid date | Move meal | The chips cannot produce this case, because every chip is a real day. If it happens anyway, do not move and show: "Not moved. That day is not valid. Your meal is still on {Day} {date}." (REQ-17). |
-| Move or remove fails to save (INV-3) | Move meal, Week | Do not change what the screen shows. Show: "Not changed. Something went wrong on this device. Your plan is as it was. Try again." (REQ-17, INV-3). |
+| Move or remove fails to save (INV-3) | Move meal, Week | Do not change what the screen shows. Show the meal as it was before and say why: "Not changed. Something went wrong on this device. Your plan is as it was. Try again." (REQ-21, INV-3). |
 | Meal saved | Add a meal | Success message: "Saved. {Recipe} is on {Day} {date}." The app returns to the Week screen on the saved day, scrolls to the new meal card and highlights it. The success message shows there (decision 2026-12-29: the brief's journey ends with "show updated week"). |
 | Duplicate on same day | Add a meal, Week | Error message: "Not saved. {Recipe} is already planned on {Day} {date}. Your plan has not changed." The plan shows one entry (REQ-09). |
 | Same recipe, other day | Add a meal | Allowed. Save works and the recipe shows on both days (REQ-10). |
@@ -129,7 +129,7 @@ Behavioral rules. Visual specs are in [DESIGN.md](DESIGN.md#components).
 - Tap to act. Day tabs and chips respond on tap, not on swipe.
 - A pressed card dims on iOS and ripples on Android. There is no hover.
 - Save is a single-submit action. After the first press it stays disabled until the save ends.
-- Remove always asks first, and then offers Undo for 9 seconds.
+- Remove always asks first, and then offers Undo for 5 seconds.
 - Banned: autoplay, carousels, badge counts other than the meal count, pop-ups that block the plan.
 
 ## Accessibility Floor
@@ -159,12 +159,12 @@ The requirements do not say these things, but a customer would expect an answer.
 | A8 | Back button | The Android back button and gesture, and the iOS swipe-back gesture, go from Recipe details, Add a meal and Move meal back to Week, in the same way as the back arrow. They never leave the app from those screens. A stack navigator gives this. |
 | A9 | One customer, one device | There is no login. The plan lives on this device only. It does not sync to another device, and it is lost if the app is deleted. A new phone starts empty. |
 | A10 | App data and reinstall | Deleting the app deletes the plan. The app does not warn about this. Phone backups may restore it; that is up to the device. |
-| A11 | Photos | The app bundles the photos inside the app, so they show offline and never load from another website. The prototype uses the Libelle Lekker photos saved in `assets/photos` (11 files, about 0.8 MB in total), for preview only. Photos make the app bigger by about 0.3 MB each at the prototype size. Sofia and Winston: photo files and rights (OQ-6). Until then the app shows the fallback tile (REQ-19). |
+| A11 | Photos | The app bundles the photos inside the app, so they show offline and never load from another website. The prototype uses the Libelle Lekker photos saved in `assets/photos` (11 files, about 0.8 MB in total), for preview only. Photos make the app bigger by about 0.3 MB each at the prototype size. Sofia decided (2026-12-29) that this applies only once the photo files and rights are confirmed (OQ-6). Until then the app shows the fallback tile (REQ-19). |
 | A12 | Recipe source link | The source link shows as plain text on Recipe details and is never opened by the app (INV-6). |
 | A13 | Recipe wording | Category and yield show as in the catalogue, in Dutch (for example "Hoofdgerecht", "4 personen") (INV-5). |
-| A14 | Screen orientation | Portrait is the design target on phones. Landscape on a phone uses the wider layout, with the left rail, and has not been reviewed. |
+| A14 | Screen orientation | Portrait is the design target on phones. Landscape on a phone uses the wider layout, with the left rail, and has not been reviewed. Parked by Sofia (2026-12-29): not reviewed. |
 | A15 | Light and dark | Light only. There is no dark mode in this version. |
-| A16 | Text size | The layout should hold at larger system text sizes. Not yet reviewed. |
+| A16 | Text size | The layout should hold at larger system text sizes. Not yet reviewed. Parked by Sofia (2026-12-29): not reviewed. |
 | A17 | Same recipe across weeks | The same recipe can be planned on any number of days in any week (REQ-10). |
 | A18 | Removed meals and weeks | Removing the last meal of a day or week leaves it empty and valid (REQ-07). No plan is ever deleted as a whole. |
 | A19 | Moving past the same day | Moving a meal to the day it is already on is not possible. That day's chip is disabled. |
@@ -270,7 +270,7 @@ Wrap the app in the safe-area provider. The Android back button must close the R
 | Wide layout switch | `useWindowDimensions`: width 768 dp or more uses the tablet layout. |
 | Reduced motion | `AccessibilityInfo.isReduceMotionEnabled` and its change event. |
 | Platform differences | `Platform.select` for shadow vs elevation and for ripple vs dim. |
-| Undo window | A 9-second timer. Clear it when the screen closes or another message shows. |
+| Undo window | A 5-second timer. Clear it when the screen closes or another message shows. |
 
 Libraries beyond React Native itself: a navigation library, a safe-area library, an SVG library, a vector icon set, and a local storage library. Winston chooses the exact packages.
 
@@ -293,7 +293,7 @@ export const type = {
   body: { fontSize: 15, lineHeight: 22 },
   meta: { fontSize: 12, lineHeight: 16 },
 };
-export const motion = { select: 550, enter: 320, undoWindow: 9000 };
+export const motion = { select: 550, enter: 320, undoWindow: 5000 };
 ```
 
 ```tsx
@@ -375,7 +375,7 @@ Noor planned Pompoenrisotto on Tuesday. Then her plans change.
 3. The Week screen opens on next week, on Monday, with a success message. The meal drops in. Tuesday no longer lists it. Rudolfjes on Tuesday is unchanged.
 4. Later she taps **Remove** under Lamsschenkel on Sunday (REQ-16). A dialog asks to confirm. She taps **Remove**. Sunday shows "Nothing planned yet" and the message offers **Undo**.
 
-Recovery: if she tries to move Pompoenrisotto to a day where it is already planned, she sees "Not moved" and the meal stays (REQ-17). If she taps Remove by mistake, she taps **Keep meal**, or taps **Undo** within 9 seconds, and the meal is back.
+Recovery: if she tries to move Pompoenrisotto to a day where it is already planned, she sees "Not moved" and the meal stays (REQ-17). If she taps Remove by mistake, she taps **Keep meal**, or taps **Undo** within 5 seconds, and the meal is back.
 
 Decision (2026-12-29): a meal can move to a different week, and Remove needs both a confirmation and Undo.
 
@@ -400,5 +400,7 @@ Decision (2026-12-29): a meal can move to a different week, and Remove needs bot
 | REQ-15 | Move a meal (any day, any week) | Planned meal card, Move meal; [Flow 4](#flow-4--change-my-mind-story-2) |
 | REQ-16 | Remove a meal (confirm, then undo) | Planned meal card, Remove confirmation, Undo; [Flow 4](#flow-4--change-my-mind-story-2) |
 | REQ-17 | Invalid move | State patterns "Invalid move" |
-| REQ-18 (proposed) | Confirm removal, then undo | Remove confirmation, Undo (9 seconds, N open in OQ-8) |
+| REQ-18 | Confirm removal, then undo (5 seconds) | Remove confirmation, Undo |
+| REQ-20 | Undo restores the meal on its previous date | Undo button, state pattern "Meal restored (undo)" |
+| REQ-21 | Failed move or remove | State pattern "Move or remove fails to save" |
 | REQ-19 | Recipe photos, with fallback tile | Recipe card, recipe row, Recipe details; state pattern "No photo, or photo fails to load" |

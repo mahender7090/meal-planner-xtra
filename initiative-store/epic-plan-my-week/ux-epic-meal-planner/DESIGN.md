@@ -66,7 +66,7 @@ motion:
   base: 250
   select: 550
   enter: 320
-  undo-window: 9000
+  undo-window: 5000
 shadow:
   raised:
     ios: { shadowColor: "#0B3C8C", shadowOpacity: 0.13, shadowRadius: 10, shadowOffset: { width: 0, height: 6 } }
