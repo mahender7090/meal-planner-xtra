@@ -31,11 +31,11 @@ sources:
 
 ## Problem and users
 
-Built on the Xtra exercise brief ([business case](../../exercise/01-lean-business-case.md), [scope](../../exercise/02-scope-and-requirements.md)). Any user of the Xtra app can plan meals for a few days or a week, alone or with other people.
+Built on the Xtra exercise brief ([business case](../../exercise/01-lean-business-case.md), [scope](../../exercise/02-scope-and-requirements.md)). Any user of the Xtra app can plan meals for one week (Monday to Sunday), alone or with other people.
 
 **Problem.** Deciding what to cook this week is one job, and buying the ingredients is another. People who cook for others often lack input from family members, and have no easy way to turn a plan into a shopping list or basket.
 
-**What this is.** A meal planner that works alone or together. A user plans meals for a few days or a week. They can share a link so others vote on meals. The planner sees which meals are most popular and decides. They then productise the plan: set how many people will eat, and get a scaled shopping list.
+**What this is.** A meal planner that works alone or together. A user plans meals for one week (Monday to Sunday). They can share a link so others vote on meals. The planner sees which meals are most popular and decides. They then productise the plan: set how many people will eat, and get a scaled shopping list.
 
 **Who it serves.** Two kinds of person, split by what they may do:
 - **User** (an Xtra app user). Creates plans, adds meals, and productises. Plans alone, or shares the link to get votes and see what is popular. A user who is not the planner may suggest a meal into someone else's plan; it appears only after the planner approves it.
@@ -49,20 +49,34 @@ Built on the Xtra exercise brief ([business case](../../exercise/01-lean-busines
 
 [ASSUMPTION: all numbers below are the PM's proposals and the PM has not reacted to them yet.]
 
-| ID | Key result | Passable | Good | Excellent | Measured in production | Epics |
+| ID | Key result | Passable | Good | Excellent | Post-launch measure | Epics |
 |---|---|---|---|---|---|---|
 | OKR-1 | **Household input.** Share of shared plans with votes from at least 2 people. | 40% | 60% | 80% | Weekly: shared plans with 2 or more distinct voters, divided by shared plans. | E02 |
 | OKR-2 | **Plan to list.** Share of plans with 3 or more meals that are productised. | 30% | 50% | 70% | Weekly: productised plans divided by plans with 3 or more meals. | E03 |
 | OKR-3 | **List to basket.** Share of productised lists sent to the Collect and Go basket (a stub in the exercise). | 20% | 35% | 50% | Weekly: lists handed to the basket divided by productised lists. | E04 |
 
+**How each key result is checked in the exercise** (the exercise has one planner and simulated voters, and no production):
+
+| ID | Exercise check | Post-launch measure |
+|---|---|---|
+| OKR-1 | Two simulated voters vote on a plan within the vote window, and the planner sees the tally. | The weekly share in the table above. |
+| OKR-2 | A tester productises a plan of 3 meals and gets a scaled list without help. | The weekly share in the table above. |
+| OKR-3 | A tester sends the list to the basket stub, or keeps it as a list. | The weekly share in the table above. |
+
+[ASSUMPTION: these exercise checks are the PM's proposals.]
+
 **Counter-metric CM-1 — first plan stays fast.** At least 8 of 10 testers schedule three meals on different days within three minutes without help (the brief's KR1). It keeps OKR-1 and OKR-2 honest: new features must not slow the basics. Measured in a first-use task.
+
+**Counter-metric CM-2 — plans are findable.** At least 9 of 10 testers reopen the plan and name what is scheduled on a given day within 30 seconds (the brief's KR2). It keeps OKR-1 honest: sharing must not make a plan harder to find. Measured in a separate retrieval task.
+
+**Counter-metric CM-3 — repeat planning.** At least 4 of 10 pilot users who plan in week one also schedule a meal for the following week (the brief's KR3). An early signal, measured only after launch in a two-week pilot. It keeps OKR-2 honest: a list that is used once is not enough.
 
 ## Scope and non-goals
 
 **Scope deviation (decided by the PM, to flag to PO, architect and facilitator):** the exercise brief lists household sharing, real login, shopping lists and checkout as out of scope, and assumes one simulated customer. This initiative deliberately includes sharing, voting and a shopping list that goes to the existing basket.
 
 **In now**
-- Create a plan for a few days or a week, and add meals to days.
+- Create a plan for one week, and add meals to days.
 - Share a link so anyone can vote yes or no, once each, and see all votes.
 - Planning basics from the brief (R1 to R5): week view and stepping, saved meals on the right days, recipe details, and move or remove a meal.
 - Productise: choose the number of people and get a scaled shopping list, using a mock product catalogue defined by the PM and matched by ingredient name.
@@ -97,13 +111,17 @@ Built on the Xtra exercise brief ([business case](../../exercise/01-lean-busines
 - **INV-15 — Suggestions:** IF a logged-in user who is not the planner suggests a meal, THEN the system shall show it in the plan only after the planner approves it.
 - **INV-16 — Link:** The system shall make the share link unguessable, shall expire it after 7 days, and shall let the planner turn it off. Votes are shown by voter name.
 - **INV-17 — Edits during voting:** IF the planner removes a proposed meal while voting is open, THEN the system shall discard its votes and tell voters why; IF the planner moves it, THEN the system shall keep its votes.
+- **INV-19 — Brief working rules:** The system shall read "today" from the device clock in the Europe/Brussels time zone, shall open on the week that contains today, shall let the user step to the previous and next week, shall show screen text in English while recipe content stays as in the Dutch catalogue, and shall keep stored data after the browser or app is fully closed and reopened in a normal window. It shall need no installs beyond what a locked-down work laptop already has.
+- **INV-20 — A plan is one week:** The system shall hold a plan as exactly one ISO week (Monday to Sunday, so 1 to 3 January 2027 belong to week 2026-W53), and the share link shall share that week only. Days that cross a week boundary belong to two plans, each with its own link.
+- **INV-21 — Vote record:** The system shall keep each vote as its own record tied to one plan, one day, one catalogue recipe by `@id`, and one voter name, so the same recipe proposed on two days has two separate sets of votes.
+- **INV-22 — List language:** The system shall show shopping list labels in English and ingredient and product names as in the Dutch recipes, and the mock product catalogue shall use the Dutch names so a lookup by name works.
 - **INV-18 — Scaling:** The system shall leave an ingredient without a quantity as "to taste" and shall not scale it, shall scale piece-based yields in proportion and round up to whole pieces, shall merge the same units across recipes (g with g, l with l), and shall show amounts rounded to one decimal.
 
 ## Shared nouns and seams
 
 | Noun | What it is | States | Record held by |
 |---|---|---|---|
-| Plan | A user's meals for a few days or a week | draft, shared, productised | This initiative |
+| Plan | A user's meals for one ISO week (Monday to Sunday) | draft, shared, productised | This initiative |
 | Meal | A catalogue recipe placed on a day | proposed, chosen | This initiative (recipe stays in the catalogue) |
 | Vote | One person's yes or no on a meal for a day | cast | This initiative |
 | Share link | The URL that lets anyone vote on a plan | active, closed after the vote window | This initiative |
@@ -130,7 +148,7 @@ flowchart LR
 Epics here are provisional (E01 Plan and propose, E02 Share and vote, E03 Productise, E04 List to basket).
 
 **UJ-1 — Solo week.** A user plans alone.
-1. Creates a plan for a few days or a week. (E01)
+1. Creates a plan for one week. (E01)
 2. Adds a meal to each day. (E01)
 3. Productises: sets how many people will eat, and ingredient amounts scale. (E03)
 4. Gets a shopping list. (E03)
@@ -184,7 +202,7 @@ Saved for this epic:
 
 | ID | Decision or question | Owner | Needed by |
 |---|---|---|---|
-| OQ-3 | Is sharing across devices real or simulated, given the brief's local storage and locked-down laptop? Also the shared vote clock. | Architect (Winston) | Before E02 is written |
+| OQ-3 | Scope is settled: E04 is a basket stub. Now decide how: is sharing across devices real or simulated, given the brief's local storage and locked-down laptop? How does the stub work? Also the shared vote clock. | Architect (Winston) | Before E02 and E04 are written |
 | OQ-4 | Confirm the scope deviation (sharing, voting, shopping list and basket are out of scope or absent in the brief). | Facilitator | Before E02 is written |
 
 OQ-1 (suggestions, planner approves) and OQ-2 (household only) are settled: see INV-15 and Scope.
