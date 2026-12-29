@@ -38,17 +38,17 @@ Writing worked examples on the real recipes and the mock catalogue showed **22 q
 **U-P9 — Which meals go on the shopping list? (PO with PM and Architect)** US-26 (REQ-14.1) says "all meals planned in the week". The design (D13, C14) says "the plan's chosen meals only". A meal that is still only *proposed* is the case between them. It also decides whether a solo plan, which is never voted on, needs a "choose" step before productising (S3).
 - *Blocks:* US-26, US-32, and the solo journey. *Evidence:* e03 example 26.7.
 - *Options:* (A) chosen meals only, so a solo plan needs a way to mark meals chosen. (B) every meal in the plan except suggestions.
-- Answer:
+- Answer: Decision (Rik, PM, with the design D13/C14): chosen meals only. Solo meals are chosen from the start, so S3 needs no extra step. INV-29.
 
 **U-V2 — One vote per recipe and day, or per planned meal? (PM and Architect)** INV-2 and INV-21 tie a vote to a **recipe and day**. INV-23 and INV-28 now allow the same recipe twice on one day in different slots (Risotto at lunch and at dinner). One vote could then cover two meals. The design says one vote per **planned meal id**, which avoids this.
 - *Blocks:* US-15, US-21. *Evidence:* e02, still undecided U-V2.
 - *Suggestion:* key the vote by planned meal, and reword INV-2 and INV-21.
-- Answer:
+- Answer: Decision (Rik, PM): per planned meal. A vote belongs to one planned meal. INV-2 and INV-21 are reworded.
 
 **U-P4 — Is it acceptable that about half the list cannot go to the basket? (PM with PO)** REQ-15.5 keeps an item "unmatched" when its unit does not match the pack unit. Against the catalogue draft, **56 of the 120 recipe lines with an amount** stay on the list (spoons, centilitres, and counts against weight packs). In the household demo plan, **19 of 43 list lines** do not reach the basket.
 - *Blocks:* US-31, US-33, and what OKR-3 can measure. *Evidence:* e03 examples 31.7 to 31.9 and the Plan H table.
 - *Options:* (A) accept it for the exercise and state it in the PRD. (B) change the catalogue so pack units follow the recipes' units. (C) add a conversion table for el, kl and cl (it helps liquids only; powders stay unmatched).
-- Answer:
+- Answer: Decision (Rik, PM): accept for the exercise. Lines that cannot go to the basket stay on the list. Stated in the PRD as INV-30.
 
 ## Product Manager (Rik)
 
