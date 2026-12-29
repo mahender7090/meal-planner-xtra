@@ -17,7 +17,7 @@ companions: [EXPERIENCE.md, DESIGN.md]
 
 # Meal Planner — Epic UX Design
 
-Design for the epic "Customers plan what to cook this week and find it again": Story 1 (plan a meal and find it again) and Story 2 (change my mind: move and remove). Direction chosen: **B, recipe-first**, in the Xtra look. Mobile first, installable as a PWA on phone and desktop. Author: Sally (UX Designer), team peddler.
+Design for the epic "Customers plan what to cook this week and find it again": Story 1 (plan a meal and find it again) and Story 2 (change my mind: move and remove). Direction chosen: **B, recipe-first**, in the Xtra look. Mobile first. Built for React Native (iOS and Android), with the installable PWA on phone and desktop from the web build. Author: Sally (UX Designer), team peddler.
 
 ## Table of Contents
 
@@ -81,7 +81,7 @@ Device and browser review: [EXPERIENCE.md#device-and-browser-support](EXPERIENCE
 | Three early directions (A agenda, B recipe-first, C week grid) | [.working/directions.html](.working/directions.html) | This page |
 | Xtra logo | [assets/xtra-logo.webp](assets/xtra-logo.webp) | [DESIGN.md](DESIGN.md#brand--style) |
 
-The prototype needs an internet connection to show the recipe photos (they load from Libelle Lekker's site). Open it from a local web address, not straight from disk, in a locked-down browser. The spine ([EXPERIENCE.md](EXPERIENCE.md)) wins over the prototype if they differ. The prototype shows the "photo failed" tile. It does not yet show the "Cold load" skeleton or the failure message for a real storage failure (save, move or remove). Use "Reset plan" in the top bar to restore the sample week after trying move, remove and undo. The week switcher works; weeks other than the sample week start empty.
+The prototype is a web page that shows the look and behaviour. It is not React Native code; [EXPERIENCE.md#react-native-implementation-notes](EXPERIENCE.md#react-native-implementation-notes) says how each part maps. The prototype needs an internet connection to show the recipe photos (they load from Libelle Lekker's site). Open it from a local web address, not straight from disk, in a locked-down browser. The spine ([EXPERIENCE.md](EXPERIENCE.md)) wins over the prototype if they differ. The prototype shows the "photo failed" tile. It does not yet show the "Cold load" skeleton or the failure message for a real storage failure (save, move or remove). Use "Reset plan" in the top bar to restore the sample week after trying move, remove and undo. The week switcher works; weeks other than the sample week start empty.
 
 ## Requirement coverage check
 
@@ -105,7 +105,7 @@ Checked 2026-12-29 against `initiative-store/exercise/data/recipes/`:
 
 - **Recipe photos: sources and rights.** Photos are decided (included). Owner: Sofia (Product Owner) and Winston. The catalogue has no image field. Needs: the photo files, a mapping that does not change the catalogue (INV-2), and confirmation that Xtra may use Libelle Lekker's images. The story ticket and requirements REQ-03 and REQ-14 do not yet mention photos. Sofia decides whether to add a requirement.
 - **Official Xtra brand tokens.** Owner: whoever holds the Xtra brand kit. Needed before build to replace eyeballed colours.
-- **PWA, storage and offline caching.** Owner: Winston. Needed for REQ-12 and for the offline state.
+- **Stack: React Native and the PWA.** Owner: Winston. [ASSUMPTION: React Native for iOS and Android, and React Native Web for desktop and the PWA.] See [EXPERIENCE.md#react-native-implementation-notes](EXPERIENCE.md#react-native-implementation-notes). Also PWA, storage and offline caching. Needed for REQ-12 and for the offline state.
 - **Design assumptions A1 to A20.** Owner: Sofia, with Winston for A8, A9 and A11. Confirm or change before Story 1 is refined.
 - **After Save, stay or return to Week?** Owner: Sofia. The design stays on Add a meal with "Saved ✓". Returning to Week with the new card sliding in is an option. Needed before Story 1 is refined.
 

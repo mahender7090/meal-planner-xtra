@@ -1,6 +1,6 @@
 ---
 name: Xtra Meal Planner
-description: Mobile-first, installable meal planner in the Xtra look. Navy header, teal confirmation, orange counts, real recipe photos.
+description: Mobile-first meal planner in the Xtra look, built for React Native (iOS, Android, and web). Navy header, teal confirmation, orange counts, real recipe photos.
 status: final
 updated: 2026-12-29
 colors:
@@ -21,50 +21,56 @@ colors:
   photo-fallback: '#D9E3E6'
 typography:
   display:
-    fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif'
-    fontSize: 22px
-    fontWeight: 700
-    lineHeight: 1.2
+    fontFamily: platform-default
+    fontSize: 22
+    fontWeight: "700"
+    lineHeight: 28
   title:
-    fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif'
-    fontSize: 16px
-    fontWeight: 700
-    lineHeight: 1.25
+    fontFamily: platform-default
+    fontSize: 16
+    fontWeight: "700"
+    lineHeight: 21
   body:
-    fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif'
-    fontSize: 15px
-    fontWeight: 400
-    lineHeight: 1.5
+    fontFamily: platform-default
+    fontSize: 15
+    fontWeight: "400"
+    lineHeight: 22
   meta:
-    fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif'
-    fontSize: 12px
-    fontWeight: 400
-    lineHeight: 1.3
+    fontFamily: platform-default
+    fontSize: 12
+    fontWeight: "400"
+    lineHeight: 16
   eyebrow:
-    fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif'
-    fontSize: 12px
-    fontWeight: 800
-    letterSpacing: 0.08em
+    fontFamily: platform-default
+    fontSize: 12
+    fontWeight: "800"
+    lineHeight: 16
+    letterSpacing: 1
 rounded:
-  sm: 10px
-  md: 14px
-  lg: 16px
-  xl: 22px
-  full: 9999px
+  sm: 10
+  md: 14
+  lg: 16
+  xl: 22
+  full: 9999
 spacing:
-  '1': 4px
-  '2': 8px
-  '3': 12px
-  '4': 16px
-  '5': 24px
-  tap-min: 44px
-  photo-card: 150px
-  photo-hero: 230px
+  1: 4
+  2: 8
+  3: 12
+  4: 16
+  5: 24
+  tap-min: 44
+  photo-card: 150
+  photo-hero: 230
 motion:
-  quick: 150ms
-  base: 250ms
-  select: 550ms
-  enter: 320ms
+  quick: 150
+  base: 250
+  select: 550
+  enter: 320
+  undo-window: 9000
+shadow:
+  raised:
+    ios: { shadowColor: "#0B3C8C", shadowOpacity: 0.13, shadowRadius: 10, shadowOffset: { width: 0, height: 6 } }
+    android: { elevation: 4 }
 components:
   app-header:
     backgroundColor: '{colors.navy}'
@@ -123,7 +129,7 @@ The planner looks like it belongs in the Xtra app. A strong navy header and roun
 
 [ASSUMPTION: Colour values are eyeballed from the Xtra listing on Google Play, not taken from an official brand kit. Replace them with the official Xtra tokens when available. The token names stay the same.]
 
-The Xtra logo is the app icon from the Google Play listing, stored in `assets/xtra-logo.webp`. Show it at 34 px in the header on a white rounded square. Do not recolour or crop it.
+The Xtra logo is the app icon from the Google Play listing, stored in `assets/xtra-logo.webp`. [ASSUMPTION: Provide the logo as PNG for React Native; the 256 px WebP here is a stand-in.] Show it at 34 dp in the header on a white rounded square. Do not recolour or crop it.
 
 ## Colors
 
@@ -135,22 +141,23 @@ The Xtra logo is the app icon from the Google Play listing, stored in `assets/xt
 
 ## Typography
 
-One system font stack on every platform, so the app loads fast and feels native. Recipe names use `{typography.title}`. Recipe text from the catalogue uses `{typography.body}`. Day labels and category tags use `{typography.meta}`. Section labels use `{typography.eyebrow}` in capitals with `{colors.teal-deep}`.
+The platform default font on every platform (San Francisco on iOS, Roboto on Android, the system font on web), so the app loads fast and feels native. Sizes and line heights are in dp, and letter spacing is in dp, as React Native needs. Let text grow with the device text size, up to 1.3 times for the header, day tabs and buttons. Recipe names use `{typography.title}`. Recipe text from the catalogue uses `{typography.body}`. Day labels and category tags use `{typography.meta}`. Section labels use `{typography.eyebrow}` in capitals with `{colors.teal-deep}`.
 
 Recipe names and recipe text show exactly as in the catalogue (Dutch). All other text is English.
 
 ## Layout & Spacing
 
-Mobile first. Design at 390 px wide, then widen.
+Mobile first. Design at 390 dp wide, then widen. All sizes below are dp (density-independent pixels; the same as px on web).
 
-- **Phone (up to 767 px):** one column. Header and day tabs stay at the top. Recipe cards stack, one per row. The main action button sticks to the bottom of the screen.
-- **Desktop (768 px and up):** a left rail (260 px) holds the logo, week switcher and the seven days. The right side shows the selected day. Recipe cards sit in three columns.
-- Spacing scale: `{spacing.1}` 4 px, `{spacing.2}` 8, `{spacing.3}` 12, `{spacing.4}` 16, `{spacing.5}` 24.
-- Every tap target is at least `{spacing.tap-min}` (44 px) high and wide.
+- **Phone (up to 767 dp):** one column. Header and day tabs stay at the top. Recipe cards stack, one per row. The main action button sticks to the bottom of the screen.
+- **Wide screens, web build or tablet (768 dp and up):** a left rail (260 px) holds the logo, week switcher and the seven days. The right side shows the selected day. Recipe cards sit in three columns.
+- Spacing scale: `{spacing.1}` 4, `{spacing.2}` 8, `{spacing.3}` 12, `{spacing.4}` 16, `{spacing.5}` 24.
+- Every tap target is at least `{spacing.tap-min}` (44 dp) high and wide, the iOS minimum. On Android, extend the touch area to 48 dp with the touch-slop setting where space allows.
+- Keep the header clear of the status bar and notch, and the bottom button clear of the home indicator and the Android navigation bar (safe areas).
 
 ## Elevation & Depth
 
-Cards use a 2 px border, not a shadow. A raised shadow appears only on hover (desktop) and on the chosen card. The photo hero on recipe details is overlapped by a rounded white panel (`{rounded.xl}`) to give depth.
+Cards use a 2 dp border, not a shadow. The raised shadow (`shadow.raised`: a soft navy shadow on iOS, elevation 4 on Android) appears only on the chosen card. Hover lift exists on web only. The photo hero on recipe details is overlapped by a rounded white panel (`{rounded.xl}`) to give depth.
 
 ## Shapes
 
@@ -164,20 +171,22 @@ Rounded everywhere, in four steps: `{rounded.sm}` photo thumbnails, `{rounded.md
 - **Recipe row** (Add a meal list): 64 px photo, name, category and yield. The chosen row gets a teal tint and a check mark.
 - **Planned-meal actions:** two secondary buttons side by side under each planned card, **Move** (navy outline) and **Remove** (dark red outline `{colors.error-ink}`). Each is at least 44 px high.
 - **Undo link:** a bold underlined "Undo" at the right end of the success message. At least 44 px high.
-- **Confirm dialog:** a white sheet (`{rounded.xl}`) over a dark navy scrim (65 % opacity). On phone it sits at the bottom. On desktop it is centred. Buttons: **Keep meal** (secondary) and **Remove** (dark red fill). **Keep meal** is the default.
+- **Confirm dialog:** a white sheet (`{rounded.xl}`) over a dark navy scrim (`#0B1A2FA8`). On phone it sits at the bottom. On wide screens it is centred. Buttons: **Keep meal** (secondary) and **Remove** (dark red fill). **Keep meal** is the default.
 - **Buttons:** primary (`{components.button-primary}`) and secondary (`{components.button-secondary}`). A disabled primary button uses a lighter navy.
 - **Day chip** (`{components.chip-day}`): a day picker on the Add a meal screen.
 - **Messages:** `{components.message-error}` and `{components.message-success}`, with an icon and a bold first sentence.
-- **Install banner:** orange-tint strip with the text "Add to home screen" on phone. On desktop it reads "Install Meal planner on this computer".
+- **Install banner (web build only):** orange-tint strip with the text "Add to home screen" on a phone browser. On a desktop browser it reads "Install Meal planner on this computer". The native iOS and Android apps do not show it.
+- **Icons:** use one vector icon set, not emoji. Needed: back, previous week, next week, warning, success check, info, install. Emoji look different on each platform and are not allowed as icons.
+- **Bottom button bar:** solid `{colors.canvas}` with a 1 dp `{colors.hairline}` top line. No fade or gradient.
 
 ## Motion
 
 Motion shows cause and effect. It never decorates.
 
-- **Choose a recipe:** the card shrinks slightly, then pops to 104 % and settles (`{motion.select}`). The photo zooms in 7 %. A teal check mark scales in and draws itself. After the animation, the Add a meal screen slides in (`{motion.enter}`).
+- **Choose a recipe:** the card shrinks slightly (scale 0.95), then pops to 1.04 and settles (`{motion.select}`). The photo zooms in 7 %. A teal check mark scales in and draws itself. After the animation, the Add a meal screen slides in (`{motion.enter}`).
 - **Open recipe details:** the photo eases from 125 % to 100 %. The white panel slides up.
 - **Move a meal:** after a successful move, the moved card drops in from 24 px above and settles with a small bounce.
-- **Confirm dialog:** the scrim fades in and the sheet rises. **Undo:** the restored card drops in like a moved card. No animation when the device asks for reduced motion.
+- **Confirm dialog:** the scrim fades in and the sheet rises. **Undo:** the restored card drops in like a moved card. No animation when the device asks for reduced motion (on React Native, read the reduce-motion setting and skip animations).
 - **Screen change:** the new screen slides in 28 px from the right while it fades in.
 - **Reduced motion:** when the device asks for reduced motion, turn all animation off. The state change still happens at once.
 

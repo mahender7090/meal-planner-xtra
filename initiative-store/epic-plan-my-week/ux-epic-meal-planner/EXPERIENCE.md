@@ -16,12 +16,12 @@ sources:
 
 ## Foundation
 
-A mobile-first web app, installable as a PWA on phone and desktop. One flow, four screens. No login. The app has no parent design system, so [DESIGN.md](DESIGN.md) holds all tokens.
+A mobile-first app built with React Native for iOS and Android. [ASSUMPTION: the desktop and installable-PWA experience comes from the same code through React Native Web. Winston decides the stack; this design stays valid on any stack.] One flow, six surfaces. No login. The app has no parent design system, so [DESIGN.md](DESIGN.md) holds all tokens.
 
 - **Language (INV-5):** screen text is English. Recipe names and recipe content show exactly as in the catalogue (Dutch).
 - **Today (INV-4):** "today" comes from the device clock in the Europe/Brussels time zone. A week runs Monday to Sunday.
 - **Recipe photos (decision, 2026-12-29):** each recipe shows a photo. The UX team decided to include photos. The catalogue files have no image field today, so the photo files and their link to each recipe come from outside the catalogue and must not change a catalogue file (INV-2). The prototype uses the image Libelle Lekker publishes for each recipe. Still open for Sofia and Winston: where the photo files come from and whether Xtra may use them.
-- **Install (PWA):** the app can be added to the home screen (phone) or installed (desktop). The app opens full-screen and keeps working without a connection once loaded. [ASSUMPTION: Photos and recipes are cached after first load so the plan stays readable offline. Winston confirms the storage and caching approach.]
+- **Install:** the native apps install from the app stores. The web build can be added to the home screen (phone) or installed (desktop) as a PWA. The app opens full-screen and keeps working without a connection once loaded. [ASSUMPTION: Photos and recipes are cached after first load so the plan stays readable offline. Winston confirms the storage and caching approach.]
 
 ## Information Architecture
 
@@ -32,7 +32,7 @@ A mobile-first web app, installable as a PWA on phone and desktop. One flow, fou
 | Recipe details | Tap a planned meal | Read name, category, yield, ingredients and steps | REQ-14 |
 | Move meal | "Move" button on a planned meal | Choose any day, in any week, for one meal | REQ-15, REQ-17 |
 | Remove confirmation | "Remove" button on a planned meal | Confirm that one meal leaves the plan | REQ-16 |
-| Install prompt | Banner on Week | Add the app to home screen or desktop | — (PWA) |
+| Install prompt (web build only) | Banner on Week | Add the web app to home screen or desktop | — (PWA) |
 
 Navigation: no tab bar. Week is home. Add a meal, Move meal and Recipe details each have a back arrow that returns to Week. On desktop, the Week screen shows a left rail with the week switcher and the seven days, and the day's meals on the right.
 
@@ -93,13 +93,13 @@ Behavioral rules. Visual specs are in [DESIGN.md](DESIGN.md#components).
 | Same recipe, other day | Add a meal | Allowed. Save works and the recipe shows on both days (REQ-10). |
 | Date outside the open week | Add a meal | The day chips cannot produce this case. If it happens anyway, do not save and show: "Not saved. {Date} is not in this week ({range}). Choose a day from this week." (REQ-05). |
 | Recipe not in catalogue | Add a meal | The list cannot produce this case. If it happens anyway, do not save and show: "Not saved. We can't find that recipe in the catalogue. Choose another recipe." (REQ-06). |
-| Storage unavailable | Week, Add a meal | Banner: "This window can't keep your plan. Open Meal planner in a normal browser window to save meals." Saving then shows the failed-save message. Applies to private or incognito windows and to a device with storage turned off. |
+| Storage unavailable | Week, Add a meal | Banner: "This window can't keep your plan. Open Meal planner in a normal browser window to save meals." Saving then shows the failed-save message. Web build: private or incognito windows. Native apps: storage full or blocked, with the same failed-save message and the banner text "This device can't keep your plan. Free up space and try again." |
 | Recipe list cannot load | Add a meal | Show "We can't load the recipes right now." with a "Try again" button. Save stays disabled. |
 | Save fails (INV-3) | Add a meal | Do not show the meal as saved. Show: "Not saved. Something went wrong on this device. Your earlier meals are still there. Try again." Re-enable Save. Earlier meals stay unchanged (REQ-13). |
 | Recipe details cannot load | Recipe details | Show "We can't show this recipe right now. Your plan has not changed." with a "Try again" button and a back arrow. |
 | Photo fails to load | Cards, rows, details | Show a `{colors.photo-fallback}` tile with the category tag and the recipe name. Layout does not shift. |
 | Offline | Any | The app works with what it has loaded. Saving still works on the device. No banner unless an action cannot finish. |
-| Focus | Any | Keep the browser's visible focus ring. Do not remove it. |
+| Focus | Any | Web build: keep the browser's visible focus ring. Native: the screen reader focus frame shows. Do not remove either. |
 | Reduced motion | Any | No animation. State changes happen at once. |
 
 ### Keyframes: choose and save a recipe
@@ -156,9 +156,9 @@ The requirements do not say these things, but a customer would expect an answer.
 | A5 | Finding a recipe | No search or filter. The catalogue has 11 recipes, so one list is enough. Revisit if the catalogue grows. |
 | A6 | Nothing chosen yet | Save is not possible until a recipe is chosen. No recipe is pre-selected. |
 | A7 | Leaving Add a meal | Cancel, the back arrow, or the device back button discards the choice without a question. Nothing is saved. |
-| A8 | Back button | The device or browser back button goes from Recipe details, Add a meal and Move meal back to Week, in the same way as the back arrow. It never leaves the app from those screens. Winston: each screen needs its own history entry. |
-| A9 | One customer, one device | There is no login. The plan lives on this device and browser only. It does not sync to another device. Two windows open at once is not designed; the last save wins. |
-| A10 | Private windows | A private or incognito window does not keep the plan. The app shows the "can't keep your plan" banner when it can tell. |
+| A8 | Back button | The Android back button, the iOS swipe-back gesture and the browser back button go from Recipe details, Add a meal and Move meal back to Week, in the same way as the back arrow. They never leave the app from those screens. A stack navigator gives this on native; the web build needs one history entry for each screen. |
+| A9 | One customer, one device | There is no login. The plan lives on this device (and browser, on web) only. It does not sync to another device. Two windows open at once is not designed; the last save wins. |
+| A10 | Private windows (web build) | A private or incognito window does not keep the plan. The app shows the "can't keep your plan" banner when it can tell. Not applicable to native apps. |
 | A11 | Photos and the network | The product bundles the photos with the app. It never loads photos from another website while the customer uses it, because live recipe services are out of scope and the app must also work offline. The prototype loads Libelle Lekker photos from the internet for preview only. Winston and Sofia: photo files and rights. |
 | A12 | Recipe source link | The source link shows as plain text on Recipe details and is never opened by the app (INV-6). |
 | A13 | Recipe wording | Category and yield show as in the catalogue, in Dutch (for example "Hoofdgerecht", "4 personen") (INV-5). |
@@ -181,9 +181,10 @@ Design review, 2026-12-29. Widths from 320 px (small phones) to 1440 px (desktop
 | Notches and home bars (iPhone, Android gesture bar) | Keep the header and the bottom button clear of the notch and the home bar (safe-area spacing). The page asks to fill the full screen. |
 | Double-tap zoom | Off on buttons, so a fast second tap never zooms the page. |
 | Photo missing | A grey tile with the recipe name replaces the photo. The layout does not move. |
-| Supported | Current and previous major versions of Chrome, Edge, Firefox and Safari on desktop. Android 10 and later (Chrome). iOS and iPadOS 15 and later (Safari). |
+| Supported (web build) | Current and previous major versions of Chrome, Edge, Firefox and Safari on desktop. Android 10 and later (Chrome). iOS and iPadOS 15 and later (Safari). |
+| Supported (native) | The iOS and Android versions that the chosen React Native version supports. [ASSUMPTION: iOS 15 and later, Android 10 and later, to match the web build.] |
 
-### PWA install requirements
+### PWA install requirements (web build only)
 
 - App name "Meal planner". Opens full screen with the navy theme colour `#0B3C8C`.
 - Icons: 192 px and 512 px, plus a 512 px maskable icon, and an Apple touch icon of 180 px. The logo file in `assets/xtra-logo.webp` is only 256 px, so larger official artwork is needed. [ASSUMPTION: the official Xtra icon set can be supplied.]
@@ -194,6 +195,65 @@ Design review, 2026-12-29. Widths from 320 px (small phones) to 1440 px (desktop
 - Real devices, and the Safari and Firefox engines. Run the same checks on at least one iPhone, one Android phone, Safari on macOS, and Firefox before release.
 - Very large text settings and screen readers.
 - A poor or no connection (photos from outside the app will not show offline unless cached).
+
+## React Native Implementation Notes
+
+Design review for React Native, 2026-12-29. This is a design-side check only. No React Native build was run, because no code or stack exists yet. [ASSUMPTION: iOS and Android native apps, with desktop and the PWA served by React Native Web.]
+
+### What is safe as designed
+
+Hex colours (also 8-digit with transparency), flex layout, numeric sizes in dp, rounded corners, 2 dp borders, scale and fade and slide animations, vertical and horizontal scrolling, safe-area spacing, a modal dialog, and bundled photos.
+
+### What changed for React Native
+
+| Was in the web prototype | Now in the design |
+|---|---|
+| CSS units (`px`, `em`, `%`), `calc()`, `env()` | Plain numbers in dp. Letter spacing in dp. Line heights in dp. Safe areas come from the safe-area library. |
+| System font stack | Platform default font. |
+| Gradient fade above the bottom button | Solid canvas colour with a 1 dp top line. |
+| Emoji as icons | One vector icon set. |
+| Hover lift, focus ring, scroll-snap, sticky positions | Hover is web only. A pressed state replaces it on touch. The bottom button bar is a fixed footer in the screen layout. The day-tab strip is a plain horizontal list. |
+| `object-fit: cover` | `resizeMode="cover"` on the image. |
+| WebP logo | PNG logo (WebP is not safe on older iOS). |
+| Multi-layer shadow | One shadow token: iOS shadow values, Android elevation. |
+| CSS keyframe animation | Animated API or Reanimated. Use the native driver for scale, fade and slide. |
+| Browser back button | Stack navigator (back gesture and Android back button). |
+
+### Component mapping
+
+| Design part | React Native building block |
+|---|---|
+| Screens: Week, Add a meal, Move meal, Recipe details | One screen each in a native stack navigator. Remove confirmation is a modal on top of Week. |
+| Week header, week switcher, Today button | A header `View` with pressable buttons. |
+| Day tabs, and day chips | A horizontal scroll list of pressables, minimum 44 dp wide. At widths below 360 dp the list scrolls. |
+| Recipe card, recipe row | A pressable with a `View`, an `Image` with `resizeMode="cover"` and text. The photo-fallback tile shows when the image reports an error. |
+| Check mark that draws itself | A vector path with an animated stroke. |
+| Messages (error, success, banner) | A `View` with an icon and text, announced to screen readers when it appears. |
+| Confirm dialog | A transparent modal with a dim backdrop and a bottom sheet. Centred on wide screens. |
+| Week at a glance | A plain list of pressable rows. |
+| Save, Move, Remove, Undo buttons | Pressables. Disabled state uses the disabled flag and the accessibility state, not only colour. |
+
+### Platform behaviour
+
+| Topic | Rule |
+|---|---|
+| Tap size | 44 dp on iOS. On Android, extend the touch area to 48 dp where space allows. |
+| Text size | Respect the device text size, up to 1.3 times for header, tabs and buttons. Recipe text may grow further and scrolls. |
+| Screen reader | Every control has a label and role. Selected and disabled states are set as accessibility states. Messages are announced (polite for success, assertive for errors). Day tabs read as "Tue 5, 2 meals". |
+| Reduced motion | Read the device setting. When on, skip all animations. |
+| Orientation | Portrait on phones (see A14). |
+| Notch, home indicator, Android navigation bar | Handled by safe-area spacing at the top and bottom of every screen. |
+| Offline | Native apps work offline by default. Photos are bundled, so they always show (A11). |
+| Install | App stores for native. PWA install only on the web build. |
+| Storage | Local to the device. The library is for Winston to choose. |
+| Voice, sharing, notifications | Not part of this version. |
+
+### Check before build
+
+- Run the screens on one small iPhone, one large iPhone, one small Android phone and one large Android phone (Expo Go or a dev build), and on a tablet if the wide layout ships.
+- Check Android three-button and gesture navigation, and iOS swipe-back, on every screen.
+- Check at the largest system text size, and with TalkBack and VoiceOver.
+- Check the web build in Chrome, Safari and Firefox (see Device and Browser Support).
 
 ## Inspiration & Anti-patterns
 
