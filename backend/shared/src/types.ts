@@ -66,3 +66,24 @@ export interface RecipeSummary {
   name: string;
   category: string;
 }
+
+/** A complete recipe, as the catalogue stores it. The recipe is never copied into a plan. */
+export interface CatalogueRecipe extends CatalogueEntry {
+  /** The yield as text, for example "4 personen" or "25 stuks". */
+  recipeYield: string;
+  recipeIngredient: string[];
+  /** The preparation steps. The position gives their order. */
+  recipeInstructions: { position: number; text: string }[];
+  /** The web address of the original recipe. It is shown as text and never opened. */
+  isBasedOn: string;
+}
+
+/** The details of one recipe, as the user app shows them. All texts are in Dutch, as in the catalogue. */
+export interface RecipeDetails extends RecipeSummary {
+  yield: string;
+  ingredients: string[];
+  /** The preparation steps, in the order in which the user does them. */
+  steps: string[];
+  /** The web address of the original recipe, only to show as text. */
+  source: string;
+}

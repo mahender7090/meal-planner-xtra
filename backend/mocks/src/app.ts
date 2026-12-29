@@ -18,5 +18,9 @@ export function buildMocks(recipes: CatalogueEntry[], logger = false): FastifyIn
   app.get("/health", async () => ({ status: "ok" }));
   app.get("/identity/me", async () => PLANNER);
   app.get("/recipes", async () => recipes);
+  app.get<{ Params: { recipeId: string } }>("/recipes/:recipeId", async (request, reply) => {
+    const recipe = recipes.find((candidate) => candidate["@id"] === request.params.recipeId);
+    return recipe ?? reply.code(404).send({ message: "This recipe is not in the catalogue." });
+  });
   return app;
 }
