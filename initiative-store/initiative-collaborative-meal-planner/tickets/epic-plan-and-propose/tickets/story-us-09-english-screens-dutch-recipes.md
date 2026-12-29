@@ -38,32 +38,11 @@ As Xtra app user (planner), I get screen text in English while recipe names and 
 
 Verify: AC-MP-18: Screen labels are in English, and recipe names, ingredients and steps are shown unchanged in Dutch.
 
-## Test scripts
-
-These scripts are the same as in the tab Test Cases of the workbook. If you change one, change both.
-
-### TC-MP-18: The screen is in English and the recipe stays in Dutch
-
-- **Type:** Happy path
-- **Priority:** Should have
-- **Status:** Ready
-- **Test data:** Pompoenrisotto met pecorino (libelle-lekker-1991); its file in initiative-store/exercise/data/recipes
-- **Notes:** Ready for a tester. The developer did these steps on the screens on 2026-12-29 with success. The name, the ingredients and the steps on the screen were the same as in the recipe file.
-
-```gherkin
-Given Pompoenrisotto met pecorino is planned for dinner on Tuesday 5 January 2027
-When I open this planned meal
-Then the labels are in English, for example Meal time, Portions, Ingredients and Preparation
-And the name, the ingredients and the preparation steps are in Dutch, exactly as in the recipe file
-```
-
 ## References
 
 - parent — initiative-store/initiative-collaborative-meal-planner/tickets/epic-plan-and-propose/epic-plan-and-propose.md
 - workbook — initiative-store/initiative-collaborative-meal-planner/Meal Planner - Business Requirements Traceability.xlsx, tabs User stories, Business requirement and Test Cases (US-09)
 - prd — initiative-store/initiative-collaborative-meal-planner/prd-collaborative-meal-planner/prd-collaborative-meal-planner.md, section Invariants
-- spec — initiative-store/spec-first-screens.md
-- result — initiative-store/spec-first-screens-result.md
 
 ## Notes
 

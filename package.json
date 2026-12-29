@@ -8,14 +8,12 @@
     "backend/shared",
     "backend/planning",
     "backend/mocks",
-    "bff",
-    "mobile-app"
+    "bff"
   ],
   "scripts": {
-    "start": "npm run build && node --import tsx backend/start.mts",
-    "build": "vite build mobile-app",
+    "start": "node --import tsx backend/start.mts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p mobile-app"
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

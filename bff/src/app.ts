@@ -1,5 +1,4 @@
 import { randomUUID } from "node:crypto";
-import fastifyStatic from "@fastify/static";
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from "fastify";
 import {
   callService,
@@ -25,27 +24,25 @@ export interface BffSettings {
   planningUrl: string;
   /** The longest time to wait for one service, in milliseconds. */
   timeoutMs: number;
-  /** The folder with the built user app. Without it, the BFF answers only the calls under /api. */
-  userAppFolder?: string;
 }
 
 /**
- * Reads all recipes in the catalogue, for their names and categories. The week
- * view stays useful without them, so a catalogue that is down gives no recipes and no error.
+ * Reads the names of all recipes in the catalogue. The week view stays useful
+ * without the names, so a catalogue that is down gives no names and no error.
  *
  * @param settings The addresses of the services.
  * @param options The settings for the call.
  * @param request The request of the user app, used to log the problem.
- * @returns The recipes, found by their @id.
+ * @returns The recipe names, found by the @id of the recipe.
  */
-async function readRecipesById(
+async function readRecipeNames(
   settings: BffSettings,
   options: CallOptions,
   request: FastifyRequest,
-): Promise<Map<string, CatalogueEntry>> {
+): Promise<Map<string, string>> {
   try {
     const recipes = await getJson<CatalogueEntry[]>(`${settings.recipesUrl}/recipes`, options);
-    return new Map(recipes.map((recipe) => [recipe["@id"], recipe]));
+    return new Map(recipes.map((recipe) => [recipe["@id"], recipe.name]));
   } catch (error) {
     if (!(error instanceof ServiceUnavailableError)) {
       throw error;
@@ -133,10 +130,6 @@ export function buildBff(settings: BffSettings, logger = false): FastifyInstance
     return reply.send(error);
   });
 
-  if (settings.userAppFolder) {
-    app.register(fastifyStatic, { root: settings.userAppFolder });
-  }
-
   app.get("/health", async () => ({ status: "ok" }));
 
   app.get<{ Params: { week: string } }>("/api/weeks/:week", async (request): Promise<WeekView> => {
@@ -146,19 +139,14 @@ export function buildBff(settings: BffSettings, logger = false): FastifyInstance
     const options = { correlationId: request.id, timeoutMs: settings.timeoutMs };
     const planner = await plannerAddress(settings, options);
     const meals = await getJson<PlannedMeal[]>(`${planner}/weeks/${week}/meals`, options);
-    const recipes = meals.length > 0 ? await readRecipesById(settings, options, request) : new Map();
-    return toWeekView(week, meals, recipes);
+    const recipeNames = meals.length > 0 ? await readRecipeNames(settings, options, request) : new Map<string, string>();
+    return toWeekView(week, meals, recipeNames);
   });
 
   app.get("/api/recipes", async (request): Promise<RecipeSummary[]> => {
     const options = { correlationId: request.id, timeoutMs: settings.timeoutMs };
     const recipes = await getJson<CatalogueEntry[]>(`${settings.recipesUrl}/recipes`, options);
-    return recipes.map((recipe) => ({
-      id: recipe["@id"],
-      name: recipe.name,
-      category: recipe.recipeCategory,
-      yield: recipe.recipeYield,
-    }));
+    return recipes.map((recipe) => ({ id: recipe["@id"], name: recipe.name, category: recipe.recipeCategory }));
   });
 
   app.get<{ Params: { recipeId: string } }>("/api/recipes/:recipeId", async (request, reply) => {

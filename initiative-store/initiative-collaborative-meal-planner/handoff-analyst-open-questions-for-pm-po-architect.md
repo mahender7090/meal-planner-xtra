@@ -15,44 +15,25 @@ sources:
 
 **From:** Wim Luyckx (Analyst, team Santa), with Mary
 **To:** Rik (PM), Suresh (PO), Anand (Architect)
-**Status:** Updated 2026-12-29 after Rik answered the first three. Fill the remaining `Answer:` lines (or tell Mary the answer) and I will update the examples and diagrams. Apart from the three answered, each question is a gap or a conflict that the PRD, the stories and the design do not settle.
+**Status:** DRAFT. Fill the `Answer:` lines (or tell Mary the answer) and I will update the examples and diagrams. Nothing here is decided: each is a gap or a conflict that the PRD, the stories and the design do not settle.
 **Date:** 2026-12-29
 
 ## Why you are getting this
 Writing worked examples on the real recipes and the mock catalogue showed **22 questions: places where the rules say nothing, or say two different things** (one of them is only a confirmation). Each one is already listed in the document it came from, with the example that exposed it. This note puts them in one place, with who should answer and what it blocks. Where I have an idea, it is marked "Suggestion". It is a suggestion, not a decision.
 
-- Voting and sharing: [e02-voting-rule-examples.md](e02-voting-rule-examples.md) (questions U-V1 to U-V9) and [the household vote diagram](e02-household-vote-sequence-diagram.md)
+- Voting and sharing: [e02-voting-rule-examples.md](e02-voting-rule-examples.md) (questions U-V1 to U-V8) and [the household vote diagram](e02-household-vote-sequence-diagram.md)
 - Productise and basket: [e03-productise-basket-rule-examples.md](e03-productise-basket-rule-examples.md) (U-P1 to U-P9)
-- Lifecycles: [state-diagrams-plan-meal-share-link.md](state-diagrams-plan-meal-share-link.md) (S1 to S7)
-
-## Where we stand
-
-**3 of the original 22 are answered** by the PM (INV-29, INV-30 and the reworded INV-2 and INV-21 in the PRD). The examples and diagrams are updated for them.
-
-| Question | Status | What changed |
-|---|---|---|
-| U-P9 Which meals go on the list | **Answered** (INV-29) | Chosen meals only. Solo meals are chosen from the start. The story US-26 (REQ-14.1) still says "all meals planned" and needs rewording by the PO. |
-| U-V2 Vote key | **Answered** (INV-2, INV-21) | One vote per planned meal. The story US-15 (REQ-8.3, REQ-8.7, TC-MP-33) still says "recipe and day" and needs rewording by the PO. |
-| U-P4 Half the list cannot go to the basket | **Answered** (INV-30) | Accepted for the exercise. Lines stay on the list marked "no product found" or "unit does not match". TC-MP-73 says "unmatched" and should use the same words. |
-| S3 Productise with no chosen meals | **Partly answered** | Solo plans never need a choose step. Still open: a shared plan with zero chosen meals (empty list, or refused). |
-| U-V4 Voting window and early close | Answered by story TC-MP-24, **Rik to confirm** | No change. |
-
-**Two new questions came out of the answers:**
-
-- **U-V9 / S7 (Rik, with Suresh): what makes a plan "solo"?** INV-29 says solo meals are chosen from the start and shared meals are proposed. Nothing says how the app tells them apart, or whether the chosen meals of a solo plan go back to proposed when the planner shares the plan later. See [e02-voting-rule-examples.md](e02-voting-rule-examples.md) and [the state diagrams](state-diagrams-plan-meal-share-link.md).
-- **S3 remainder (Rik, with Suresh):** what happens when productising a plan with no chosen meal.
-
-**Still open: 19 questions** from the original 22, plus the two new ones above. The three under "Settled" below are answered. Do not look for work there.
+- Lifecycles: [state-diagrams-plan-meal-share-link.md](state-diagrams-plan-meal-share-link.md) (S1 to S6)
 
 ## Who answers what
 
 | Person | Questions |
 |---|---|
-| **Rik (PM)** | U-P1, U-P2, U-P3, U-P5, U-P6, U-P7, U-P8, U-V1, U-V3, U-V5, U-V6, U-V7, S1, S2, S5, S6, U-V8 (same as S4), the new U-V9 (same as S7), and confirm U-V4 |
-| **Suresh (PO)** | Reword the stories after the answers (US-15, US-26, TC-MP-73). The rest of S3 (zero chosen meals, with Rik), and U-V9 (with Rik) |
-| **Anand (Architect)** | U-P3 and U-P8 (with Rik). U-V2 and U-P9 are answered; please check that the design (D13, C14) still reads the same way |
+| **Rik (PM)** | U-P1, U-P2, U-P3, U-P5, U-P6, U-P7, U-P8, U-V1, U-V3, U-V5, U-V6, U-V7, S1, S2, S5, S6, U-V8 (same as S4), and confirm U-V4 |
+| **Suresh (PO)** | U-P9 (with Rik and Anand), U-P4 (with Rik), S3 (with U-P9) |
+| **Anand (Architect)** | U-V2 (with Rik), U-P3 and U-P8 (with Rik), U-P9 (with Suresh) |
 
-## Settled: the three that were first in line (answered by Rik)
+## Settle these first: two conflicts and one that decides what the basket is worth
 
 **U-P9 — Which meals go on the shopping list? (PO with PM and Architect)** US-26 (REQ-14.1) says "all meals planned in the week". The design (D13, C14) says "the plan's chosen meals only". A meal that is still only *proposed* is the case between them. It also decides whether a solo plan, which is never voted on, needs a "choose" step before productising (S3).
 - *Blocks:* US-26, US-32, and the solo journey. *Evidence:* e03 example 26.7.
@@ -118,15 +99,14 @@ Writing worked examples on the real recipes and the mock catalogue showed **22 q
 
 ## Product Owner (Suresh)
 
-- **Reword the stories** for the three answers: US-15 (REQ-8.3, REQ-8.7, TC-MP-33: one vote per planned meal), US-26 (REQ-14.1: chosen meals only) and TC-MP-73 ("unit does not match", "no product found").
-- **S3 remainder and U-V9 / S7** with Rik: zero chosen meals, and what makes a plan solo.
+- **U-P9, U-P4 and S3** above. S3 is the question of whether a plan with no chosen meals can be productised. It depends on U-P9.
 - **After the answers:** the stories US-15, US-20 to US-23, US-26 to US-29 and US-31 may need a changed requirement or an extra test case. The worked examples are written so each example can become a test case; tell me which ones you want as acceptance criteria.
 
 ## Architect (Anand)
 
-- **U-V2** is answered (one vote per planned meal). Please check the vote storage in the design uses the planned meal as its key.
+- **U-V2** above (vote key), with Rik.
 - **U-P3 and U-P8** (conversion and rounding): these are the points where two developers would otherwise build two different calculators. Please say where the rule lives (scaling-service or shopping-list-service) once Rik answers.
-- **U-P9** is answered, and matches the design (D13, C14). Only the story was out of line.
+- **U-P9** above: the design says "chosen meals only" in D13 and C14, which the story does not.
 
-## One more thing
-The first examples file ([e01-business-rule-examples.md](e01-business-rule-examples.md)) is John-John's. He has updated it (version 2) with meal slots, INV-23 and INV-28. Nothing more to do there.
+## One more thing, not for you
+The first examples file ([e01-business-rule-examples.md](e01-business-rule-examples.md)) is John-John's. It still lists "same recipe twice on one day" and "Save twice" as undecided, and has no meal slots. INV-23 and INV-28 settle both. John-John should update it.

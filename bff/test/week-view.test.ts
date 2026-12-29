@@ -63,7 +63,7 @@ test("each planned meal is in the slot of its day with the recipe name, in the o
 
   const view = (await app.bff.inject("/api/weeks/2027-W01")).json<WeekView>();
 
-  const shownRisotto = { recipeId: RISOTTO, recipeName: "Pompoenrisotto met pecorino", category: "Hoofdgerecht", state: "chosen" };
+  const shownRisotto = { recipeId: RISOTTO, recipeName: "Pompoenrisotto met pecorino", state: "chosen" };
   expect(view.days).toHaveLength(7);
   expect(view.days[1]).toEqual({
     date: "2027-01-05",
@@ -74,7 +74,7 @@ test("each planned meal is in the slot of its day with the recipe name, in the o
         slot: "dinner",
         meals: [
           { id: risotto.id, ...shownRisotto },
-          { id: starter.id, recipeId: camembert["@id"], recipeName: camembert.name, category: "Hapje", state: "chosen" },
+          { id: starter.id, recipeId: camembert["@id"], recipeName: camembert.name, state: "chosen" },
         ],
       },
     ],
@@ -122,7 +122,7 @@ test("the week stays visible without recipe names when the catalogue is down", a
   const response = await app.bff.inject("/api/weeks/2027-W01");
   expect(response.statusCode).toBe(200);
   const view = response.json<WeekView>();
-  expect(mealsOfDay(view.days[1]!)).toEqual([{ id: saved.id, recipeId: RISOTTO, recipeName: null, category: null, state: "chosen" }]);
+  expect(mealsOfDay(view.days[1]!)).toEqual([{ id: saved.id, recipeId: RISOTTO, recipeName: null, state: "chosen" }]);
   expect(view.recipeNamesMissing).toBe(true);
 });
 

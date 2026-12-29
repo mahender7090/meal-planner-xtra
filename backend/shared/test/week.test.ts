@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { dateOfMoment, datesOfWeek, InvalidWeekError, weekAfter, weekOfMoment } from "../src/index.ts";
+import { datesOfWeek, InvalidWeekError, weekOfMoment } from "../src/index.ts";
 
 test.each([
   ["2027-01-07T11:00:00Z", "2027-W01", "a Thursday in the demo week"],
@@ -53,15 +53,3 @@ test.each(["2027-W53", "2027-W00", "2027-W1", "2027-w01", "2027W01", "2027-W011"
     expect(() => datesOfWeek(week)).toThrow(InvalidWeekError);
   },
 );
-
-test("the date of a moment is the date in Brussels", () => {
-  expect(dateOfMoment(new Date("2027-01-03T22:59:00Z"))).toBe("2027-01-03");
-  expect(dateOfMoment(new Date("2027-01-03T23:00:00Z"))).toBe("2027-01-04");
-});
-
-test("the next and the previous week are correct around New Year and around summer time", () => {
-  expect(weekAfter("2026-W53", 1)).toBe("2027-W01");
-  expect(weekAfter("2027-W01", -1)).toBe("2026-W53");
-  expect(weekAfter("2027-W12", 1)).toBe("2027-W13");
-  expect(weekAfter("2027-W43", 1)).toBe("2027-W44");
-});
