@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan my week: wireframes (low fidelity)</title>
+<style>
+/* Governing docs: ux-epic-plan-meals-on-a-week.md; stories 1, 2 (epic E01) and move/remove (E02). Low-fi: grey only, no brand. */
+*{box-sizing:border-box}body{font:14px/1.4 system-ui,sans-serif;background:#eee;color:#222;margin:0;padding:24px}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:32px 0 4px}p.n{margin:0 0 12px;color:#555;max-width:900px}
+.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.fig{width:290px}.cap{font-size:12px;color:#444;margin-top:6px}.cap b{display:block;font-size:13px;color:#111}
+.ph{width:290px;height:580px;background:#fff;border:2px solid #333;border-radius:22px;padding:12px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px}
+.bar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #999;padding-bottom:8px;font-weight:600}
+.btn{border:1.5px solid #333;border-radius:6px;padding:8px;text-align:center;background:#f3f3f3;min-height:44px;display:flex;align-items:center;justify-content:center}
+.btn.p{background:#333;color:#fff}.btn.s{min-height:36px;padding:4px 10px}
+.day{border:1px solid #999;border-radius:6px;padding:6px 8px;min-height:56px}.day h4{margin:0 0 4px;font-size:12px;color:#444;display:flex;justify-content:space-between}
+.day.t{border:2px solid #333}.meal{border:1px solid #333;border-radius:4px;padding:6px;margin-top:4px;background:#f3f3f3;min-height:36px}.meal small{display:block;color:#555}
+.empty{color:#888;font-style:italic;font-size:12px}.item{border-bottom:1px solid #bbb;padding:8px 0;min-height:48px}.item small{display:block;color:#555}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #333;border-radius:16px 16px 0 0;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 -6px 0 rgba(0,0,0,.15)}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.25)}.msg{border:2px solid #333;border-left-width:8px;border-radius:4px;padding:8px;background:#f7f7f7}
+.chip{display:inline-block;border:1px solid #333;border-radius:14px;padding:6px 10px;margin:2px;min-height:32px}.chip.on{background:#333;color:#fff}
+ul{margin:4px 0;padding-left:18px}.step{margin:4px 0}.ann{position:absolute;right:6px;top:6px;font-size:10px;background:#ffe9a8;border:1px solid #c9a400;padding:1px 4px;border-radius:3px}
+</style></head><body>
+<h1>Plan my week: wireframes</h1>
+<p class="n">Low fidelity. Layout, flow and wording only; no colour or brand. Proposals for the team to react to. Screen text is English; recipe names and content are Dutch as in the catalogue. Yellow tags mark requirement IDs.</p>
+
+<h2>A. Week view (home)</h2><p class="n">Opens on the week containing today, with today's day selected. A strip shows the seven days; a dot means something is planned. The area below shows the selected day's meals. Arrows above the strip step weeks.</p>
+<div class="row">
+<div class="fig"><div class="ph"><span class="ann">E01-REQ-01, 02</span><div class="bar"><span>My weekly plan</span></div><div class="bar" style="flex-direction:column;gap:6px;border:0"><div style="display:flex;justify-content:space-between;width:100%"><span>‹</span><span style="font-weight:400">Week 2027-W01 · 4 – 10 Jan 2027</span><span>›</span></div><div style="display:flex;justify-content:space-between;width:100%"><span class="chip" style="min-width:0;padding:6px 7px;text-align:center">Mo<br>4<br>&nbsp;</span><span class="chip" style="min-width:0;padding:6px 7px;text-align:center">Tu<br>5<br>•</span><span class="chip on" style="min-width:0;padding:6px 7px;text-align:center">We<br>6<br>&nbsp;</span><span class="chip" style="min-width:0;padding:6px 7px;text-align:center">Th<br>7<br>•</span><span class="chip" style="min-width:0;padding:6px 7px;text-align:center">Fr<br>8<br>&nbsp;</span><span class="chip" style="min-width:0;padding:6px 7px;text-align:center">Sa<br>9<br>&nbsp;</span><span class="chip" style="min-width:0;padding:6px 7px;text-align:center">Su<br>10<br>&nbsp;</span></div></div>
+<div style="font-weight:600;margin-top:6px">Wednesday 6 January · Today</div>
+<div class="empty" style="margin-top:80px;text-align:center">[icon]<br><b style="color:#222;font-style:normal;font-size:16px">Nothing planned for Wednesday 6 January</b></div><div class="btn p">Choose recipe</div></div>
+<div class="cap"><b>A1 Selected day, empty</b>Empty days are valid. One clear action.</div></div>
+<div class="fig"><div class="ph"><span class="ann">E01-REQ-01, 03</span><div class="bar"><span>My weekly plan</span></div><div class="bar" style="flex-direction:column;gap:6px;border:0"><div style="display:flex;justify-content:space-between;width:100%"><span>‹</span><span style="font-weight:400">Week 2027-W01 · 4 – 10 Jan 2027</span><span>›</span></div><div style="display:flex;justify-content:space-between;width:100%"><span class="chip" style="min-width:0;padding:6px 7px;text-align:center">Mo<br>4<br>&nbsp;</span><span class="chip on" style="min-width:0;padding:6px 7px;text-align:center">Tu<br>5<br>•</span><span class="chip" style="min-width:0;padding:6px 7px;text-align:center">We<br>6<br>&nbsp;</span><span class="chip" style="min-width:0;padding:6px 7px;text-align:center">Th<br>7<br>•</span><span class="chip" style="min-width:0;padding:6px 7px;text-align:center">Fr<br>8<br>&nbsp;</span><span class="chip" style="min-width:0;padding:6px 7px;text-align:center">Sa<br>9<br>&nbsp;</span><span class="chip" style="min-width:0;padding:6px 7px;text-align:center">Su<br>10<br>&nbsp;</span></div></div>
+<div style="font-weight:600;margin-top:6px">Tuesday 5 January</div>
+<div class="meal">[icon] Pompoenrisotto met pecorino<small>Hoofdgerecht · 4 personen</small></div><div class="meal">[icon] Camembertkroketjes<small>Hapje · 4 personen</small></div><div class="btn" style="margin-top:8px">Add another meal</div></div>
+<div class="cap"><b>A2 Selected day with meals</b>Tap a meal to open its recipe. Several meals per day are listed.</div></div>
+<div class="fig"><div class="ph"><span class="ann">INV-5</span><div class="bar"><span>My weekly plan</span></div><div class="bar" style="flex-direction:column;gap:6px;border:0"><div style="display:flex;justify-content:space-between;width:100%"><span>‹</span><span style="font-weight:400">Week 2027-W01 · 4 – 10 Jan 2027</span><span>›</span></div><div style="display:flex;justify-content:space-between;width:100%"><span class="chip" style="min-width:0;padding:6px 7px;text-align:center">Mo<br>4<br>&nbsp;</span><span class="chip" style="min-width:0;padding:6px 7px;text-align:center">Tu<br>5<br>&nbsp;</span><span class="chip on" style="min-width:0;padding:6px 7px;text-align:center">We<br>6<br>&nbsp;</span><span class="chip" style="min-width:0;padding:6px 7px;text-align:center">Th<br>7<br>&nbsp;</span><span class="chip" style="min-width:0;padding:6px 7px;text-align:center">Fr<br>8<br>&nbsp;</span><span class="chip" style="min-width:0;padding:6px 7px;text-align:center">Sa<br>9<br>&nbsp;</span><span class="chip" style="min-width:0;padding:6px 7px;text-align:center">Su<br>10<br>&nbsp;</span></div></div><div style="flex:1;display:flex;align-items:center;justify-content:center;color:#666;text-align:center">Loading your plan…</div></div>
+<div class="cap"><b>A3 Loading</b>Shown while the saved plan is read on opening.</div></div>
+</div>
+
+<h2>B. Plan a meal (story 1)</h2><p class="n">From the selected day: "Choose recipe" or "Add another meal", pick a recipe, confirm. The day is already chosen but can be changed within the open week only.</p>
+<div class="row">
+<div class="fig"><div class="ph"><span class="ann">E01-REQ-04</span>
+<div class="bar"><span>‹ Back</span><span>Choose a recipe</span><span></span></div>
+<div class="empty">For Tuesday 5 January</div>
+<div class="item">Camembertkroketjes<small>Hapje · 4 personen</small></div><div class="item">Gevulde nestjes van geitenkaas en zalm<small>Voorgerecht · 4 personen</small></div><div class="item">Groentetaartje met drie kazen en tomatenchutney<small>Voorgerecht · 4 personen</small></div><div class="item">Hasselbackaardappelen met gegrilde halloumi…<small>Hoofdgerecht · 4 personen</small></div><div class="item">Hindestoofpot met vijgen en chocolade<small>Hoofdgerecht · 4 personen</small></div><div class="empty" style="text-align:center">… 11 recipes in total (scroll)</div></div>
+<div class="cap"><b>B1 Recipe list</b>All 11 catalogue recipes by name, with category and yield as written. No search needed for 11.</div></div>
+<div class="fig"><div class="ph"><span class="ann">E01-REQ-05, 07</span><div class="bar"><span>‹ Back</span><span>Choose a recipe</span><span></span></div><div class="item">Camembertkroketjes</div><div class="item">Gevulde nestjes…</div><div class="dim"></div>
+<div class="sheet"><b>Pompoenrisotto met pecorino</b><small>Hoofdgerecht · 4 personen</small>
+<div>Day</div><div><span class="chip">Mon 4</span><span class="chip on">Tue 5</span><span class="chip">Wed 6</span><span class="chip">Thu 7</span><span class="chip">Fri 8</span><span class="chip">Sat 9</span><span class="chip">Sun 10</span></div>
+<div class="btn p">Add to Tuesday 5 January</div><div class="btn s">Cancel</div></div></div>
+<div class="cap"><b>B2 Choose the day</b>Bottom sheet. Only the seven days of the open week are offered, so an out-of-week date cannot be picked. The button names the day.</div></div>
+<div class="fig"><div class="ph"><span class="ann">E01-REQ-08 / INV-8</span><div class="item">Camembertkroketjes</div><div class="dim"></div>
+<div class="sheet"><div class="msg">Pompoenrisotto met pecorino is already planned for Tuesday 5 January.</div><b>Pompoenrisotto met pecorino</b>
+<div><span class="chip">Mon 4</span><span class="chip on">Tue 5</span><span class="chip">Wed 6</span><span class="chip">Thu 7</span></div><div class="btn p">Add to Tuesday 5 January</div><div class="btn s">Cancel</div></div></div>
+<div class="cap"><b>B3 Already planned</b>Message sits inside the sheet, above the choices, so it is read where the action happened. Sheet stays open; nothing is saved. Same for a double tap on Add.</div></div>
+<div class="fig"><div class="ph"><span class="ann">E01-REQ-11 / INV-5</span><div class="item">Camembertkroketjes</div><div class="dim"></div>
+<div class="sheet"><div class="msg">Couldn't save. Your plan has not changed.</div><b>Pompoenrisotto met pecorino</b>
+<div><span class="chip">Mon 4</span><span class="chip on">Tue 5</span><span class="chip">Wed 6</span></div><div class="btn p">Try again</div><div class="btn s">Cancel</div></div></div>
+<div class="cap"><b>B4 Save failed</b>Same place as B3. The meal is not shown on the week. Primary button becomes "Try again".</div></div>
+<div class="fig"><div class="ph"><span class="ann">E01-REQ-09 / INV-1</span><div class="item">Camembertkroketjes</div><div class="dim"></div>
+<div class="sheet"><div class="msg">Sunday 3 January is not in this week (4 – 10 January). Pick a day from this week.</div><b>Pompoenrisotto met pecorino</b>
+<div><span class="chip">Mon 4</span><span class="chip">Tue 5</span><span class="chip">Wed 6</span></div><div class="btn p" style="opacity:.4">Add to …</div><div class="btn s">Cancel</div></div></div>
+<div class="cap"><b>B5 Outside the week (safeguard)</b>Should not occur through the UI. Kept for the rule check; wording explains why and what to do. Also covers a clock that rolls over to a new week while the sheet is open.</div></div>
+</div>
+
+<h2>C. Read the recipe (story 2)</h2>
+<div class="row">
+<div class="fig"><div class="ph"><span class="ann">E01-REQ-13, 14</span><div class="bar"><span>‹ Back</span><span>Tue 5 January</span><span>⋯</span></div>
+<b style="font-size:16px">Pompoenrisotto met pecorino</b><div>Hoofdgerecht · 4 personen</div>
+<b>Ingredients</b><ul><li>300 g arborio- of carnarolirijst</li><li>400 g hokkaidopompoen</li><li>2 el geraspte pecorino</li><li>… 13 in total</li></ul>
+<b>Steps</b><div class="step">1. Fruit sjalot en rijst, blus met wijn…</div><div class="step">2. Roer pecorino en mascarpone…</div><div class="step">3. Bak de pompoenblokjes apart…</div>
+<div class="empty" style="margin-top:auto">Source: https://www.libelle-lekker.be/… (text only)</div></div>
+<div class="cap"><b>C1 Recipe details</b>Text only, one scrolling page. Source is plain text, not tappable. "⋯" holds Move and Remove (section D).</div></div>
+<div class="fig"><div class="ph"><span class="ann">E01-REQ-15</span><div class="bar"><span>‹ Back</span><span>Tue 5 January</span><span>⋯</span></div>
+<div class="msg" style="margin-top:12px">We can't find this recipe any more. It is still on your plan.</div><div class="btn s" style="margin-top:8px">Back to the week</div></div>
+<div class="cap"><b>C2 Recipe not found</b>Message replaces the details. Meal stays on its day; Remove still available in "⋯".</div></div>
+</div>
+
+<h2>D. Change my plans (move or remove)</h2><p class="n">Proposal for UX-2 and UX-3: opening a meal's "⋯" menu gives Move and Remove. Move reuses the day chips with week arrows so another week is reachable. Remove asks once because there is no undo. Alternative to discuss: remove straight away (the stories' default until decided).</p>
+<div class="row">
+<div class="fig"><div class="ph"><span class="ann">E02-REQ-01, 05</span><div class="bar"><span>‹ Back</span><span>Tue 5 January</span><span>⋯</span></div><b>Pompoenrisotto met pecorino</b><div class="dim"></div>
+<div class="sheet"><div class="btn">Move to another day</div><div class="btn">Remove from plan</div><div class="btn s">Cancel</div></div></div><div class="cap"><b>D1 Actions menu</b></div></div>
+<div class="fig"><div class="ph"><span class="ann">E02-REQ-01, 03, 04</span><div class="dim"></div>
+<div class="sheet"><b>Move Pompoenrisotto met pecorino</b><div class="bar" style="font-weight:400"><span>‹ Previous week</span><span>11 – 17 Jan</span><span>Next week ›</span></div>
+<div><span class="chip">Mon 11</span><span class="chip">Tue 12</span><span class="chip">Wed 13</span><span class="chip">Thu 14</span><span class="chip">Fri 15</span><span class="chip">Sat 16</span><span class="chip">Sun 17</span></div>
+<div class="btn p">Move to Monday 11 January</div><div class="btn s">Cancel</div></div></div><div class="cap"><b>D2 Choose the new day</b>Starts on the meal's own week. Arrows reach any other week. Same message slot as B3/B4 for "already planned" and "change failed".</div></div>
+<div class="fig"><div class="ph"><span class="ann">E02-REQ-05</span><div class="dim"></div>
+<div class="sheet"><b>Remove Camembertkroketjes from Tuesday 5 January?</b><div>This can't be undone. The recipe stays in the list.</div><div class="btn p">Remove</div><div class="btn s">Keep it</div></div></div><div class="cap"><b>D3 Confirm remove</b></div></div>
+<div class="fig"><div class="ph"><span class="ann">E02-REQ-07</span><div class="dim"></div>
+<div class="sheet"><div class="msg">Couldn't save the change. Your plan is as it was.</div><b>Move Pompoenrisotto met pecorino</b><div class="btn p">Try again</div><div class="btn s">Cancel</div></div></div><div class="cap"><b>D4 Change failed</b></div></div>
+</div>
+</body></html>

@@ -8,7 +8,10 @@ okrs: [OKR-3]
 invariants: [INV-1, INV-4, INV-5, INV-6, INV-7, INV-8]
 sources:
   - initiative-store/initiative-plan-my-week/initiative-plan-my-week.md
-companions: []
+companions:
+  - initiative-store/initiative-plan-my-week/tickets/epic-plan-meals-on-a-week/ux-epic-plan-meals-on-a-week/EXPERIENCE.md
+  - initiative-store/initiative-plan-my-week/tickets/epic-plan-meals-on-a-week/ux-epic-plan-meals-on-a-week/DESIGN.md
+  - initiative-store/initiative-plan-my-week/arch-spine-plan-my-week/arch-spine-plan-my-week.md
 after: [epic-plan-meals-on-a-week]
 refined: true
 risk: low
@@ -42,7 +45,9 @@ Binding from the initiative: INV-1, INV-4, INV-5, INV-6, INV-7, INV-8 (see `init
 - **E02-REQ-02 — Keep its identity:** WHEN a planned meal is moved, the planner shall keep the meal's identity and recipe reference unchanged.
 - **E02-REQ-03 — Move to a busy day:** WHEN the customer moves a planned meal to a day that holds a different recipe, the planner shall show both meals on that day.
 - **E02-REQ-04 — No duplicate by moving (INV-8):** IF a move would put a recipe on a date that already holds that recipe, THEN the planner shall leave the meal on its old date and shall show a message that the recipe is already planned for that day.
-- **E02-REQ-05 — Remove a meal:** WHEN the customer removes a planned meal, the planner shall remove that meal from its day.
+- **E02-REQ-05 — Remove a meal:** WHEN the customer confirms the removal of a planned meal, the planner shall remove that meal from its day.
+- **E02-REQ-09 — Ask before removing (UX-2):** WHEN the customer chooses to remove a planned meal, the planner shall ask the customer to confirm, naming the recipe and the day, before removing it.
+- **E02-REQ-10 — Keep it:** IF the customer declines the removal, THEN the planner shall leave the planned meal unchanged.
 - **E02-REQ-06 — Only that entry (INV-6):** WHEN a planned meal is moved or removed, the planner shall leave the recipe record and every other planned meal unchanged.
 - **E02-REQ-07 — Honest saving (INV-5):** IF saving a move or a removal fails, THEN the planner shall show the plan as it was last saved and shall tell the customer the change failed.
 - **E02-REQ-08 — Changes survive a restart (INV-5):** WHEN the customer reopens the planner after fully quitting and restarting the browser or app in a normal window at the same address, the planner shall show the moved and removed meals as last saved.
@@ -51,12 +56,12 @@ Binding from the initiative: INV-1, INV-4, INV-5, INV-6, INV-7, INV-8 (see `init
 
 | Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants | OKRs Moved |
 | --- | --- | --- | --- | --- |
-| **S1** | Customers move or remove a planned meal | E02-REQ-01 to E02-REQ-08 | INV-1, INV-4, INV-5, INV-6, INV-8 | OKR-3 |
+| **S1** | Customers move or remove a planned meal | E02-REQ-01 to E02-REQ-10 | INV-1, INV-4, INV-5, INV-6, INV-8 | OKR-3 |
 
 ## Done when
 
 - A moved meal appears on its new date, in the same week or another week, and no longer on the old one, and no other meal or recipe changes (INV-6).
-- A removed meal disappears from its day, and no other meal or recipe changes (INV-6).
+- A removed meal disappears from its day only after the customer confirms, and no other meal or recipe changes (INV-6).
 - Moving a meal onto a date that already holds the same recipe is refused with the already-planned message (INV-8).
 - The result persists across a full restart (INV-5).
 
@@ -75,4 +80,5 @@ Binding from the initiative: INV-1, INV-4, INV-5, INV-6, INV-7, INV-8 (see `init
 ## Notes
 
 - Decision: 2026-12-29 — a planned meal can be moved to any other day, in the same week or in another week, with no restriction. INV-1 then applies to the target week: the new date must belong to the week the meal lands in.
-- Open question: Does removing a meal ask for confirmation? Product and UX call; owner: the user or Sally.
+- Decision: 2026-12-29 — removing a meal asks the customer to confirm once, because there is no undo (UX-2). Written as E02-REQ-09 and E02-REQ-10.
+- Decision: 2026-12-29 — moving reuses the day buttons with previous and next week arrows (UX-3).
