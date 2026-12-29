@@ -10,6 +10,10 @@ Raised by the Product Owner on 2026-12-29. Each role: answer the questions under
 | UX-2 | When a customer removes a planned meal, is there a confirmation step? | Changes the remove flow and its acceptance check in E02. | `epic-change-my-plans`, Notes |
 | UX-3 | How does the customer choose the new date when moving a meal, including a date in another week? | Shapes the move flow in E02. | `epic-change-my-plans`, Notes |
 
+## Decided 2026-12-29 (PO)
+
+UX-1 accepted as proposed. UX-2: ask once before removing. UX-3: day buttons with week arrows. UX-4: day first, then recipe. UX-5: add a plan-could-not-be-loaded state. ARCH-1 and ARCH-2 were settled by Winston in the architecture documents. Still open: UX-6 brand colours (facilitator or Xtra), before a demo.
+
 ## Architect (Winston, `bmad-agent-architect`)
 
 | # | Question | Why it matters | Lands in |
