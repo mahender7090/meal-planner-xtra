@@ -86,9 +86,12 @@ test.each([
   expect(response.json()).toEqual({ message: "This recipe is not in the catalogue." });
 });
 
-test("the details give status 503 with a clear message when the catalogue is down", async () => {
-  await app.catalogue.close();
-  const response = await app.bff.inject(detailsOf(RISOTTO));
-  expect(response.statusCode).toBe(503);
-  expect(response.json()).toEqual({ message: "The meal planner is not available now. Try again later." });
-});
+test.each(["/api/recipes", detailsOf(RISOTTO)])(
+  "the call %s says that only the recipes are not available when the catalogue is down",
+  async (url: string) => {
+    await app.catalogue.close();
+    const response = await app.bff.inject(url);
+    expect(response.statusCode).toBe(503);
+    expect(response.json()).toEqual({ message: "The recipes are not available now. Try again later." });
+  },
+);

@@ -76,7 +76,7 @@ The form of the answer of the BFF:
 | REQ-05 | API test in which the catalogue is stopped |
 | REQ-06 | Tests of the mock: a known recipe and an unknown recipe |
 | REQ-07 | Read the README |
-| INV-1 | API test: the catalogue changes a recipe after the meal is planned, and the next request shows the new text. The existing test on the stored row (PO AC-MP-17) |
+| INV-1 | API test: the catalogue changes a recipe between two requests, and the second request shows the new text. The existing test on the stored row (PO AC-MP-17) |
 | INV-3 | Code review: no code uses the source as an address |
 | All | Live check: `npm start`, add a meal, read the week, and open the recipe of that meal |
 

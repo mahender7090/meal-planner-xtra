@@ -82,7 +82,9 @@ export function buildBff(settings: BffSettings, logger = false): FastifyInstance
     }
     if (error instanceof ServiceUnavailableError) {
       request.log.error(error);
-      return reply.code(503).send({ message: "The meal planner is not available now. Try again later." });
+      // The recipe calls use only the catalogue. The week view still works when the catalogue is down.
+      const missing = request.url.startsWith("/api/recipes") ? "The recipes are" : "The meal planner is";
+      return reply.code(503).send({ message: `${missing} not available now. Try again later.` });
     }
     return reply.send(error);
   });
