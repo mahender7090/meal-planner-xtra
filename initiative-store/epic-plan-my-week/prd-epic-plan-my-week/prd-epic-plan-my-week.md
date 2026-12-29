@@ -34,7 +34,7 @@ sources:
 - [Open questions](#open-questions)
 
 ## Context
-There is no parent PRD. The epic ticket ([epic-plan-my-week.md](../epic-plan-my-week.md)) holds the settled requirements REQ-01 to REQ-17 and REQ-19 (recipe photos), the invariants INV-1 to INV-6 and the OKRs, and this document does not restate them. It adds the journeys, rules, instrumentation, seams and story map around them.
+There is no parent PRD. The epic ticket ([epic-plan-my-week.md](../epic-plan-my-week.md)) holds the settled requirements REQ-01 to REQ-21, the invariants INV-1 to INV-6 and the OKRs, and this document does not restate them. It adds the journeys, rules, instrumentation, seams and story map around them.
 
 - **Problem:** Xtra customers can find a recipe but have nowhere to keep the decision of what to cook on which day. The size of this problem is untested ([brief](../../brief-meal-planner/brief-meal-planner.md)).
 - **Who:** A customer deciding what to cook on a few days before the weekly shop. One simulated customer stands for the exercise.
@@ -47,11 +47,11 @@ There is no parent PRD. The epic ticket ([epic-plan-my-week.md](../epic-plan-my-
 ## Journeys and flows
 The screens, states and exact flows are in [EXPERIENCE.md](../ux-epic-meal-planner/EXPERIENCE.md). The journeys below are the product-level story. Lien is an illustrative name, not a researched persona.
 
-**UJ-1 — Lien plans three dinners (OKR-1).** Lien opens the planner on the week of Monday 4 January 2027 and sees seven empty days (REQ-01, REQ-07). She opens the recipe list of 11 names, each with its photo (REQ-03, REQ-19), chooses Pompoenrisotto met pecorino and Tuesday 5 January, and saves (REQ-04, REQ-11). Tuesday now shows the meal. She adds Rudolfjes on the same Tuesday (REQ-08) and Lamsschenkel met kruidenrisotto on Sunday 10 January (REQ-04). Value moment: three meals on three days, in under three minutes. *Alternate:* she tries Pompoenrisotto on Tuesday again and is told why it was refused (REQ-09); she plans it on Thursday instead (REQ-10).
+**UJ-1 — Lien plans three dinners (OKR-1).** Lien opens the planner on the week of Monday 4 January 2027 and sees seven empty days (REQ-01, REQ-07). She opens the recipe list of 11 names, each with its photo (REQ-03, REQ-19), chooses Pompoenrisotto met pecorino and Tuesday 5 January, and saves (REQ-04, REQ-11). The app returns to the week and Tuesday now shows the meal. She adds Rudolfjes on the same Tuesday (REQ-08) and Lamsschenkel met kruidenrisotto on Sunday 10 January (REQ-04). Value moment: three meals on three days, in under three minutes. *Alternate:* she tries Pompoenrisotto on Tuesday again and is told why it was refused (REQ-09); she plans it on Thursday instead (REQ-10).
 
 **UJ-2 — Lien finds it again (OKR-2).** Days later Lien quits the app, reopens it, and steps to the week of 4 January (REQ-02). Every meal is on its saved day (REQ-12). She opens Tuesday's Pompoenrisotto and reads the category, yield, ingredients and steps straight from the catalogue (REQ-14). Value moment: she names Tuesday's dinner within 30 seconds.
 
-**UJ-3 — Lien changes her mind.** Lien moves Rudolfjes to another date (REQ-15), then removes a meal she no longer wants (REQ-16, REQ-18). *Alternate:* she picks an invalid date and the meal stays where it was, with a reason shown (REQ-17).
+**UJ-3 — Lien changes her mind.** Lien moves Rudolfjes to another date, in any week (REQ-15), then removes a meal she no longer wants and confirms (REQ-16, REQ-18). She taps Undo within 5 seconds and the meal is back on its previous date (REQ-20). *Alternates:* she picks an invalid date and the meal stays where it was, with a reason shown (REQ-17); saving a move or removal fails and the meal shows as it was before, with a reason (REQ-21).
 
 **UJ-4 — A save does not work.** Lien presses Save and storage fails. The planner does not show the meal as saved and says so (REQ-13); meals saved earlier are untouched.
 
@@ -70,11 +70,12 @@ flowchart LR
 ```
 
 ## Requirements
-REQ-01 to REQ-17 and REQ-19 stand as written in the epic ticket and are settled; their ids are cited in the journeys above. This section adds only what the UX work and the review of the business case surfaced.
+REQ-01 to REQ-21 stand as written in the epic ticket and are settled; their ids are cited in the journeys above. The Product Owner accepted the proposals from this PRD and from the UX team on 2026-12-29 ([po-decisions-2026-12-29.md](../po-decisions-2026-12-29.md)):
 
-- **REQ-18 (proposed) — Confirm removal, then undo:** WHEN the customer confirms removing a planned meal, the planner shall remove that meal and offer Undo for [N] seconds. The UX team decided this on 2026-12-29 and it is not yet a requirement ([epic notes](../epic-plan-my-week.md)). The value of [N] is open (OQ-8). The Product Owner decides whether it enters the epic.
-
-Recipe photos are settled as **REQ-19** in the epic (Product Owner decision, 2026-12-29): each recipe shows its photo, and the photo-fallback tile appears where no photo is available. The photo source and rights are still open (OQ-6), so until they are answered every recipe shows the fallback tile.
+- **REQ-18 — Confirm removal, then undo:** the planner removes the meal on confirmation and offers Undo for 5 seconds.
+- **REQ-19 — Recipe photos:** each recipe shows its photo, with the photo-fallback tile where none is available. The photo source and rights are still open (OQ-6), so until they are answered every recipe shows the fallback tile.
+- **REQ-20 — Undo restores:** Undo within 5 seconds restores the meal on its previous date.
+- **REQ-21 — Failed change:** a failed move or removal shows the meal as it was and tells the customer why.
 
 REQ-04 (OKR-1) and REQ-12 (OKR-2) already measure the two target bands as behaviour. How the bands themselves are counted is under Instrumentation.
 
@@ -93,9 +94,11 @@ Business rules decided by the Product Owner on 2026-12-29 ([decisions](../busine
 | Storage fails on save | Not shown as saved; earlier plan unchanged | REQ-13, INV-3 |
 | New Year week boundary (1 to 3 Jan 2027 is week 2026-W53) | Weeks follow ISO year-week | INV-4, REQ-02 |
 | Move to an invalid date | Meal stays on its saved date; reason shown | REQ-17 |
+| Move or removal fails to save | Meal shown as before; reason shown | REQ-21 |
+| Undo within 5 seconds of a removal | Meal restored on its previous date | REQ-20 |
 | Recipe photo missing or fails to load | Photo-fallback tile with category and name; layout does not shift | REQ-19 |
 
-Gaps this table found: what happens when a recipe's details cannot be read at open time, and when storage fails on move or remove. Both are handled in the UX states ([EXPERIENCE.md](../ux-epic-meal-planner/EXPERIENCE.md)) but have no requirement (OQ-9).
+One gap remains: what happens when a recipe's details cannot be read at open time. It is handled in the UX states ([EXPERIENCE.md](../ux-epic-meal-planner/EXPERIENCE.md)) but has no requirement (OQ-9). The failed move or remove gap was closed as REQ-21.
 
 ## Instrumentation
 The epic has no analytics. The key results are measured by observation, not by product events.
@@ -106,7 +109,7 @@ The epic has no analytics. The key results are measured by observation, not by p
 | OKR-2 (9 of 10) | Separate retrieval task after closing the planner; count correct day-to-meal answers within 30 seconds | The same team |
 | OKR-3 (4 of 10) | Two-week pilot count; out of this exercise | Not assigned (OQ-2) |
 
-Terms to define before the first session: "without help" and "correctly name" (OQ-3), and whether retrieval is tested straight after closing or after a delay (OQ-4). Observation is the confirmed method; it is not stated as a requirement.
+Terms, defined by the Product Owner on 2026-12-29 in the epic notes: "without help" means the observer gives no hint beyond the task prompt. "Correctly name" means naming the exact recipe planned for the asked day. The retrieval task runs straight after the participant closes the planner. Observation is the confirmed method; it is not stated as a requirement.
 
 ## Seams
 | Other side | This epic needs or offers | Owner | If unavailable |
@@ -122,26 +125,30 @@ Terms to define before the first session: "without help" and "correctly name" (O
 Look, tone, information architecture and platforms are set by the UX team: [DESIGN.md](../ux-epic-meal-planner/DESIGN.md), [EXPERIENCE.md](../ux-epic-meal-planner/EXPERIENCE.md) and the [prototype](../ux-epic-meal-planner/mockups/meal-planner-xtra.html). Direction B, recipe-first, mobile first. Brand colours are eyeballed, not official. There is no monetization. Stack and storage are for architecture, which does not exist yet.
 
 ## Changes to the parent
-There is no parent PRD. The epic ticket is the nearest parent, and these changes are proposed for Sofia (Product Owner) to take or leave. I have not edited the ticket.
+There is no parent PRD. The epic ticket is the nearest parent. The Product Owner applied the changes this PRD proposed; I have not edited the ticket ([decisions](../po-decisions-2026-12-29.md)).
 
-- Add REQ-18 (confirm and undo on remove), covering UJ-3, in Story 2.
-- Done 2026-12-29: recipe photos became REQ-19 in Story 1 (REQ-18 stays the proposed confirm-and-undo).
-- Decide whether to spell out the UX team's move-across-weeks decision in REQ-15 and REQ-17, which say "another date" while the epic notes say any week. The PRD deliberately leaves this to the PO.
-- Give OKR-3 an owner or mark it out of scope.
+| Proposed change | Outcome |
+| --- | --- |
+| Add confirm-and-undo on remove | Done: REQ-18 and REQ-20, in Story 2 |
+| Recipe photos need a requirement | Done: REQ-19, in Story 1 |
+| Spell out move across weeks | Done: any week, recorded in the epic notes |
+| Cover a failed move or remove | Done: REQ-21, in Story 2 |
+| Give OKR-3 an owner or mark it out | Out of the exercise and unowned, as the epic states |
 
 ## Chunky story slice map
 | Story | Outcome | Journeys |
 | --- | --- | --- |
 | **S1 — Plan a meal and find it again** | A customer plans meals across weeks, comes back, and reads each recipe | UJ-1, UJ-2, UJ-4 |
-| **S2 — Change my mind** | A customer moves or removes a meal without side effects | UJ-3 |
+| **S2 — Change my mind** | A customer moves or removes a meal, with undo, without side effects | UJ-3 |
+
+The Product Owner declined my suggestion to split Story 1: the first story covers the same-day rules (REQ-08, REQ-09, REQ-11) together, and a split would leave a very thin second slice. Revisit if Story 1 proves too big to build.
 
 **100% coverage matrix**
 
 | Item | Owning story |
 | --- | --- |
 | REQ-01 to REQ-14, REQ-19 | S1 |
-| REQ-15, REQ-16, REQ-17 | S2 |
-| REQ-18 (proposed) | S2, if accepted |
+| REQ-15 to REQ-18, REQ-20, REQ-21 | S2 |
 | REQ-04 (OKR-1), REQ-12 (OKR-2) | S1 |
 | INV-1 to INV-6 | S1 and S2 |
 | OKR-3 measurement | **Uncovered**: no story, no requirement (OQ-2) |
@@ -149,15 +156,22 @@ There is no parent PRD. The epic ticket is the nearest parent, and these changes
 Every REQ and invariant has an owner. One item, the OKR-3 measurement, is uncovered by design; the epic parks it outside the exercise.
 
 ## Open questions
+Still open:
+
 | ID | Question | Owner | Needed when | Blocks |
 | --- | --- | --- | --- | --- |
 | OQ-1 | What go/no-go rule and cost apply to the planner? | Sponsor (not named) | Before build decision | Whole epic |
-| OQ-2 | Who owns OKR-3, and how is it measured? | Sofia (PO) | Before the pilot | OKR-3 |
-| OQ-3 | How are "without help" and "correctly name" defined? | Sofia (PO) | Before the first session | OKR-1, OKR-2 |
-| OQ-4 | Is retrieval tested straight after closing or after a delay? | Sofia (PO) | Before the first session | OKR-2 |
-| OQ-5 | Is a mealtime per meal out on purpose, and does the plan need cross-device sync? | Sponsor | Before Story 1 refinement | REQ-04, REQ-12 |
-| OQ-6 | Where do the photos come from, and may Xtra use them? | Sofia (PO) and architecture | Before build | REQ-19 |
-| OQ-7 | After Save, does the customer stay or return to the week? | Sofia (PO) | Before Story 1 refinement | REQ-04 |
-| OQ-8 | How many seconds does Undo last? | Sofia (PO) | Before Story 2 refinement | REQ-18 |
-| OQ-9 | Should unreadable recipe details and failed move or remove have their own requirements? | Sofia (PO) | Before refinement | REQ-14, REQ-15, REQ-16 |
-| OQ-10 | Confirm or change the UX team's design assumptions A1 to A20. | Sofia (PO), Winston for A8, A9, A11 | Before Story 1 refinement | S1 |
+| OQ-2 | Who owns OKR-3, and how is it measured? Out of the exercise and unowned. | Sofia (PO) | Before the pilot | OKR-3 |
+| OQ-6 | Where do the photos come from, and may Xtra use them? Until then every recipe shows the fallback tile. | Sofia (PO) and architecture | Before build | REQ-19 |
+| OQ-9 | Should unreadable recipe details have their own requirement? (Failed move or remove is now REQ-21.) | Sofia (PO) | Before refinement | REQ-14 |
+
+Settled by the Product Owner on 2026-12-29 ([decisions](../po-decisions-2026-12-29.md)); she can reverse any of them:
+
+| ID | Question | Decision |
+| --- | --- | --- |
+| OQ-3 | How are "without help" and "correctly name" defined? | Defined in the epic notes, see Instrumentation |
+| OQ-4 | Is retrieval tested straight after closing or after a delay? | Straight after the participant closes the planner |
+| OQ-5 | Is a mealtime per meal out, and does the plan sync across devices? | A meal has only a date, and the plan lives on one device with no sync |
+| OQ-7 | After Save, does the customer stay or return to the week? | Returns to the week and shows the new meal |
+| OQ-8 | How many seconds does Undo last? | 5 seconds |
+| OQ-10 | Design assumptions A1 to A20 | Accepted, except A11 (bundled photos) applies once photo rights are confirmed, and A14 (landscape) and A16 (large text) are parked as not reviewed |
