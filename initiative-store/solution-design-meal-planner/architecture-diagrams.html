@@ -1,0 +1,189 @@
+<!doctype html><meta charset="utf-8"><title>Meal Planner architecture</title><style>body{font-family:Segoe UI,sans-serif;margin:24px;max-width:1400px}h2{margin-top:40px}</style><h1>Collaborative Meal Planner: architecture</h1><h2>Target architecture: ARTX contexts calling Xtra BEES</h2><pre class="mermaid">flowchart TB
+  User([User]) --> UA["User app"]
+  Voter([Voter, link]) --> VP["Voter page"]
+  UA --> BFF
+  VP --> BFF
+  BFF["BFF / API gateway<br/>roles · validation · routing"]
+
+  subgraph ARTX["ARTX bounded contexts (own data per context)"]
+    subgraph PLN["Planning"]
+      PS[plan-service]
+    end
+    subgraph VOT["Voting"]
+      SL[share-link-service]
+      VS[vote-service]
+    end
+    subgraph PRD["Productise"]
+      SC[scaling-service]
+      SH[shopping-list-service]
+    end
+    subgraph BKT["Basket hand-off"]
+      BH[basket-handoff-service]
+    end
+    subgraph INS["Insights"]
+      IS[insights-service]
+    end
+  end
+
+  BFF --> PS
+  BFF --> SL
+  BFF --> VS
+  BFF --> SC
+  BFF --> SH
+  BFF --> BH
+  PS -. events .-> IS
+  VS -. events .-> IS
+  SL -. events .-> IS
+  SH -. events .-> IS
+  BH -. events .-> IS
+
+  subgraph BEES["Xtra BEES APIs (existing, same team eventually)"]
+    BID[Identity]
+    BREC[Recipe catalogue]
+    BPRO[Product catalogue]
+    BBAS[Collect and Go basket]
+  end
+
+  BFF --> BID
+  PS --> BREC
+  SC --> BREC
+  SH --> BPRO
+  BH --> BBAS
+</pre><h2>Exercise architecture: all backend data is exercise data (mocks), with the insights dashboard</h2><pre class="mermaid">flowchart TB
+  User([User]) --> UA["User app"]
+  Voter([Voter, link]) --> VP["Voter page"]
+  PMPO([PM / PO]) --> DASH["Insights dashboard<br/>web page, read-only"]
+  UA --> BFF
+  VP --> BFF
+  DASH --> BFF
+  BFF["BFF / API gateway"]
+
+  subgraph ARTX["ARTX bounded contexts (same as target)"]
+    PS[plan-service]
+    SL[share-link-service]
+    VS[vote-service]
+    SC[scaling-service]
+    SH[shopping-list-service]
+    BH[basket-handoff-service]
+    IS[insights-service]
+  end
+
+  BFF --> PS
+  BFF --> SL
+  BFF --> VS
+  BFF --> SC
+  BFF --> SH
+  BFF --> BH
+  BFF --> IS
+  PS -. events .-> IS
+  VS -. events .-> IS
+  SL -. events .-> IS
+  SH -. events .-> IS
+  BH -. events .-> IS
+
+  subgraph EX["Exercise data, served by mocks"]
+    MID["Identity mock<br/>one simulated User"]
+    MREC["Recipe mock<br/>11 JSON-LD recipes, read-only"]
+    MPRO["Product mock<br/>covers the 11 recipes"]
+    MBAS["Basket mock<br/>records product lines"]
+  end
+
+  BFF --> MID
+  PS --> MREC
+  SC --> MREC
+  SH --> MPRO
+  BH --> MBAS
+</pre><h2>Capabilities C1 to C20 by epic</h2><pre class="mermaid">flowchart LR
+  subgraph E01["E01 Plan and propose · CAP-1"]
+    C1 --> C3 --> C4
+    C2 --> C3
+    C6
+    C12
+  end
+  subgraph E02["E02 Share and vote · CAP-2"]
+    C7 --> C8 --> C9 --> C10
+    C9 --> C11
+  end
+  subgraph E03["E03 Productise · CAP-3"]
+    C13 --> C14 --> C15
+  end
+  subgraph E04["E04 List to basket · CAP-4"]
+    C16
+    C17
+    C19
+  end
+  C18["C18 Record insight events (all epics)"]
+  C20["C20 Insights dashboard (exercise)"]
+  C18 --> C20
+  C4 --> C7
+  C11 --> C12
+  C4 --> C13
+  C15 --> C16
+  C15 --> C17
+  C17 --> C19
+</pre><h2>Happy path: share, vote, decide, productise, send to basket</h2><pre class="mermaid">sequenceDiagram
+  actor U as User
+  actor V as Voter
+  participant BFF
+  participant PS as plan-service
+  participant SL as share-link-service
+  participant VS as vote-service
+  participant SC as scaling-service
+  participant SH as shopping-list-service
+  participant BH as basket-handoff-service
+  participant EXT as External APIs (BEES target, mocks in exercise)
+
+  U->>BFF: propose meals for days
+  BFF->>PS: add planned meals (state: proposed)
+  PS->>EXT: recipe exists?
+  U->>BFF: share plan
+  BFF->>SL: create link
+  SL->>VS: open one-hour window
+  SL-->>U: link
+  U-->>V: sends link (outside the system)
+  V->>BFF: open link, give name
+  BFF->>SL: validate link, record voter
+  BFF->>PS: read proposed meals of the link's plan (voter route, read-only)
+  BFF->>EXT: read recipe names
+  BFF-->>V: proposed meals and votes so far
+  V->>BFF: vote yes/no (on a proposed meal)
+  BFF->>VS: record vote (one per voter and planned meal id)
+  VS-->>V: all votes so far
+  Note over VS: window ends after 1 hour (server clock)
+  U->>BFF: see popularity, choose meal
+  BFF->>PS: mark meal chosen (proposed becomes chosen)
+  U->>BFF: set people, productise (chosen meals only)
+  BFF->>SC: scale amounts
+  SC->>EXT: read recipe
+  BFF->>SH: build list
+  SH->>EXT: match products
+  SH-->>U: shopping list
+  U->>BFF: send to basket
+  BFF->>BH: hand off lines and quantities
+  BH->>EXT: create basket
+</pre><h2>Alternative paths: close early, nobody votes, keep as a list</h2><pre class="mermaid">sequenceDiagram
+  actor U as User
+  actor V as Voter
+  participant BFF
+  participant PS as plan-service
+  participant VS as vote-service
+  participant SH as shopping-list-service
+
+  Note over U,SH: Path 1: the User closes voting early (UJ-2)
+  U->>BFF: close voting now
+  BFF->>VS: close the window
+  V->>BFF: opens the link later
+  BFF-->>V: read-only view with a message
+  U->>BFF: see popularity, choose meal
+  BFF->>PS: mark meal chosen
+
+  Note over U,SH: Path 2: nobody votes (INV-3)
+  Note over VS: window ends after 1 hour with no votes
+  U->>BFF: choose meal without votes
+  BFF->>PS: mark meal chosen
+
+  Note over U,SH: Path 3: keep the list for a physical store (UJ-1, C16)
+  U->>BFF: keep as list
+  BFF->>SH: keep list in list mode
+  SH-->>U: list kept, no basket call
+</pre><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,flowchart:{useMaxWidth:false}});</script>
