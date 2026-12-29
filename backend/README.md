@@ -8,6 +8,18 @@ You need Node 22.13 or newer. Run all commands in the main folder of the reposit
 
 Press Ctrl+C to stop.
 
+| Call | What it does |
+|---|---|
+| `GET /api/weeks/2027-W01` | Shows the seven days of a week with the planned meals |
+| `GET /api/recipes` | Lists the recipes with their name and category |
+| `PUT /api/weeks/2027-W01/meals/{id}` | Adds a meal to a day |
+
+To add a meal, the user app makes a new id (a UUID in lower case) and sends a date and a recipe. If the user presses Save again, the user app sends the same id, and the plan keeps one meal. This example adds the risotto to Tuesday 5 January:
+
+```bash
+curl -X PUT http://127.0.0.1:3000/api/weeks/2027-W01/meals/$(uuidgen | tr A-Z a-z) -H 'content-type: application/json' -d '{"date":"2027-01-05","recipeId":"urn:xtra:mealplanner:fixture:libelle-lekker-1991"}'
+```
+
 | Command | What it does |
 |---|---|
 | `npm test` | Runs all tests |

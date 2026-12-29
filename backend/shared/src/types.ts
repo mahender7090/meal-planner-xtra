@@ -37,3 +37,19 @@ export interface WeekView {
   /** True when the name of at least one recipe is missing. */
   recipeNamesMissing: boolean;
 }
+
+/** The part of a catalogue recipe that the services use to find a recipe and to show it in a list. */
+export interface CatalogueEntry {
+  "@id": string;
+  /** The Dutch name of the recipe. */
+  name: string;
+  /** The Dutch category, for example Hoofdgerecht. */
+  recipeCategory: string;
+}
+
+/** A recipe in the list from which the user chooses. */
+export interface RecipeSummary {
+  id: string;
+  name: string;
+  category: string;
+}
