@@ -92,7 +92,7 @@ Names match the class names in the prototype so developers can map them.
 | Recipe option | `.opt` | Small tile, Dutch name, category tag, portions, round tick when selected. |
 | Picked recipe | `.picked` | Tint card with the chosen recipe and a "Change" link; replaces the list once a recipe is picked on phone. |
 | Day pills (form) | `.dpill`, `.dpills` | Weekday + number; selected = primary background, white text. |
-| Segmented control | `.seg` | Used twice, always with a label and a hint: **Meal time** (Breakfast / Lunch / Dinner, chosen after the day) and **Add as** (Chosen / Proposed). Selected = ink background. Wraps on narrow widths. Never used for the course filter. |
+| Segmented control | `.seg` | Always with a label and a hint. First slice: **Meal time** (Breakfast / Lunch / Dinner, chosen after the day). The second use, **Add as** (Chosen / Proposed), is hidden until sharing and voting (E02): meals are always added as Chosen. Selected = ink background. Wraps on narrow widths. Never used for the course filter. |
 | Banner | `.banner.error / .warn` | Icon, bold title, one sentence, optional "Try again" button. Error uses `role="alert"`, warning `role="status"`; a hidden "Error." / "Notice." prefix is read by screen readers. |
 | Empty state | `.empty` | Illustration, title, one sentence, one button. Variants: empty week, empty day, no recipes. |
 | Skeleton | `.skel` | Grey shimmer blocks while loading; no shimmer if reduced motion is on. |
@@ -120,4 +120,4 @@ Names match the class names in the prototype so developers can map them.
 - Meal times are in the design (Breakfast, Lunch, Dinner; INV-28). Open: whether snack times are needed, and the PRD wording (handoff Q22). Course (filter) and meal time (when eaten) are kept apart, see [UX-SOLUTIONS.md](UX-SOLUTIONS.md).
 - Real brand tokens and the Neue Haas Grotesk font files.
 - Final illustration artwork (the empty-state drawing is a sketch).
-- Approve / reject UI for suggested meals, and the "Chosen | Proposed" control (PO and PM to decide).
+- Approve / reject UI for suggested meals, and the return of the "Add as: Chosen | Proposed" control with E02.

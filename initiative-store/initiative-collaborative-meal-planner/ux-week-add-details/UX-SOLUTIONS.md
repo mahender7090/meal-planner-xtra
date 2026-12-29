@@ -22,11 +22,11 @@ Scope: US-01 week view, US-03 browse recipes and add one to a day, US-07 save-fa
 ### S2. Add a meal (US-03, US-07)
 | Problem | Solution |
 |---|---|
-| Choose a recipe, a day, a meal time and a state with as few steps as possible. | One sheet, two moments. Step 1, *find a recipe*: "Filter recipes by course" (outlined chips) and the list. Step 2, *say when*: the list folds into a "Change" card and three fields appear in order: **Day** (day pills), **Meal time** (Breakfast / Lunch / Dinner, a segmented control), **Add as**. The Add button names the choice: "Add to dinner". |
+| Choose a recipe, a day and a meal time with as few steps as possible. | One sheet, two moments. Step 1, *find a recipe*: "Filter recipes by course" (outlined chips) and the list. Step 2, *say when*: the list folds into a "Change" card and two fields appear in order: **Day** (day pills) and **Meal time** (Breakfast / Lunch / Dinner, a segmented control). The Add button names the choice: "Add to dinner". |
 | Course and meal time must not be mixed up. | Different words ("course" vs "meal time"), different components (outlined chips with a filter label vs a segmented control), different moments (before vs after picking the recipe). The hint under Meal time says "A dinner can hold a starter, a main and a dessert." |
 | The same recipe in the same meal time on the same day. | Allowed in different meal times, not twice in one (PO rule, Q22). A notice says "<recipe> is already in dinner on Tuesday 5 January. Choose another meal time or another recipe." and Add is disabled. A repeated identical save never creates a second entry (INV-23). |
 | Which day? | Seven day pills prefilled with the day the user came from. Any day of the shown week can be chosen. |
-| "Chosen" or "Proposed"? | A two-option control with a one-line hint under it ("Chosen: you decided to cook this." / "Proposed: your household can vote on it."). Default Chosen. The control itself is an open decision (see section 5). |
+| "Chosen" or "Proposed"? | **First slice: no choice.** Every meal added by the user is Chosen, so the "Add as: Chosen / Proposed" control is hidden. It returns with sharing and voting (E02), where a meal can be proposed to the household. Proposed and Suggested still exist as states in the week view (they come from the planner's candidate proposals and from household suggestions), so the legend and chips stay. |
 | Saving fails (US-07). | The sheet stays open, the choices are kept, a red banner says nothing was added and the week is unchanged, and the button becomes "Try again". The user never has to start over. |
 | Saving may have worked but the answer was lost. | A separate message: "We couldn't confirm that your meal was saved. Check your week before you try again." Primary button goes back to the week, so a duplicate is avoided. |
 | Slow connection. | The button turns into "Saving…" and every choice is disabled until the answer comes. |
@@ -80,7 +80,7 @@ The documentation lists 58 error and edge cases (week view, add, details, move a
 | # | Open point | Owner | Effect on design |
 |---|---|---|---|
 | 1 | **Meal times: decided in the design.** Breakfast, Lunch, Dinner (INV-28), chosen after the day; several courses per meal time; same recipe once per meal time, allowed in different ones (PO). The PRD still says only "twice on one day" (INV-23), so the slot part must be added there (handoff Q22). | Rik (PM) to update the PRD | Built in prototype v4. Open: whether snack times are needed (the reference prototype had two snack slots; v4 has three meal times only). |
-| 2 | "Add as: Chosen / Proposed" control: is it in this slice? | PO and PM | Control can be removed; Add would then always create "Chosen". |
+| 2 | "Add as: Chosen / Proposed" control. **Decided: hidden in the first slice, always Chosen; returns with E02.** | PO (decided) | Hint texts ("Chosen: you decided to cook this." / "Proposed: your household can vote on it.") are ready for E02. |
 | 3 | Approve and reject a suggested meal (E02) has no designed UI. | PO | Needs a design once E02 is planned. |
 | 4 | US-04 messages (move / remove). | PO | Not designed yet (no message written yet). |
 | 5 | People-count limits (F6) are undefined. | PM | Blocks the related messages. |
