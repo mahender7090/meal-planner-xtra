@@ -20,11 +20,11 @@ risk: medium
 
 ## Description
 
-A customer plans what to cook on a week and finds it again later. This story builds the whole first journey end to end.
+A customer plans what to cook on a week and finds it again later, in a mobile app (platform not yet decided). This story builds the whole first journey end to end.
 
 - **See and move through weeks.** The planner opens on the week containing today and steps to the previous or next week. It does not hard-code any week.
 - **Choose and save a meal.** The customer browses the 11 catalogue recipes, picks one and a day, and saves. A day can hold several meals, but not the same recipe twice. Save is disabled after the first press.
-- **Return and read.** Saved meals survive a full browser or app restart. Opening a meal shows its recipe details, read from the catalogue and never copied into the plan.
+- **Return and read.** Saved meals survive a full restart of the mobile app. Opening a meal shows its recipe details, read from the catalogue and never copied into the plan.
 
 The worked examples in the decisions companion are the test data. Moving and removing meals belong to the next story. The stack and UI are chosen by design and architecture.
 
@@ -41,7 +41,7 @@ The worked examples in the decisions companion are the test data. Moving and rem
 - **REQ-09 — No same recipe twice a day:** IF the chosen recipe is already planned on the chosen date, THEN the planner shall not save a second meal and shall tell the customer why.
 - **REQ-10 — Same recipe on other days:** WHEN the customer plans a recipe on a date where it is not yet planned, the planner shall save it even if the recipe is planned on other dates.
 - **REQ-11 — Save once:** WHEN the customer presses Save, the planner shall disable Save so that a second press does not submit again.
-- **REQ-12 (OKR-2) — Return later:** WHEN the customer reopens a week after fully quitting and restarting the browser or app, the planner shall show every saved meal on its saved date.
+- **REQ-12 (OKR-2) — Return later:** WHEN the customer reopens a week after fully quitting and restarting the mobile app, the planner shall show every saved meal on its saved date.
 - **REQ-13 — Failed save:** IF saving fails, THEN the planner shall not show the meal as saved.
 - **REQ-14 — Recipe details:** WHEN the customer opens a planned meal, the planner shall show the recipe's name, category, yield, ingredients and preparation steps from the catalogue.
 
@@ -67,11 +67,11 @@ The worked examples in the decisions companion are the test data. Moving and rem
 | REQ-09 | Save Pompoenrisotto on Tue 5 Jan again | Not saved; message; one entry | Negative test |
 | REQ-10 | Save Pompoenrisotto on Thu 7 Jan | Second planned meal on Thu | Live app check |
 | REQ-11 | Press Save twice quickly | Exactly one planned meal | Live app check |
-| REQ-12 | Quit and reopen the browser at the same address (normal window) | Same meals on same days | Live app check |
+| REQ-12 | Fully quit and reopen the mobile app | Same meals on same days | Live app check |
 | REQ-13, INV-3 | Make storage fail, then save | Not shown as saved; message; earlier meals still there | Negative test |
 | REQ-14, INV-1 | Open Pompoenrisotto on Tue 5 Jan | Name, category, yield, ingredients, steps match the catalogue file | Live app check |
 
-Verify: With the demo week 2027-W01 reached by stepping weeks, plan Pompoenrisotto on Tue 5 Jan, quit and reopen the browser, return to 2027-W01, and open the meal to read its recipe details.
+Verify: With the demo week 2027-W01 reached by stepping weeks, plan Pompoenrisotto on Tue 5 Jan, fully quit and reopen the mobile app, return to 2027-W01, and open the meal to read its recipe details.
 
 ## References
 
@@ -82,4 +82,4 @@ Verify: With the demo week 2027-W01 reached by stepping weeks, plan Pompoenrisot
 ## Notes
 
 - Assumption: no UX design exists. The builder will choose layout and states unless Sally supplies a design first.
-- Risk medium: it builds the whole first journey and its storage. Extra check beyond the criteria: run the restart check in a normal, not private, window.
+- Risk medium: it builds the whole first journey and its storage. Extra check beyond the criteria: run the restart check by fully quitting the app, not just sending it to the background.

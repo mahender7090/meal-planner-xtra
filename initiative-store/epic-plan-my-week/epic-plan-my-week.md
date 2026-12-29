@@ -21,7 +21,7 @@ risk: medium
 
 ## Description
 
-A customer opens a weekly view, schedules recipes from the supplied catalogue on days of that week, and returns later to see the same meals on the same days. A planned meal opens to its recipe details, read from the catalogue. Moving or removing a meal comes second. Shopping lists, checkout and recommendations are out. See [business-rule-decisions.md](business-rule-decisions.md) for the agreed rules with worked examples.
+A customer opens a weekly view in a mobile app, schedules recipes from the supplied catalogue on days of that week, and returns later to see the same meals on the same days. A planned meal opens to its recipe details, read from the catalogue. Moving or removing a meal comes second. Shopping lists, checkout and recommendations are out. See [business-rule-decisions.md](business-rule-decisions.md) for the agreed rules with worked examples.
 
 ## Outcome
 
@@ -59,7 +59,7 @@ The targets are proposed product validation targets for a fictional case, not cu
 - **REQ-09 — No same recipe twice a day:** IF the chosen recipe is already planned on the chosen date, THEN the planner shall not save a second meal and shall tell the customer why.
 - **REQ-10 — Same recipe on other days (BR4):** WHEN the customer plans a recipe on a date where it is not yet planned, the planner shall save it even if the recipe is planned on other dates.
 - **REQ-11 — Save once:** WHEN the customer presses Save, the planner shall disable Save so that a second press does not submit again.
-- **REQ-12 (OKR-2) — Return later (R3, BR5):** WHEN the customer reopens a week after fully quitting and restarting the browser or app, the planner shall show every saved meal on its saved date.
+- **REQ-12 (OKR-2) — Return later (R3, BR5):** WHEN the customer reopens a week after fully quitting and restarting the mobile app, the planner shall show every saved meal on its saved date.
 - **REQ-13 — Failed save (BR5):** IF saving fails, THEN the planner shall not show the meal as saved.
 - **REQ-14 — Recipe details (R5):** WHEN the customer opens a planned meal, the planner shall show the recipe's name, category, yield, ingredients and preparation steps from the catalogue.
 - **REQ-15 — Move a meal (R4, BR6):** WHEN the customer moves a planned meal to another date, the planner shall change that meal's date only.
@@ -75,7 +75,7 @@ The targets are proposed product validation targets for a fictional case, not cu
 
 ## Done when
 
-- A tester schedules one recipe on one date, fully quits and reopens the browser at the same address, and sees the meal on the same day (REQ-12).
+- A tester schedules one recipe on one date, fully quits and reopens the mobile app, and sees the meal on the same day (REQ-12).
 - The tester opens that planned meal and sees name, category, yield, ingredients and steps matching the catalogue file (REQ-14, INV-1).
 - The tester plans a second meal on the same day and a same-day duplicate is refused with a message (REQ-08, REQ-09).
 - The tester presses Save twice quickly and exactly one meal exists (REQ-11).
@@ -86,7 +86,7 @@ The targets are proposed product validation targets for a fictional case, not cu
 - Non-goal: recipe authoring, generated plans, recommendations, allergy or nutrition advice, real login, household sharing, shopping lists, checkout, live recipe services, production deployment.
 - Non-goal: the `pending/` Christmas buche record. It is not in the catalogue.
 - Non-goal: measuring OKR-3 (repeat use); the exercise does not do it.
-- Stack, UI and storage approach are left to design and architecture.
+- Stack, build approach (native or cross-platform), storage and which mobile platforms (iOS, Android) are left to design and architecture. Code goes in `mobile-app/`.
 
 ## References
 
@@ -97,6 +97,7 @@ The targets are proposed product validation targets for a fictional case, not cu
 
 ## Notes
 
+- Decision: 2026-12-29 — the planner is a mobile app (PO call). Platform (iOS, Android or both) is not decided yet. Sally designs for a phone screen.
 - Decision: 2026-12-29 — one standalone epic with two stories; story 2 stays thin until story 1 is verified.
 - Open question: can a planned meal move to a different week, or only within the open week? Owner: Sofia. Settle before refining S2.
 - Open question: KR3 (OKR-3) has no owning story. Owner: Sofia. Parked: it needs a two-week pilot outside the exercise.
