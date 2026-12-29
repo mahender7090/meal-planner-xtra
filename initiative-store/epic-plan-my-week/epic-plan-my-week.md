@@ -12,6 +12,9 @@ sources:
   - initiative-store/exercise/05-customer-journey.md
 companions:
   - initiative-store/epic-plan-my-week/business-rule-decisions.md
+  - initiative-store/epic-plan-my-week/ux-epic-meal-planner/ux-epic-meal-planner.md
+  - initiative-store/epic-plan-my-week/ux-epic-meal-planner/EXPERIENCE.md
+  - initiative-store/epic-plan-my-week/ux-epic-meal-planner/DESIGN.md
 after: []
 refined: true
 risk: medium
@@ -89,20 +92,26 @@ The targets are proposed product validation targets for a fictional case, not cu
 - Non-goal: recipe authoring, generated plans, recommendations, allergy or nutrition advice, real login, household sharing, shopping lists, checkout, live recipe services, production deployment.
 - Non-goal: the `pending/` Christmas buche record. It is not in the catalogue.
 - Non-goal: measuring OKR-3 (repeat use); the exercise does not do it.
-- Stack, build approach (native or cross-platform), storage and which mobile platforms (iOS, Android) are left to design and architecture. Code goes in `mobile-app/`.
+- Stack and storage are set in the architecture spine (Expo React Native, TypeScript, AsyncStorage). Code goes in `mobile-app/`.
 
 ## References
 
 - source — initiative-store/exercise/02-scope-and-requirements.md, requirements R1 to R5 and working assumptions
 - source — initiative-store/exercise/04-business-rules.md, BR1 to BR6
 - companion — initiative-store/epic-plan-my-week/business-rule-decisions.md
+- design — initiative-store/epic-plan-my-week/ux-epic-meal-planner/ux-epic-meal-planner.md (UX summary and open questions)
+- design — initiative-store/epic-plan-my-week/ux-epic-meal-planner/EXPERIENCE.md (screens, states, flows, messages; maps REQ-01 to REQ-17)
+- design — initiative-store/epic-plan-my-week/ux-epic-meal-planner/DESIGN.md (Xtra tokens, components, motion)
+- design — initiative-store/epic-plan-my-week/ux-epic-meal-planner/mockups/meal-planner-xtra.html (clickable prototype)
 - data — initiative-store/exercise/data/README.md
 
 ## Notes
 
-- Decision: 2026-12-29 — the planner is a mobile app (PO call). Platform (iOS, Android or both) is not decided yet. Sally designs for a phone screen.
-- Decision: 2026-12-29 — one standalone epic with two stories; story 2 stays thin until story 1 is verified.
-- Open question: can a planned meal move to a different week, or only within the open week? Owner: Sofia. Settle before refining S2.
+- Decision: 2026-12-29 — the planner is a native mobile app built with React Native and Expo (PO call, matches the UX design and the architecture). iOS simulator first, Android a stretch (architecture AD-1). No web or PWA version.
+- Decision: 2026-12-29 — one standalone epic with two stories. Mary suggests splitting story 1 in two (see review-story-1-sizing); the PO has not decided.
+- Decision: 2026-12-29 — a planned meal can move to a different week, not only within the open week (UX team proposal, accepted by the PO). REQ-15 and REQ-17 apply to any date.
 - Open question: KR3 (OKR-3) has no owning story. Owner: Sofia. Parked: it needs a two-week pilot outside the exercise.
 - Assumption: a locked-down work laptop may block installs, so design and architecture prefer a solution needing none (brief, working assumptions).
-- Assumption: no UX or architecture design exists yet. Offer Sally (UX) and Winston (architecture) in fresh chats before story 1 is built.
+- Design: UX design exists for both stories (Sally, 2026-12-29) and an architecture spine exists (Rajneesh). Builders follow `EXPERIENCE.md`, `DESIGN.md` and `arch-spine-meal-planner.md`.
+- Decision: 2026-12-29 — recipe photos are included in the design (UX team proposal, accepted by the PO). The catalogue has no image field; where the photo files come from and whether Xtra may use them are open. REQ-03 and REQ-14 do not mention photos; the build shows the photo-fallback tile where no photo is available. Open question: photo source and rights. Owner: Sofia and Rajneesh.
+- Decision: 2026-12-29 — removing a meal asks for confirmation and then offers Undo for 5 seconds (UX team proposal, accepted by the PO). Written as REQ-18 and REQ-19.

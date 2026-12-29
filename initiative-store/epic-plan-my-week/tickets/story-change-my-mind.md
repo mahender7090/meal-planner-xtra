@@ -9,6 +9,10 @@ okrs: []
 invariants: [INV-1, INV-2, INV-3, INV-4, INV-5, INV-6]
 context:
   - initiative-store/epic-plan-my-week/business-rule-decisions.md
+  - initiative-store/arch-spine-meal-planner/arch-spine-meal-planner.md
+  - initiative-store/epic-plan-my-week/ux-epic-meal-planner/EXPERIENCE.md
+  - initiative-store/epic-plan-my-week/ux-epic-meal-planner/DESIGN.md
+  - initiative-store/epic-plan-my-week/ux-epic-meal-planner/mockups/meal-planner-xtra.html
 after: [1]
 refined: true
 hitl: false
@@ -61,4 +65,4 @@ Verify: Plan two meals, move one to another week, remove the other, undo the rem
 
 - Decision: 2026-12-29 — move to any week; Undo is 5 seconds (made by the assistant for the PO, to confirm).
 - Decision: 2026-12-29 — REQ-19 and REQ-20 come from Mary's gap list and are in the epic (made by the assistant for the PO, to confirm).
-- Assumption: no UX design is linked yet. Link `ux-epic-meal-planner/EXPERIENCE.md` and `DESIGN.md` after the branches are combined.
+- Design: build the move and remove screens, states and messages as in `EXPERIENCE.md` and `DESIGN.md`.

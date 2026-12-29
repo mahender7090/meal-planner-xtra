@@ -1,27 +1,25 @@
-# PO decisions and merge hand-off, 2026-12-29
+# PO decisions, 2026-12-29
 
-Made by the assistant for Sofia (Product Owner) after she asked it to take the best action on her behalf. Sofia can reverse any of them.
+Made by the assistant for Sofia (Product Owner) on her instruction to accept the team's changes. Sofia can reverse any of them.
 
-## Decisions
-
-| # | Question | Decision | Reason |
+| # | Question | Decision | Source |
 | --- | --- | --- | --- |
-| 1 | Move across weeks | Yes, to any week | The UX design already assumes it. Dates are plain calendar dates, so it costs little. |
-| 2 | Recipe photos | Out. Text only. | The brief says the catalogue has no images. The photo source and Xtra's right to use photos are unknown. |
-| 3 | REQ-18 confirm removal and Undo | Accepted, Undo for 5 seconds | Removal is easy to do by accident. The UX team already designed it. |
-| 4 | OKR-3 repeat planning | Out of the exercise, unowned | The exercise cannot measure a two-week pilot. |
-| 5 | Mary's gaps | Added as REQ-19 (Undo restores) and REQ-20 (failed move or remove) | They close two failure paths with no requirement. |
-| 6 | Platform | Mobile app, iOS first, Android a stretch | Rajneesh's architecture, AD-1. |
+| 1 | Move across weeks | Yes, to any week | UX proposal, accepted |
+| 2 | Recipe photos | In. The photo-fallback tile is the minimum. Photo files and Xtra's right to use them are open. | UX proposal, accepted |
+| 3 | Confirm removal and Undo | Accepted: REQ-18 (confirm, then Undo for 5 seconds), REQ-19 (Undo restores) | UX proposal and Mary's PRD |
+| 4 | Failed move or remove | REQ-20, from Mary's gap list | Mary's PRD |
+| 5 | After Save | Return to the week and show the new meal | Brief, customer journey |
+| 6 | Platform | Native mobile app, Expo React Native. iOS simulator first, Android a stretch. | Architecture AD-1, UX design |
+| 7 | OKR-3 repeat planning | Out of the exercise, unowned | Brief |
 
-## What this changes after the branches are combined
+## Merge state
 
-- **Story 1:** remove the photo decision and the photo-fallback tile that Sally and Mary added. Keep "Out: images (the catalogue has none)". Keep the mobile app wording and the approved (refined) mark.
-- **Plan (tickets.toml):** story 2 covers REQ-15 to REQ-20. Add the UX `context` paths to both stories.
-- **Story 2 (`story-change-my-mind.md`):** link the UX design in `context` and References.
-- **Epic notes:** replace the "can move to a different week" open question with a Decision, and replace the photos decision with "photos out". Add "iOS first, Android a stretch".
-- **Sally:** remove recipe photos and the photo-fallback tile from the design and prototype.
-- **Mary:** her PRD's REQ-18 is accepted. Its "Changes to the parent" and open question list can be closed, and the PRD should say photos are out.
+The team's changes are now in these local files: the epic, story 1, the plan, and the new PRD and UX design folders. Where the team and Sofia's versions differed, the team's version was kept, except for the old "browser" wording, which is replaced by "mobile app".
 
-## For the facilitator
+Git still sees the branches as unmerged, so the facilitator must combine them. Sofia's files already hold the combined result, so this should be a quick step.
 
-Sofia's branch cannot combine automatically with Mary's and Sally's. Two files conflict: `tickets/story-plan-a-meal-and-find-it-again.md` and `tickets/tickets.toml`. Please combine them using the section above. Sofia's branch as shared also holds three commits from Amelia that Sofia did not expect.
+## Open for Sofia
+
+- Mary suggests splitting story 1 into two (see `review-story-1-sizing`). Not decided.
+- Mary's design assumptions A1 to A20 need confirming.
+- Photo source and rights.
