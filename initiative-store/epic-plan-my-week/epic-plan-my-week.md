@@ -51,7 +51,7 @@ The targets are proposed product validation targets for a fictional case, not cu
 - **REQ-01 — See the week (R1):** WHEN the customer opens the planner, the planner shall show the seven days of the week that contains today, with the meals planned on each day.
 - **REQ-02 — Step between weeks (R1):** WHEN the customer chooses previous week or next week, the planner shall show that adjacent week.
 - **REQ-03 — Browse recipes (R2):** WHEN the customer opens the recipe list, the planner shall list every recipe in `recipes/*.recipe.jsonld` by name and no other record.
-- **REQ-04 — Schedule a meal (R2, BR4):** WHEN the customer saves a chosen recipe on a chosen day of the open week, the planner shall store a planned meal with its own identity, that date and that recipe's `@id`.
+- **REQ-04 (OKR-1) — Schedule a meal (R2, BR4):** WHEN the customer saves a chosen recipe on a chosen day of the open week, the planner shall store a planned meal with its own identity, that date and that recipe's `@id`.
 - **REQ-05 — Date outside the week (BR1):** IF the chosen date is outside the open week, THEN the planner shall not save the meal and shall tell the customer why.
 - **REQ-06 — Recipe not in catalogue (BR2):** IF the chosen recipe is not in the catalogue, THEN the planner shall not save the meal and shall tell the customer why.
 - **REQ-07 — Empty days (BR3):** WHILE a day has no planned meal, the planner shall show that day as empty and valid.
@@ -59,7 +59,7 @@ The targets are proposed product validation targets for a fictional case, not cu
 - **REQ-09 — No same recipe twice a day:** IF the chosen recipe is already planned on the chosen date, THEN the planner shall not save a second meal and shall tell the customer why.
 - **REQ-10 — Same recipe on other days (BR4):** WHEN the customer plans a recipe on a date where it is not yet planned, the planner shall save it even if the recipe is planned on other dates.
 - **REQ-11 — Save once:** WHEN the customer presses Save, the planner shall disable Save so that a second press does not submit again.
-- **REQ-12 — Return later (R3, BR5):** WHEN the customer reopens a week after fully quitting and restarting the browser or app, the planner shall show every saved meal on its saved date.
+- **REQ-12 (OKR-2) — Return later (R3, BR5):** WHEN the customer reopens a week after fully quitting and restarting the browser or app, the planner shall show every saved meal on its saved date.
 - **REQ-13 — Failed save (BR5):** IF saving fails, THEN the planner shall not show the meal as saved.
 - **REQ-14 — Recipe details (R5):** WHEN the customer opens a planned meal, the planner shall show the recipe's name, category, yield, ingredients and preparation steps from the catalogue.
 - **REQ-15 — Move a meal (R4, BR6):** WHEN the customer moves a planned meal to another date, the planner shall change that meal's date only.
