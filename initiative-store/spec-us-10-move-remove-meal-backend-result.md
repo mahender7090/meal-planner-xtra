@@ -53,6 +53,6 @@ The changes stay after a restart of the backend (live, analyst example 12.4).
 - **Not done:** the extra Copilot review. The monthly quota was used up earlier on 2026-12-29.
 - **Choice:** a remove in a week that does not exist, for example 2027-W53, gives status 400, the same as the other calls.
 
-## Still to do
+## Test scripts
 
-The test cases AC-MP-19 to AC-MP-21 need a test script, in the workbook and in the ticket.
+The test cases TC-MP-19 to TC-MP-21 have a test script, in the workbook and in the ticket.
