@@ -3,7 +3,7 @@
 **From:** Suresh (Product Owner, team Santa), with Sofia
 **To:** John (`bmad-agent-pm`), in a fresh chat, with Rik (PM, PRD author)
 **Status:** DRAFT. Fill every `Answer:` line, delete what you settle yourself, then hand over.
-**Date:** 2026-12-29
+**Date:** 2026-12-29 (PO review of PRD v1.5.0 added the same day: questions 16 to 21, review verdict below)
 
 ## What John should do
 Settle the questions below, then complete the PRD so the Product Owner can slice it into epics. Product and UX answers are not mine to invent.
@@ -11,11 +11,20 @@ Settle the questions below, then complete the PRD so the Product Owner can slice
 - PRD: [prd-collaborative-meal-planner.md](prd-collaborative-meal-planner/prd-collaborative-meal-planner.md) (v1.5.0, draft)
 - Read with it: the exercise files in `initiative-store/exercise/`: `01` business case, `02` scope, `03` information model, `04` business rules, `05` customer journey. The PRD cites only `01` and `02`.
 
+## PO review verdict (PRD v1.5.0)
+The PRD is a sound base for E01 to E04 and reads well. It is **not yet ready to slice**: it drops the exercise's baseline requirements and rules, covers only one of the brief's three key results, and leaves four product decisions open that block E02 (sharing and voting) and E04 (basket). Specifically:
+- The scope deviation from the brief (sharing, voting, list, basket) is flagged clearly. Good. It still needs the facilitator's yes (section E).
+- INV-1 to INV-6 are clean EARS rules. INV-2 and INV-3 lean on facts not yet decided (identity without login, the one-hour window): questions 4, 5 and 10.
+- OKR-1 to OKR-3 are marked as unconfirmed proposals and are measured "in production", which this exercise cannot do: question 17.
+- E01 says nothing about week view, week stepping, persistence or recipe details, so the brief's first slice is not yet traceable to any epic: questions 1 and 16.
+- Nothing in the PRD contradicts the exercise files directly, but "plan" (a few days or a week) differs from the brief's information model (one plan per calendar week): question 18.
+
 ## Done when
 - [ ] OKRs, Scope and non-goals, Shared nouns, Capabilities Matrix and Epic map are filled in.
 - [ ] Capabilities, invariants and OKRs carry IDs (`CAP-N`, `INV-N`, `OKR-N`).
 - [ ] Invariants are written as EARS rules.
 - [ ] Sources list covers `03`, `04` and `05`.
+- [ ] The brief's key results KR1 to KR3 and its working assumptions are carried into the PRD or explicitly set aside (questions 3, 16, 17, 19).
 - [ ] The questions below are answered or recorded as deferred with an owner and date.
 
 ## A. Missing from the PRD (add, no decision needed unless noted)
@@ -54,7 +63,21 @@ Settle the questions below, then complete the PRD so the Product Owner can slice
 15. **Collect and Go basket (E04).** It is not in the exercise files, and checkout is out of scope. Is E04 in this exercise, a stub, or deferred?
     - Answer:
 
-## D. Not for John (route separately)
+## D. Added by the PO review
+16. **Brief's working assumptions.** `02` settles: "today" is the device clock in Europe/Brussels; a week is an ISO year-week, Monday to Sunday (1 to 3 January 2027 are week 2026-W53); the week view needs previous and next stepping; screen text is English and recipe content stays Dutch; a restart means closing and reopening the browser (not a private window); no installs on a locked-down laptop. None is in the PRD. Adopt them, or say which do not apply to the sharing and shopping-list parts.
+    - Answer:
+17. **How the key results are tested in this exercise.** OKR-1 to OKR-3 are measured "in production", but the exercise has one simulated customer and no production. The brief asks the team to explain how it would test the hypothesis with customers. What is the exercise-level check for each OKR, and what is only a post-launch measure? Also confirm that KR2 (find a plan again) and KR3 (repeat use) stay as OKRs or counter-metrics beside CM-1.
+    - Answer:
+18. **What is a plan?** The PRD says a plan covers "a few days or a week". The brief's information model says a meal plan is one customer's plan for one calendar week. Is a plan always one ISO week? What if a few days cross a week boundary? What does the share link share: one week or several?
+    - Answer:
+19. **Voters in the information model.** The brief's model has one simulated customer and no voter. Where does a vote live in the data (own record, tied to plan, day, recipe and a voter name or device), and does a vote refer to a recipe by `@id` like a planned meal? Confirm so BR2 and BR4 (same recipe on different dates, each its own identity) still hold when a meal is proposed or chosen.
+    - Answer:
+20. **Owner of the basket question.** The PRD gives open question 3 (OQ-3, how the list reaches the existing basket) to the Architect, but question 15 asks John whether E04 is in this exercise at all. Settle scope first (John), then the how (Winston). Confirm that order.
+    - Answer:
+21. **Language of the shopping list.** Recipe content is Dutch and screen text is English. Is the shopping list English labels over Dutch ingredient names, and is the mock product catalogue Dutch or English?
+    - Answer:
+
+## E. Not for John (route separately)
 - **Winston (architect), fresh chat:** a shared link with voting from other devices needs something shared between devices. The brief assumes one customer, local storage and a locked-down laptop with no installs. Decide whether sharing is real or simulated before the share-and-vote epic is written. Also the vote clock, if it must be the same for everyone.
   - Answer:
 - **Facilitator:** confirm the scope deviation (sharing, voting, shopping list and basket are listed as out of scope or absent in the brief).
