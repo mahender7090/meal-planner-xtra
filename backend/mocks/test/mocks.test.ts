@@ -11,6 +11,14 @@ test("the recipe catalogue has the 11 recipes and not the pending Christmas buch
   expect(names.filter((name) => /b[uû]che/i.test(name))).toEqual([]);
 });
 
+test("the recipe catalogue returns one complete recipe by its @id, or status 404", async () => {
+  const recipes = readRecipes(EXERCISE_RECIPES_FOLDER);
+  const app = buildMocks(recipes);
+  const known = await app.inject(`/recipes/${encodeURIComponent(recipes[0]!["@id"])}`);
+  expect(known.json()).toEqual(recipes[0]);
+  expect((await app.inject("/recipes/unknown")).statusCode).toBe(404);
+});
+
 test("the identity mock returns one simulated planner", async () => {
   const response = await buildMocks([]).inject("/identity/me");
   expect(response.json()).toEqual({ id: "planner-1", name: "Planner" });

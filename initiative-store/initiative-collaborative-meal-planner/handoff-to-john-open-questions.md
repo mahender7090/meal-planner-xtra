@@ -89,7 +89,7 @@ The PRD is a sound base for E01 to E04 and reads well. It is **not yet ready to 
 - **SD-Q4. The same recipe twice on one day, and pressing Save twice** (exercise file 04, questions 2 and 3).
   - Answer: Decision: the same recipe may be planned twice on one day (INV-23, Rik's PRD). The PO adds that it is allowed in different meal slots (for example breakfast and lunch) but only once per meal slot. The slot part is not in the PRD yet and is raised with Rik as Q22. A second identical save creates no second entry. (Suresh, Product Owner, 2026-12-29)
 - **SD-Q13. Are the insights context, events and dashboard wanted at all?** They have no requirement in the PRD and no PO story.
-  - Answer: Open: directed to Rik (PM) only. Not yet in the PRD. (Suresh, Product Owner, 2026-12-29)
+  - Answer: Decision: no. The insights dashboard, events and context are dropped for this exercise and listed under "Never" in the PRD. OKRs are checked by the exercise checks, not a dashboard. Already answered in pm-answers-to-architect-questions.md (Q13). (Rik, PM, 2026-12-29)
 - **SD-Q18. Pack size and unit in the mock catalogue, and what is shown for an item with no matching product.**
   - Answer: Decision: go with the architect's default (D13). Each mock product carries a pack size and unit; the basket quantity is the number of packs, rounded up; an item whose unit does not match the pack unit stays on the list unmatched. An item with no matching product stays on the list marked "no product found", is not sent to the basket, and the user is told (INV-26, INV-27, Rik's PRD). (Suresh, Product Owner, 2026-12-29)
 - The architect's other open questions (SD-Q7, SD-Q9, SD-Q10, SD-Q14 to SD-Q17, SD-Q19) are listed on the Open questions tab of the traceability workbook.

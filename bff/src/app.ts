@@ -8,11 +8,13 @@ import {
   ServiceUnavailableError,
   type CallOptions,
   type CatalogueEntry,
+  type CatalogueRecipe,
   type PlannedMeal,
   type RecipeSummary,
   type ServiceAnswer,
   type WeekView,
 } from "@meal-planner/shared";
+import { toRecipeDetails } from "./recipe-details.ts";
 import { toWeekView } from "./week-view.ts";
 
 /** The addresses of the services behind the BFF. A real service replaces a mock by a change of address. */
@@ -80,7 +82,9 @@ export function buildBff(settings: BffSettings, logger = false): FastifyInstance
     }
     if (error instanceof ServiceUnavailableError) {
       request.log.error(error);
-      return reply.code(503).send({ message: "The meal planner is not available now. Try again later." });
+      // The recipe calls use only the catalogue. The week view still works when the catalogue is down.
+      const missing = request.url.startsWith("/api/recipes") ? "The recipes are" : "The meal planner is";
+      return reply.code(503).send({ message: `${missing} not available now. Try again later.` });
     }
     return reply.send(error);
   });
@@ -104,16 +108,29 @@ export function buildBff(settings: BffSettings, logger = false): FastifyInstance
     return recipes.map((recipe) => ({ id: recipe["@id"], name: recipe.name, category: recipe.recipeCategory }));
   });
 
+  app.get<{ Params: { recipeId: string } }>("/api/recipes/:recipeId", async (request, reply) => {
+    const options = { correlationId: request.id, timeoutMs: settings.timeoutMs };
+    const url = `${settings.recipesUrl}/recipes/${encodeURIComponent(request.params.recipeId)}`;
+    const answer = await callService("GET", url, options);
+    if (answer.status === 404) {
+      return reply.code(404).send({ message: "This recipe is not in the catalogue." });
+    }
+    if (answer.status !== 200) {
+      throw new ServiceUnavailableError(url, new Error(`Status ${answer.status}`));
+    }
+    return toRecipeDetails(answer.body as CatalogueRecipe);
+  });
+
   app.put<{ Params: { week: string; mealId: string } }>("/api/weeks/:week/meals/:mealId", async (request, reply) => {
     const { week, mealId } = request.params;
     const options = { correlationId: request.id, timeoutMs: settings.timeoutMs };
     const planner = await plannerAddress(settings, options);
-    // Only these two fields go to the planning service, so the client cannot set a planner or a state.
-    const { date, recipeId } = (request.body ?? {}) as { date?: unknown; recipeId?: unknown };
+    // Only these three fields go to the planning service, so the client cannot set a planner or a state.
+    const { date, slot, recipeId } = (request.body ?? {}) as { date?: unknown; slot?: unknown; recipeId?: unknown };
     let answer: ServiceAnswer;
     try {
       const url = `${planner}/weeks/${encodeURIComponent(week)}/meals/${encodeURIComponent(mealId)}`;
-      answer = await callService("PUT", url, options, { date, recipeId });
+      answer = await callService("PUT", url, options, { date, slot, recipeId });
     } catch (error) {
       request.log.error(error);
       return reply.code(503).send({

@@ -1,0 +1,3 @@
+/* Wide tables are common in the PRD and the examples. */
+.markdown table { display: table; width: 100%; }
+.markdown table th, .markdown table td { vertical-align: top; }

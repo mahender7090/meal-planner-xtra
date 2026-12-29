@@ -25,7 +25,7 @@ afterEach(async () => {
 });
 
 /**
- * Adds a meal in the same way as the user app.
+ * Adds a meal in the same way as the user app. The slot is dinner, unless the content has another slot.
  *
  * @param content The content of the request.
  * @param mealId The id of the meal. The default is a new id.
@@ -33,7 +33,11 @@ afterEach(async () => {
  * @returns The status and the content of the answer.
  */
 async function addMeal(content: object, mealId: string = randomUUID(), week = "2027-W01"): Promise<Answer> {
-  const response = await app.bff.inject({ method: "PUT", url: `/api/weeks/${week}/meals/${mealId}`, payload: content });
+  const response = await app.bff.inject({
+    method: "PUT",
+    url: `/api/weeks/${week}/meals/${mealId}`,
+    payload: { slot: "dinner", ...content },
+  });
   return { status: response.statusCode, body: response.json() };
 }
 
@@ -41,11 +45,13 @@ async function addMeal(content: object, mealId: string = randomUUID(), week = "2
  * Reads the meals that the week view shows.
  *
  * @param week The week to read. The default is the demo week.
- * @returns For each meal its date and its recipe name, for example "2027-01-05 Rudolfjes".
+ * @returns For each meal its date, slot and recipe name, for example "2027-01-05 dinner Rudolfjes".
  */
 async function mealsInWeek(week = "2027-W01"): Promise<string[]> {
   const view = (await app.bff.inject(`/api/weeks/${week}`)).json<WeekView>();
-  return view.days.flatMap((day) => day.meals.map((meal) => `${day.date} ${meal.recipeName}`));
+  return view.days.flatMap((day) =>
+    day.slots.flatMap(({ slot, meals }) => meals.map((meal) => `${day.date} ${slot} ${meal.recipeName}`)),
+  );
 }
 
 test("the recipe list has the 11 recipes with their name and category", async () => {
@@ -62,11 +68,11 @@ test("the recipe list gives status 503 when the catalogue is down", async () => 
   expect(response.json<{ message: string }>().message).toMatch(/not available/);
 });
 
-test("an added meal is chosen and shows on its date in the week view", async () => {
+test("an added meal is chosen and shows on its date and in its slot in the week view", async () => {
   const mealId = randomUUID();
   const answer = await addMeal({ date: TUESDAY, recipeId: RISOTTO }, mealId);
-  expect(answer).toEqual({ status: 200, body: { id: mealId, date: TUESDAY, recipeId: RISOTTO, state: "chosen" } });
-  expect(await mealsInWeek()).toEqual(["2027-01-05 Pompoenrisotto met pecorino"]);
+  expect(answer).toEqual({ status: 200, body: { id: mealId, date: TUESDAY, slot: "dinner", recipeId: RISOTTO, state: "chosen" } });
+  expect(await mealsInWeek()).toEqual(["2027-01-05 dinner Pompoenrisotto met pecorino"]);
 });
 
 test.each([
@@ -75,7 +81,7 @@ test.each([
   ["2027-01-01", "2026-W53", "New Year's Day in the last week of 2026"],
 ])("a meal on %s is saved in week %s: %s", async (date: string, week: string) => {
   expect((await addMeal({ date, recipeId: STOOFPOT }, randomUUID(), week)).status).toBe(200);
-  expect(await mealsInWeek(week)).toEqual([`${date} Hindestoofpot met vijgen en chocolade`]);
+  expect(await mealsInWeek(week)).toEqual([`${date} dinner Hindestoofpot met vijgen en chocolade`]);
 });
 
 test("a second save of the same meal keeps one meal", async () => {
@@ -100,15 +106,56 @@ test("a second save succeeds when the catalogue is down, because the meal is alr
   expect((await addMeal({ date: TUESDAY, recipeId: RISOTTO }, mealId)).status).toBe(200);
 });
 
-test("the same recipe twice on one day gives two separate meals", async () => {
-  const first = await addMeal({ date: TUESDAY, recipeId: RISOTTO });
-  const second = await addMeal({ date: TUESDAY, recipeId: RISOTTO });
-  expect(second.body.id).not.toBe(first.body.id);
-  expect(await mealsInWeek()).toEqual(["2027-01-05 Pompoenrisotto met pecorino", "2027-01-05 Pompoenrisotto met pecorino"]);
+test("the same recipe in two slots of one day gives two separate meals", async () => {
+  const breakfast = await addMeal({ date: TUESDAY, slot: "breakfast", recipeId: RISOTTO });
+  const lunch = await addMeal({ date: TUESDAY, slot: "lunch", recipeId: RISOTTO });
+  expect(lunch.body.id).not.toBe(breakfast.body.id);
+  expect(await mealsInWeek()).toEqual([
+    "2027-01-05 breakfast Pompoenrisotto met pecorino",
+    "2027-01-05 lunch Pompoenrisotto met pecorino",
+  ]);
+});
+
+test("the same recipe on Tuesday and Thursday gives two separate meals", async () => {
+  const tuesday = await addMeal({ date: TUESDAY, recipeId: RISOTTO });
+  const thursday = await addMeal({ date: "2027-01-07", recipeId: RISOTTO });
+  expect(thursday.body.id).not.toBe(tuesday.body.id);
+  expect(await mealsInWeek()).toEqual([
+    "2027-01-05 dinner Pompoenrisotto met pecorino",
+    "2027-01-07 dinner Pompoenrisotto met pecorino",
+  ]);
+});
+
+test("the same recipe twice in one slot is refused and one meal stays", async () => {
+  await addMeal({ date: TUESDAY, recipeId: RISOTTO });
+  const answer = await addMeal({ date: TUESDAY, recipeId: RISOTTO });
+  expect(answer.status).toBe(409);
+  expect(answer.body.message).toMatch(/already planned for dinner on 2027-01-05.*not saved/);
+  expect(await mealsInWeek()).toEqual(["2027-01-05 dinner Pompoenrisotto met pecorino"]);
+});
+
+test("the same recipe added twice to one slot at the same moment gives one meal", async () => {
+  const answers = await Promise.all([1, 2].map(() => addMeal({ date: TUESDAY, recipeId: RISOTTO })));
+  expect(answers.map((answer) => answer.status).sort()).toEqual([200, 409]);
+  expect(await mealsInWeek()).toHaveLength(1);
+});
+
+test("one dinner can hold a starter, a main and a dessert", async () => {
+  const camembert = "urn:xtra:mealplanner:fixture:libelle-lekker-90338";
+  const cake = "urn:xtra:mealplanner:fixture:libelle-lekker-14473";
+  for (const recipeId of [camembert, RISOTTO, cake]) {
+    expect((await addMeal({ date: TUESDAY, recipeId })).status).toBe(200);
+  }
+  expect(await mealsInWeek()).toEqual([
+    "2027-01-05 dinner Camembertkroketjes",
+    "2027-01-05 dinner Pompoenrisotto met pecorino",
+    "2027-01-05 dinner Marmercake met chocoladeglazuur",
+  ]);
 });
 
 test.each([
   ["another date", { date: "2027-01-06", recipeId: RISOTTO }],
+  ["another slot", { date: TUESDAY, slot: "lunch", recipeId: RISOTTO }],
   ["another recipe", { date: TUESDAY, recipeId: STOOFPOT }],
 ])("a meal id that is in use is refused for %s", async (_reason: string, content: object) => {
   const mealId = randomUUID();
@@ -116,7 +163,7 @@ test.each([
   const answer = await addMeal(content, mealId);
   expect(answer.status).toBe(409);
   expect(answer.body.message).toMatch(/not saved/);
-  expect(await mealsInWeek()).toEqual(["2027-01-05 Pompoenrisotto met pecorino"]);
+  expect(await mealsInWeek()).toEqual(["2027-01-05 dinner Pompoenrisotto met pecorino"]);
 });
 
 test("the client cannot set the planner or the state", async () => {
@@ -141,6 +188,10 @@ test.each([
   ["a date in a list", { date: [TUESDAY], recipeId: STOOFPOT }, /Choose a date/],
   ["no date", { recipeId: STOOFPOT }, /Choose a date/],
   ["no recipe", { date: TUESDAY }, /Choose a recipe/],
+  ["no slot", { date: TUESDAY, slot: undefined, recipeId: STOOFPOT }, /breakfast, lunch or dinner/],
+  ["an unknown slot", { date: TUESDAY, slot: "brunch", recipeId: STOOFPOT }, /breakfast, lunch or dinner/],
+  ["a slot in capitals", { date: TUESDAY, slot: "Dinner", recipeId: STOOFPOT }, /breakfast, lunch or dinner/],
+  ["a slot in a list", { date: TUESDAY, slot: ["dinner"], recipeId: STOOFPOT }, /breakfast, lunch or dinner/],
   ["no content", {}, /Choose a recipe/],
 ])("%s is refused with a clear message and the plan stays the same", async (_case: string, content: object, reason: RegExp) => {
   await addMeal({ date: TUESDAY, recipeId: RISOTTO });
@@ -148,7 +199,7 @@ test.each([
   expect(answer.status).toBe(400);
   expect(answer.body.message).toMatch(reason);
   expect(answer.body.message).toMatch(/not saved/);
-  expect(await mealsInWeek()).toEqual(["2027-01-05 Pompoenrisotto met pecorino"]);
+  expect(await mealsInWeek()).toEqual(["2027-01-05 dinner Pompoenrisotto met pecorino"]);
 });
 
 test("a week or a meal id with a wrong form is refused", async () => {
@@ -175,7 +226,7 @@ test("the user is told that the meal is not saved when the database is locked, a
   const answer = await addMeal({ date: "2027-01-06", recipeId: STOOFPOT }, mealId);
   expect(answer.status).toBe(500);
   expect(answer.body.message).toMatch(/not saved/);
-  expect(await mealsInWeek()).toEqual(["2027-01-05 Pompoenrisotto met pecorino"]);
+  expect(await mealsInWeek()).toEqual(["2027-01-05 dinner Pompoenrisotto met pecorino"]);
 
   other.exec("ROLLBACK");
   other.close();
