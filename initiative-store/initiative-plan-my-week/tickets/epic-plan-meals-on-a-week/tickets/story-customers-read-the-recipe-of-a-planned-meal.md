@@ -8,6 +8,10 @@ covers: [E01-REQ-13, E01-REQ-14, E01-REQ-15]
 okrs: [OKR-1, OKR-2]
 invariants: [INV-7]
 context:
+  - initiative-store/initiative-plan-my-week/tickets/epic-plan-meals-on-a-week/ux-epic-plan-meals-on-a-week/EXPERIENCE.md
+  - initiative-store/initiative-plan-my-week/tickets/epic-plan-meals-on-a-week/ux-epic-plan-meals-on-a-week/DESIGN.md
+  - initiative-store/initiative-plan-my-week/tickets/epic-plan-meals-on-a-week/arch-epic-plan-meals-on-a-week/arch-epic-plan-meals-on-a-week.md
+  - initiative-store/initiative-plan-my-week/tickets/epic-plan-meals-on-a-week/arch-epic-plan-meals-on-a-week/contract.yaml
   - initiative-store/exercise/data/README.md
   - initiative-store/exercise/03-information-model.md
   - initiative-store/exercise/02-scope-and-requirements.md
@@ -61,6 +65,8 @@ Verify: With the week of 4 January 2027 planned as in story 1, open the Tuesday 
 ## References
 
 - parent — initiative-store/initiative-plan-my-week/tickets/epic-plan-meals-on-a-week/epic-plan-meals-on-a-week.md, section Requirements
+- design — initiative-store/initiative-plan-my-week/tickets/epic-plan-meals-on-a-week/ux-epic-plan-meals-on-a-week/EXPERIENCE.md#state-patterns (Recipe not found), initiative-store/initiative-plan-my-week/tickets/epic-plan-meals-on-a-week/ux-epic-plan-meals-on-a-week/DESIGN.md
+- architecture — initiative-store/initiative-plan-my-week/tickets/epic-plan-meals-on-a-week/arch-epic-plan-meals-on-a-week/arch-epic-plan-meals-on-a-week.md, initiative-store/initiative-plan-my-week/tickets/epic-plan-meals-on-a-week/arch-epic-plan-meals-on-a-week/contract.yaml
 - source — initiative-store/exercise/02-scope-and-requirements.md, About R5
 - source — initiative-store/exercise/03-information-model.md, Storing is not showing
 - source — initiative-store/exercise/data/recipes/pompoenrisotto-met-pecorino.recipe.jsonld
@@ -68,5 +74,4 @@ Verify: With the week of 4 January 2027 planned as in story 1, open the Tuesday 
 ## Notes
 
 - Decision: 2026-12-29 — E01-REQ-15 (recipe not found) stays. It is not in the brief; the user added it.
-- Open question: Wording and layout of the recipe details screen and the not-found message. Owner: Sally (UX-1).
-- Assumption: No UX design exists yet. The builder will guess layout and states unless Sally supplies them.
+- Decision: 2026-12-29 — the recipe details screen and the not-found message are as in `EXPERIENCE.md` (Recipe details, State Patterns), accepted by the user (UX-1).

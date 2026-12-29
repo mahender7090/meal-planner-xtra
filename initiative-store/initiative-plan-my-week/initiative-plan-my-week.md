@@ -94,5 +94,7 @@ One simulated Xtra customer decides what to cook on several days of a week and f
 - Assumption: Today is the device clock read in Europe/Brussels, and the planner opens on the week containing today. Weeks are ISO year-week, Monday to Sunday: 1 to 3 January 2027 belong to 2026-W53.
 - Assumption: R1 includes stepping to the previous or next week, so the demo week of 4 January 2027 is reachable and never hard-coded.
 - Assumption: A restart means fully quitting and reopening the browser or app at the same address in a normal window; private windows do not count. Screen text is English, recipe content stays Dutch, and the solution needs no installs beyond what the work laptop has.
-- Open question: What wording and placement do the already-planned message and the save-failure message get? Owner: Sally (UX) or the team.
-- Open question: Which of the brief's analyst questions does the first story need? PO lean: multiple meals per day and the duplicate rule are needed in story 1; double-Save rides in the same story. Owner: the user.
+- Decision: 2026-12-29 — UX-1 to UX-5 settled by the user: message wording as proposed, day first then recipe, a plan-could-not-be-loaded state (E01-REQ-16), confirm once before removing (E02-REQ-09, E02-REQ-10), and move reusing the day buttons with week arrows.
+- Decision: 2026-12-29 — story 1 includes several meals per day, the duplicate rule and message, the same recipe on different dates, and invalid or failed saves (PO-2).
+- Decision: 2026-12-29 — Winston settled UI and storage (ARCH-1, ARCH-2); see `arch-spine-plan-my-week/`.
+- Open question: Real brand colours for Xtra (UX-6). Owner: facilitator or Xtra; before a demo.
