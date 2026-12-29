@@ -1,6 +1,8 @@
 # UX SOLUTIONS: week view, add a meal, recipe details (E01)
 
-What we decided for the user, and why. Read with [EXPERIENCE.md](EXPERIENCE.md) (screen and state contract), [DESIGN.md](DESIGN.md) (look and components) and [ERROR-MESSAGES.md](ERROR-MESSAGES.md) (all 58 error and edge cases). Clickable demo: [prototype-v4.html](prototype-v4.html). Everything side by side: [all-screens-v4.html](all-screens-v4.html).
+What we decided for the user, and why. Read with [DESIGN.md](DESIGN.md) (look and components). Clickable demo: [prototype-v4.html](prototype-v4.html). Everything side by side: [all-screens-v4.html](all-screens-v4.html).
+
+**Update (meal times decided).** Meal times stay: Breakfast, Lunch, Dinner (INV-28). They say *when* a meal is eaten and are chosen after the day. The course chips (All recipes, Hapje, Voorgerecht, Hoofdgerecht, Dessert) are only a *filter* on the recipe list. Both are in the design and kept clearly apart (section 1, S2). A dinner can hold a starter, a main and a dessert.
 
 Scope: US-01 week view, US-03 browse recipes and add one to a day, US-07 save-failed message, US-08 recipe details of a planned meal. Screen text English, recipe text Dutch, no images.
 
@@ -12,6 +14,7 @@ Scope: US-01 week view, US-03 browse recipes and add one to a day, US-07 save-fa
 | Seven days, Monday to Sunday, must be visible at a glance, but a phone is narrow. | A day strip with Mon to Sun. One day is open at a time (today by default). A dot under each day shows planned meals (up to three, coloured by state), so the whole week can be scanned without opening anything. |
 | People need to know which week and which day it is. | Header shows "4–10 January 2027" and "Week 1" under it (no ISO code like 2027-W01). Today is marked by colour, an underline and the word "Today" in the day bar. The week runs Monday to Sunday; the week arrows name the week they open. |
 | Three meal states (suggested, proposed, chosen) must be told apart. | Each meal row has a chip with icon, word and colour. A legend "What do these labels mean?" explains the three in plain words. State is never colour alone. |
+| A day has several meal times, and a dinner can hold several courses. | The selected day is grouped by meal time: grey bars Breakfast, Lunch, Dinner, each with its recipes sorted by course (Hapje, Voorgerecht, Hoofdgerecht, Dessert) and its own "Add to lunch" row. Every recipe row shows its course as a small grey tag next to its state chip. |
 | A day can be empty, and so can the whole week. | Two designed empty states with an illustration, one sentence and one button: "Your week is empty" and "Nothing planned yet". The sentence tells the user that the other days can be filled later. |
 | Adding a second meal to a day. | A day with meals shows "Add another meal" as the main button; an empty day shows "Add a meal" in the empty state. |
 | Several things can fail while the week loads. | See section 2: every failure keeps the rest of the screen usable and says what is safe. |
@@ -19,7 +22,9 @@ Scope: US-01 week view, US-03 browse recipes and add one to a day, US-07 save-fa
 ### S2. Add a meal (US-03, US-07)
 | Problem | Solution |
 |---|---|
-| Choose a recipe, a day and a state with as few steps as possible. | One sheet, two moments: first pick a recipe (category filter + list); then the list folds into a "Change" card and the day, "Add as" and the Add button appear below it. One tap on Add saves. |
+| Choose a recipe, a day, a meal time and a state with as few steps as possible. | One sheet, two moments. Step 1, *find a recipe*: "Filter recipes by course" (outlined chips) and the list. Step 2, *say when*: the list folds into a "Change" card and three fields appear in order: **Day** (day pills), **Meal time** (Breakfast / Lunch / Dinner, a segmented control), **Add as**. The Add button names the choice: "Add to dinner". |
+| Course and meal time must not be mixed up. | Different words ("course" vs "meal time"), different components (outlined chips with a filter label vs a segmented control), different moments (before vs after picking the recipe). The hint under Meal time says "A dinner can hold a starter, a main and a dessert." |
+| The same recipe in the same meal time on the same day. | Allowed in different meal times, not twice in one (PO rule, Q22). A notice says "<recipe> is already in dinner on Tuesday 5 January. Choose another meal time or another recipe." and Add is disabled. A repeated identical save never creates a second entry (INV-23). |
 | Which day? | Seven day pills prefilled with the day the user came from. Any day of the shown week can be chosen. |
 | "Chosen" or "Proposed"? | A two-option control with a one-line hint under it ("Chosen: you decided to cook this." / "Proposed: your household can vote on it."). Default Chosen. The control itself is an open decision (see section 5). |
 | Saving fails (US-07). | The sheet stays open, the choices are kept, a red banner says nothing was added and the week is unchanged, and the button becomes "Try again". The user never has to start over. |
@@ -48,7 +53,7 @@ Principle: say what happened, say what is safe, offer one next step. No technica
 | Invalid week in the address | "We can't open that week." + "Go to this week" |
 | Loading | "Loading your week…" with skeleton rows (announced politely, no shimmer with reduced motion) |
 
-The full list (58 cases across week view, add, details, move and remove, share and vote, productise and basket) with a status per case (designed, not designed, blocked) is in [ERROR-MESSAGES.md](ERROR-MESSAGES.md). 23 of them are built as states in the prototype; pick them in the State dropdown.
+The documentation lists 58 error and edge cases (week view, add, details, move and remove, share and vote, productise and basket). 24 states are built in the prototype; pick them in the State dropdown. The cases that are not designed yet are in section 5.
 
 ## 3. Copy decisions
 | Decision | Reason |
@@ -60,7 +65,6 @@ The full list (58 cases across week view, add, details, move and remove, share a
 | Chip words: Chosen, Proposed, Suggested | Match the product vocabulary in the PRD and the invitation model of E02. |
 | Date format "Thursday 7 January" | No numeric dates, no ambiguity. |
 
-The 13 copy changes and 7 accessibility changes are listed in [COPY-AND-ACCESSIBILITY-REVIEW.md](COPY-AND-ACCESSIBILITY-REVIEW.md).
 
 ## 4. Responsive and device solutions
 | Problem | Solution |
@@ -75,10 +79,10 @@ The 13 copy changes and 7 accessibility changes are listed in [COPY-AND-ACCESSIB
 ## 5. Open decisions (need an owner)
 | # | Open point | Owner | Effect on design |
 |---|---|---|---|
-| 1 | **Meal slots (the one real conflict).** PRD INV-23 and the PM answer Q4 allow the same recipe twice on one day. The workbook REQ-2.7 and the PO allow it only in different meal slots. Handoff Q22. | Rik (PM) with the PO | Prototype plans per day, no slots. If slots are approved, the day view gets a section bar per slot (Breakfast, Lunch, Dinner…) as in `meal-slots-prototype-v2.html`, and the Add sheet gets a slot choice. |
+| 1 | **Meal times: decided in the design.** Breakfast, Lunch, Dinner (INV-28), chosen after the day; several courses per meal time; same recipe once per meal time, allowed in different ones (PO). The PRD still says only "twice on one day" (INV-23), so the slot part must be added there (handoff Q22). | Rik (PM) to update the PRD | Built in prototype v4. Open: whether snack times are needed (the reference prototype had two snack slots; v4 has three meal times only). |
 | 2 | "Add as: Chosen / Proposed" control: is it in this slice? | PO and PM | Control can be removed; Add would then always create "Chosen". |
 | 3 | Approve and reject a suggested meal (E02) has no designed UI. | PO | Needs a design once E02 is planned. |
-| 4 | US-04 messages (move / remove). | PO | Not designed yet (marked in ERROR-MESSAGES.md). |
+| 4 | US-04 messages (move / remove). | PO | Not designed yet (no message written yet). |
 | 5 | People-count limits (F6) are undefined. | PM | Blocks the related messages. |
 | 6 | Brand tokens, font files, final illustration. | Product team | Swap tokens in DESIGN.md; layout does not change. |
 
@@ -91,4 +95,3 @@ Not verified: real iPhone and Android devices (safe-area values in the simulatio
 - Component and token names in [DESIGN.md](DESIGN.md) match the CSS classes and custom properties in that file.
 - The prototype shows the week 4 to 10 January 2027 with today fixed at Thursday 7 January. In the product, "today" is the device clock in Europe/Brussels and weeks are ISO weeks (Monday to Sunday); 1 to 3 January 2027 belong to week 53 of 2026.
 - Real data comes from the BFF: `GET /api/weeks/{week}` (503 when planning or identity is down; names empty plus a flag when the catalogue is down). Map those responses to the states in section 2.
-- Older files in this folder (`prototype.html`, `-v2`, `-v3`, `all-screens*.html`) are earlier iterations; use v4.

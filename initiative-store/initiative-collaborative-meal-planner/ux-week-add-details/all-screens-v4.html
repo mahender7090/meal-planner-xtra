@@ -82,6 +82,12 @@ header.top h1{margin:0;font-size:1.375rem;font-weight:500;line-height:1.2;flex:1
 .entry:hover{background:#fafbfd}
 .tile{flex:none;width:3.5rem;height:3.5rem;border-radius:var(--r);background:linear-gradient(135deg,#e3f3f0,#cde9e4);display:flex;align-items:center;justify-content:center;color:var(--teal-d)}
 .entry .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:.375rem;align-items:flex-start}
+.entry .mt{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.bar.slotbar{background:#f7f8fb;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-top:.5rem;padding-bottom:.5rem}
+.bar.slotbar h3{margin:0;font-size:.9375rem;font-weight:500;color:var(--ink)}
+.addrow{display:flex;align-items:center;gap:.5rem;width:100%;padding:.5rem var(--mxr) .5rem var(--mx);color:var(--teal-d);font-weight:500;font-size:.9375rem;min-height:2.75rem;text-align:left;border-bottom:1px solid var(--line)}
+.addrow:hover{background:var(--tint)}
+.addrow.quiet{color:var(--mute);font-weight:400}
 .nm{font-size:1rem;line-height:1.3;overflow-wrap:anywhere}
 .nm.missing{color:var(--mute);font-style:italic}
 .more{flex:none;color:var(--mute)}
@@ -152,7 +158,7 @@ header.top h1{margin:0;font-size:1.375rem;font-weight:500;line-height:1.2;flex:1
 .opt[aria-pressed=true] .tick{background:var(--teal-d);border-color:var(--teal-d);color:#fff}
 .cat-tag{background:#eceef6;color:#3c4360;border-radius:.375rem;padding:1px .5rem;font-size:.8125rem;font-weight:500}
 .picked{display:flex;gap:.75rem;align-items:center;background:var(--tint);border-radius:var(--r);padding:.625rem .75rem;margin:.25rem 0 .25rem}
-.picked .tx{flex:1;min-width:0}
+.picked .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:.125rem}
 .form{container-type:inline-size;margin-top:.5rem}
 .field{margin-bottom:.875rem}
 .field>span{display:block;font-size:.875rem;font-weight:500;color:var(--mute);margin-bottom:.375rem}
@@ -164,8 +170,8 @@ header.top h1{margin:0;font-size:1.375rem;font-weight:500;line-height:1.2;flex:1
 .dpill[aria-pressed=true]{background:var(--teal-d);border-color:var(--teal-d);color:#fff}
 .dpill[aria-pressed=true] small{color:#e3f3f0}
 .dpill[disabled]{opacity:.6}
-.seg{display:flex;background:#eceef6;border-radius:62rem;padding:.25rem}
-.seg button{flex:1;min-height:2.75rem;border-radius:62rem;font-weight:500}
+.seg{display:flex;flex-wrap:wrap;background:#eceef6;border-radius:1.5rem;padding:.25rem;gap:.25rem}
+.seg button{flex:1 1 6rem;min-height:2.75rem;border-radius:62rem;font-weight:500}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
 .hint{font-size:.875rem;color:var(--mute);margin:.375rem 0 0}
 
@@ -249,13 +255,17 @@ const MONTH = 'January';
 const WEEK = {label:'Week 1', start:4, year:2027};     // 4–10 January 2027
 const TODAY = 7;                                         // demo "today": Thursday 7 January
 const R = (frag)=>RECIPES.find(r=>r.name.startsWith(frag))['@id'];
+const SLOTS=[['breakfast','Breakfast'],['lunch','Lunch'],['dinner','Dinner']];   // meal time (INV-28); NOT the course filter
+const SLOT_NAME=Object.fromEntries(SLOTS);
+const COURSE_ORDER={'Hapje':1,'Voorgerecht':2,'Hoofdgerecht':3,'Dessert':4};
 const SEED = [
-  {id:'m1',day:5,rid:R('Pompoenrisotto'),state:'chosen'},
-  {id:'m2',day:7,rid:R('Hindestoofpot'),state:'chosen'},
-  {id:'m3',day:7,rid:R('Marmercake'),state:'proposed'},
-  {id:'m4',day:9,rid:R('Rudolfjes'),state:'suggested'},
+  {id:'m1',day:5,slot:'dinner',rid:R('Pompoenrisotto'),state:'chosen'},
+  {id:'m2',day:7,slot:'dinner',rid:R('Hindestoofpot'),state:'chosen'},
+  {id:'m3',day:7,slot:'dinner',rid:R('Marmercake'),state:'proposed'},
+  {id:'m4',day:9,slot:'lunch',rid:R('Hasselbackaardappelen'),state:'chosen'},
+  {id:'m5',day:9,slot:'dinner',rid:R('Rudolfjes'),state:'suggested'},
 ];
-const FRESH=()=>({screen:'week',weekState:'populated',addState:'browse',detailState:'loaded',cat:'All',pick:null,day:7,sel:7,as:'chosen',openMeal:'m2'});
+const FRESH=()=>({screen:'week',weekState:'populated',addState:'browse',detailState:'loaded',cat:'All',pick:null,day:7,slot:'dinner',sel:7,as:'chosen',openMeal:'m2'});
 let plan = JSON.parse(JSON.stringify(SEED));
 let ui = FRESH();
 const $=s=>document.querySelector(s), app=$('#app');
@@ -270,7 +280,7 @@ const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 
 const STATES={
   week:[['populated','Populated week'],['empty','Empty week'],['emptyday','Empty day (other days planned)'],['loading','Loading'],['names','Recipe names missing (catalogue down)'],['down','Plan unavailable (503)'],['one','One recipe no longer available'],['stepfail','Stepping to another week failed'],['badweek','Invalid week in the address']],
-  add:[['browse','Browse recipes'],['selected','Recipe selected'],['saving','Saving…'],['failed','Save failed'],['catalogue','Recipe list unavailable'],['invalid','Recipe not in the catalogue'],['unconfirmed','Save not confirmed'],['outside','Day not in this week'],['norecipes','Recipe list empty']],
+  add:[['browse','Browse recipes'],['selected','Recipe selected'],['duplicate','Same recipe already in that meal time'],['saving','Saving…'],['failed','Save failed'],['catalogue','Recipe list unavailable'],['invalid','Recipe not in the catalogue'],['unconfirmed','Save not confirmed'],['outside','Day not in this week'],['norecipes','Recipe list empty']],
   detail:[['loaded','Details loaded'],['loading','Loading'],['unavailable','Details unavailable'],['gone','Recipe no longer in the catalogue'],['mealgone','Meal no longer in the plan'],['partial','Recipe with missing parts']]
 };
 function fillStates(){
@@ -315,18 +325,19 @@ function weekbar(){
 function strip(items){
   return `<div class="days" role="group" aria-label="Days of the week">`+DAYS.map((n,i)=>{
     const d=WEEK.start+i, ms=items.filter(m=>m.day===d), t=d===TODAY;
-    return `<button class="day${t?' today':''}" data-act="sel" data-day="${d}" aria-pressed="${d===ui.sel}" ${t?'aria-current="date"':''} aria-label="${dayLabel(d)}${t?', today':''}, ${ms.length?plural(ms.length,'meal')+' planned':'nothing planned'}"><span aria-hidden="true">${DOW[i]}</span><b aria-hidden="true">${d}</b><span class="dots" aria-hidden="true">${ms.slice(0,3).map(m=>`<i class="${m.state}"></i>`).join('')}</span></button>`;}).join('')+`</div>`;
+    return `<button class="day${t?' today':''}" data-act="sel" data-day="${d}" aria-pressed="${d===ui.sel}" ${t?'aria-current="date"':''} aria-label="${dayLabel(d)}${t?', today':''}, ${ms.length?plural(ms.length,'recipe')+' planned':'nothing planned'}"><span aria-hidden="true">${DOW[i]}</span><b aria-hidden="true">${d}</b><span class="dots" aria-hidden="true">${ms.slice(0,3).map(m=>`<i class="${m.state}"></i>`).join('')}</span></button>`;}).join('')+`</div>`;
 }
 function entry(m,names){
   const r=BY_ID[m.rid]; const gone=!names&&ui.weekState==='one'&&m.id==='m2';
   const label=names?'Recipe name unavailable':gone?'Recipe no longer available':r.name;
   const nm=(names||gone)?`<span class="nm missing">${label}</span>`:`<span class="nm" lang="nl">${esc(r.name)}</span>`;
-  return `<button class="entry" data-act="open" data-id="${m.id}" aria-label="${esc(label)}, ${m.state}. Opens the recipe."><span class="tile">${I.dish}</span><span class="tx">${nm}${chip(m.state)}</span><span class="more" aria-hidden="true">${I.chevR}</span></button>`;
+  const course=(names||gone)?'':`<span class="cat-tag" lang="nl">${esc(r.recipeCategory)}</span>`;
+  return `<button class="entry" data-act="open" data-id="${m.id}" aria-label="${esc(label)}${course?', '+esc(r.recipeCategory):''}, ${m.state}. Opens the recipe."><span class="tile">${I.dish}</span><span class="tx">${nm}<span class="mt">${course}${chip(m.state)}</span></span><span class="more" aria-hidden="true">${I.chevR}</span></button>`;
 }
 function emptyState(weekEmpty){
   const t=weekEmpty?'Your week is empty':'Nothing planned yet';
   const p=weekEmpty?`Pick a recipe to plan your first meal for ${WEEKDATES()}. You can fill the other days later.`:`Pick a recipe to give ${dayLabel(ui.sel)} its first meal. You can fill the other days later.`;
-  return `<div class="empty">${ILLU(weekEmpty?'An empty week plan with no meals yet':'An empty day with a place to add a meal')}<h2>${t}</h2><p>${p}</p><button class="btn" data-act="add" data-day="${ui.sel}" aria-label="Add a meal on ${dayLabel(ui.sel)}">${I.plus} Add a meal</button></div>`;
+  return `<div class="empty">${ILLU(weekEmpty?'An empty week plan with no meals yet':'An empty day with a place to add a meal')}<h2>${t}</h2><p>${p}</p><button class="btn" data-act="add" data-day="${ui.sel}" data-slot="dinner" aria-label="Add a meal on ${dayLabel(ui.sel)}">${I.plus} Add a meal</button></div>`;
 }
 function dayCtx(){
   const st=ui.weekState;
@@ -342,14 +353,18 @@ function weekBody(){
   if(names) h+=bannerHtml('warn',"Recipe names can't be loaded right now.","Your meals are still planned on the right days.","Try again",'retry');
   if(!ms.length) return h+emptyState(items.length===0);
   h+=`<details class="key"><summary>What do these labels mean?</summary><ul><li>${chip('chosen')} You decided to cook this.</li><li>${chip('proposed')} Your household can vote on it.</li><li>${chip('suggested')} <span>Someone else suggested it.<br>It waits for your approval.</span></li></ul></details>`;
-  h+=`<div class="bar"><h2>${dayLabel(ui.sel)}${ui.sel===TODAY?' <span class="td">· Today</span>':''}</h2><span>${plural(ms.length,'meal')}</span></div>`;
-  h+=ms.map(m=>entry(m,names)).join('');
+  h+=`<div class="bar"><h2>${dayLabel(ui.sel)}${ui.sel===TODAY?' <span class="td">· Today</span>':''}</h2><span>${plural(ms.length,'recipe')}</span></div>`;
+  for(const [sid,sname] of SLOTS){
+    const sm=ms.filter(m=>m.slot===sid).sort((a,b)=>(COURSE_ORDER[BY_ID[a.rid].recipeCategory]||9)-(COURSE_ORDER[BY_ID[b.rid].recipeCategory]||9));
+    h+=`<section aria-labelledby="slot-${sid}"><div class="bar slotbar"><h3 id="slot-${sid}">${sname}</h3>${sm.length?`<span>${plural(sm.length,'recipe')}</span>`:''}</div>`+sm.map(m=>entry(m,names)).join('')+
+      `<button class="addrow${sm.length?'':' quiet'}" data-act="add" data-day="${ui.sel}" data-slot="${sid}" aria-label="${sm.length?'Add another recipe':'Add a recipe'} to ${sname.toLowerCase()} on ${dayLabel(ui.sel)}">${I.plus} ${sm.length?'Add another to':'Add to'} ${sname.toLowerCase()}</button></section>`;
+  }
   return h;
 }
 function actions(){
   const {st,ms}=dayCtx();
   if(['loading','badweek','down'].includes(st)||!ms.length) return '';
-  return `<div class="actions"><button class="btn" data-act="add" data-day="${ui.sel}" aria-label="Add another meal on ${dayLabel(ui.sel)}">${I.plus} Add another meal</button></div>`;
+  return `<div class="actions"><button class="btn" data-act="add" data-day="${ui.sel}" data-slot="dinner" aria-label="Add a meal on ${dayLabel(ui.sel)}">${I.plus} Add a meal</button></div>`;
 }
 
 /* ---------- S2 ADD A MEAL ---------- */
@@ -360,11 +375,12 @@ function addParts(compact){
   if(st==='catalogue') main=bannerHtml('error',"We can't load the recipes right now.","Nothing was added to your week.","Try again",'retry-add');
   else if(st==='norecipes') main=`<div class="empty">${ILLU('No recipes to show')}<h2>No recipes right now</h2><p>There are no recipes to choose from at the moment. Your week is unchanged.</p><button class="btn" data-act="cancel">Back to my week</button></div>`;
   else if(compact&&pick) main=`<div class="picked"><span class="tile">${I.dish}</span><span class="tx"><span class="nm" lang="nl">${esc(pick.name)}</span><span class="mt muted"><span lang="nl">${esc(pick.recipeCategory)}</span> · <span lang="nl">${esc(pick.recipeYield)}</span></span></span><button class="link" data-act="repick">Change</button></div>`;
-  else main=`<p class="lbl">Choose a recipe, then pick the day.</p><div class="cats" role="group" aria-label="Category">${cats.map(c=>`<button class="cat" data-act="cat" data-cat="${esc(c)}" aria-pressed="${c===ui.cat}"><span ${c==='All'?'':'lang="nl"'}>${esc(c==='All'?'All recipes':c)}</span></button>`).join('')}</div>
-    <div role="group" aria-label="Recipes">${list.map(r=>`<button class="opt" aria-pressed="${r['@id']===ui.pick}" data-act="pick" data-id="${esc(r['@id'])}" lang="nl"><span class="tile">${I.dish.replace('width="28" height="28"','width="22" height="22"')}</span><span class="tx"><span class="nm">${esc(r.name)}</span><span class="mt"><span class="cat-tag">${esc(r.recipeCategory)}</span><span>${esc(r.recipeYield)}</span></span></span><span class="tick" aria-hidden="true">✓</span></button>`).join('')}</div>`;
+  else main=`<p class="lbl" id="courseLbl">Filter recipes by course</p><div class="cats" role="group" aria-labelledby="courseLbl">${cats.map(c=>`<button class="cat" data-act="cat" data-cat="${esc(c)}" aria-pressed="${c===ui.cat}"><span ${c==='All'?'':'lang="nl"'}>${esc(c==='All'?'All recipes':c)}</span></button>`).join('')}</div>
+    <p class="lbl">Recipes</p><div role="group" aria-label="Recipes">${list.map(r=>`<button class="opt" aria-pressed="${r['@id']===ui.pick}" data-act="pick" data-id="${esc(r['@id'])}" lang="nl"><span class="tile">${I.dish.replace('width="28" height="28"','width="22" height="22"')}</span><span class="tx"><span class="nm">${esc(r.name)}</span><span class="mt"><span class="cat-tag">${esc(r.recipeCategory)}</span><span>${esc(r.recipeYield)}</span></span></span><span class="tick" aria-hidden="true">✓</span></button>`).join('')}</div>`;
   let form='';
   if(pick && st!=='catalogue' && st!=='norecipes'){
     const saving=st==='saving';
+    const dupe=plan.some(m=>m.day===ui.day&&m.slot===ui.slot&&m.rid===ui.pick);
     const B={failed:["We couldn't save this meal.","It was not added, and the rest of your week is unchanged. Please try again."],
       invalid:["We couldn't add this meal.","That recipe is no longer available, so it was not added."],
       unconfirmed:["We couldn't confirm that your meal was saved.","Check your week before you try again."],
@@ -372,13 +388,17 @@ function addParts(compact){
     let btns;
     if(st==='invalid') btns=`<button class="btn" data-act="repick">Choose another recipe</button>`;
     else if(st==='unconfirmed') btns=`<button class="btn" data-act="cancel">Back to my week</button><button class="btn sec" data-act="save">Try again</button>`;
-    else btns=`<button class="btn" data-act="save" ${saving?'disabled':''}>${saving?'Saving…':(st==='failed'?'Try again':'Add to my week')}</button><button class="btn sec" data-act="cancel" ${saving?'disabled':''}>Cancel</button>`;
+    else btns=`<button class="btn" data-act="save" ${saving||dupe?'disabled':''}>${saving?'Saving…':(st==='failed'?'Try again':'Add to '+SLOT_NAME[ui.slot].toLowerCase())}</button><button class="btn sec" data-act="cancel" ${saving?'disabled':''}>Cancel</button>`;
     form=`<div class="form" role="region" aria-label="Add to your week">
       ${B?bannerHtml('error',B[0],B[1],'',''):''}
       ${compact?'':`<h3 class="sec-h" style="margin-top:0">Add <span lang="nl">${esc(pick.name)}</span></h3>`}
       <div class="field"><span id="dayLbl">Day</span>
         <div class="dpills" role="group" aria-labelledby="dayLbl">${DAYS.map((n,i)=>`<button class="dpill" data-act="day" data-day="${WEEK.start+i}" aria-label="${dayLabel(WEEK.start+i)}" aria-pressed="${WEEK.start+i===ui.day}" ${saving?'disabled':''}><small aria-hidden="true">${DOW[i]}</small><b aria-hidden="true">${WEEK.start+i}</b></button>`).join('')}</div>
         <p class="hint">You can choose any day from ${WEEK.start} to ${WEEK.start+6} ${MONTH}.</p></div>
+      <div class="field"><span id="slotLbl">Meal time</span>
+        <div class="seg slots" role="group" aria-labelledby="slotLbl">${SLOTS.map(([id,n])=>`<button data-act="slot" data-slot="${id}" aria-pressed="${id===ui.slot}" ${saving?'disabled':''}>${n}</button>`).join('')}</div>
+        <p class="hint">When you eat it. A dinner can hold a starter, a main and a dessert.</p></div>
+      ${dupe?bannerHtml('warn',`<span lang="nl">${esc(pick.name)}</span> is already in ${SLOT_NAME[ui.slot].toLowerCase()} on ${dayLabel(ui.day)}.`,'Choose another meal time or another recipe.','',''):''}
       <div class="field"><span id="asLbl">Add as</span>
         <div class="seg" role="group" aria-labelledby="asLbl">
           <button data-act="as" data-as="chosen" aria-pressed="${ui.as==='chosen'}" ${saving?'disabled':''}>Chosen</button>
@@ -399,7 +419,7 @@ function detailParts(){
   else if(st==='unavailable') body=bannerHtml('error',"We can't load this recipe right now.",`Your meal is still planned on ${dayLabel(m.day)}. We just can't show the recipe at the moment.`,"Try again",'retry-detail');
   else if(st==='gone') body=bannerHtml('error',"This recipe is no longer available.",`Your meal is still planned on ${dayLabel(m.day)}.`,"Back to my week",'to-week');
   else if(st==='mealgone') body=bannerHtml('error',"This meal is no longer in your plan.","","Back to my week",'to-week');
-  else body=`<div class="facts"><div class="fact"><b>Planned for</b>${dayLabel(m.day)}</div><div class="fact"><b>Status</b>${chip(m.state)}</div>
+  else body=`<div class="facts"><div class="fact"><b>Planned for</b>${dayLabel(m.day)}</div><div class="fact"><b>Meal time</b>${SLOT_NAME[m.slot]}</div><div class="fact"><b>Status</b>${chip(m.state)}</div>
     <div class="fact"><b>Category</b><span lang="nl">${esc(r.recipeCategory)}</span></div><div class="fact"><b>Portions</b><span lang="nl">${esc(r.recipeYield)}</span></div></div>
     <h3 class="sec-h">Ingredients <small>(${r.recipeIngredient.length})</small></h3>${part?'<p class="muted">Not provided</p>':`<ul class="ing" lang="nl">${r.recipeIngredient.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`}
     <h3 class="sec-h">Preparation</h3>${part?'<p class="muted">Not provided</p>':`<ol class="steps" lang="nl">${r.recipeInstructions.map(s=>`<li>${esc(s.text)}</li>`).join('')}</ol>`}
