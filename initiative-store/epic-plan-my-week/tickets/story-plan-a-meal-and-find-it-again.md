@@ -10,6 +10,10 @@ invariants: [INV-1, INV-2, INV-3, INV-4, INV-5, INV-6]
 context:
   - initiative-store/epic-plan-my-week/business-rule-decisions.md
   - initiative-store/exercise/data/README.md
+  - initiative-store/arch-spine-meal-planner/arch-spine-meal-planner.md
+  - initiative-store/epic-plan-my-week/ux-epic-meal-planner/EXPERIENCE.md
+  - initiative-store/epic-plan-my-week/ux-epic-meal-planner/DESIGN.md
+  - initiative-store/epic-plan-my-week/ux-epic-meal-planner/mockups/meal-planner-xtra.html
 after: []
 refined: true
 hitl: false
@@ -20,13 +24,13 @@ risk: medium
 
 ## Description
 
-A customer plans what to cook on a week and finds it again later, in a mobile app (platform not yet decided). This story builds the whole first journey end to end.
+A customer plans what to cook on a week and finds it again later, in a mobile app (iOS first, Android a stretch). This story builds the whole first journey end to end.
 
 - **See and move through weeks.** The planner opens on the week containing today and steps to the previous or next week. It does not hard-code any week.
 - **Choose and save a meal.** The customer browses the 11 catalogue recipes, picks one and a day, and saves. A day can hold several meals, but not the same recipe twice. Save is disabled after the first press.
 - **Return and read.** Saved meals survive a full restart of the mobile app. Opening a meal shows its recipe details, read from the catalogue and never copied into the plan.
 
-The worked examples in the decisions companion are the test data. Moving and removing meals belong to the next story. The stack and UI are chosen by design and architecture.
+The worked examples in the decisions companion are the test data. Moving and removing meals belong to the next story. Build it as an Expo React Native app in `mobile-app/`, as the architecture sets out, and follow the screens, states and messages in the UX design.
 
 ## Requirements
 
@@ -49,7 +53,7 @@ The worked examples in the decisions companion are the test data. Moving and rem
 
 - Binding invariants: `INV-1` (details read, not copied), `INV-2` (catalogue untouched), `INV-3` (failed save is not shown as saved), `INV-4` (week and day rules), `INV-5` (language), `INV-6` (no source fetching).
 - Must not change: catalogue files, and the `pending/` record, which stays out of the recipe list.
-- Out: move and remove (next story), images (the catalogue has none).
+- Out: move and remove (next story). Recipe photos are out (PO decision 2026-12-29): the catalogue has no images, so build no photo and no photo-fallback tile.
 
 ## Verification
 
@@ -59,7 +63,7 @@ The worked examples in the decisions companion are the test data. Moving and rem
 | REQ-02 | Press next week from 2027-W01 | Week 2027-W02 shown (Mon 11 Jan) | Live app check |
 | REQ-02, INV-4 | View the week containing Sun 3 Jan 2027 | Week 2026-W53 | Live app check |
 | REQ-03 | Open the recipe list | 11 names; no buche | Live app check |
-| REQ-04 | Save Pompoenrisotto on Tue 5 Jan | Meal appears on Tue 5 Jan | Live app check |
+| REQ-04 | Save Pompoenrisotto on Tue 5 Jan | App returns to the week; meal appears on Tue 5 Jan | Live app check |
 | REQ-04 | Save Pompoenrisotto on Mon 4 Jan and Lamsschenkel on Sun 10 Jan | Both appear on their days | Live app check |
 | REQ-05 | Save a meal on Sun 3 Jan or Mon 11 Jan with 2027-W01 open | Not saved; message; week unchanged | Negative test |
 | REQ-06 | Submit an id not in the catalogue | Not saved; message | Negative test |
@@ -78,8 +82,14 @@ Verify: With the demo week 2027-W01 reached by stepping weeks, plan Pompoenrisot
 - parent — initiative-store/epic-plan-my-week/epic-plan-my-week.md, section Requirements
 - companion — initiative-store/epic-plan-my-week/business-rule-decisions.md, section Worked examples
 - data — initiative-store/exercise/data/README.md
+- architecture — initiative-store/arch-spine-meal-planner/arch-spine-meal-planner.md (AD-1 to AD-7, Capability map)
+- design — initiative-store/epic-plan-my-week/ux-epic-meal-planner/EXPERIENCE.md (Week, Add a meal, Recipe details; states and exact messages for REQ-01 to REQ-14)
+- design — initiative-store/epic-plan-my-week/ux-epic-meal-planner/DESIGN.md (tokens, components, motion)
+- design — initiative-store/epic-plan-my-week/ux-epic-meal-planner/mockups/meal-planner-xtra.html (clickable prototype)
 
 ## Notes
 
-- Assumption: no UX design exists. The builder will choose layout and states unless Sally supplies a design first.
+- Design: build the screens, states and messages as in `EXPERIENCE.md` and `DESIGN.md`. `EXPERIENCE.md` wins over the prototype if they differ. Ignore the photos, the photo-fallback tile and the "photo failed" state; photos are out.
+- Decision: 2026-12-29 — after a successful Save the app returns to the week and shows the new meal. The brief's journey ends "show updated week" (made by the assistant for the PO, to confirm).
+- Decision: 2026-12-29 — build target is the iOS simulator first (architecture AD-1). Android is a stretch.
 - Risk medium: it builds the whole first journey and its storage. Extra check beyond the criteria: run the restart check by fully quitting the app, not just sending it to the background.
