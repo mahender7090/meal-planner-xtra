@@ -13,7 +13,7 @@ context:
   - initiative-store/epic-plan-my-week/ux-epic-plan-my-week/mockups/plan-my-week-screens.html
   - initiative-store/epic-plan-my-week/arch-epic-plan-my-week/arch-epic-plan-my-week.md
 after: [3]
-refined: false
+refined: true
 hitl: false
 risk: low
 ---
