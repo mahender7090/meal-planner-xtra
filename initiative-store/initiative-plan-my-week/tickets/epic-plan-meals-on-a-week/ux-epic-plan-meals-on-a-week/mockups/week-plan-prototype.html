@@ -49,6 +49,16 @@
 .top{padding:28px 18px 20px;gap:12px}.top h1{font-size:22px;padding-left:6px;line-height:1.25}.top small{margin-top:6px;font-size:14px}.top .ib{margin:-4px 0}
 .strip{padding:10px 14px 20px}.wkrow{padding:6px 6px 14px}.wkrow span{font-size:15px}.days{gap:4px}.dcell{padding:12px 0 10px;min-height:88px;gap:4px}
 .dayhead{margin:22px 4px 12px}.body{padding:12px 18px 24px}.sheet{padding:12px 20px 26px;gap:14px}.sheet h2{line-height:1.3}
+
+/* v5: every day lists its meals (E01-REQ-01); strip is navigation */
+.body{scroll-behavior:auto}.ds{margin-bottom:6px;padding:2px 0 8px;border-radius:18px}.ds.cur{background:var(--tint);box-shadow:0 0 0 6px var(--tint);margin:0 6px 14px}
+.ds .none{padding:2px 2px 12px}.ds .btn{min-height:48px}.ds .dayhead{margin:14px 4px 10px}
+/* v6: "+ Add meal" text button in each day heading */
+.dh2{display:flex;align-items:center;justify-content:space-between;gap:8px}.ds .dh2 .dayhead{margin:14px 4px 10px}
+.addtxt{border:0;background:transparent;color:var(--primary);font:inherit;font-weight:700;font-size:15px;min-height:48px;min-width:48px;padding:0 6px 0 12px;cursor:pointer;border-radius:12px;white-space:nowrap}.addtxt:active{background:var(--tint)}
+.ds .none{padding:0 4px 12px}
+/* v7: highlight must not change layout while scrolling */
+.ds,.ds.cur{margin:0 6px 14px}.ds{transition:background .15s}
 </style></head><body>
 <div class="tool"><b>Prototype controls</b>
 <label><input type="checkbox" id="fail"> Next save fails</label>
@@ -78,10 +88,8 @@ function chips(week,sel){return `<div class="chips" role="radiogroup" aria-label
 const msgHtml=m=>m?`<div class="msg ${m[0]}" role="alert">${E(m[1])}</div>`:'';
 function week(){const w=[0,1,2,3,4,5,6].map(i=>add(S.week,i));
 const strip=w.map(d=>{const c=meals(d).length;return `<button class="dcell ${d===S.today?'td':''}" role="tab" aria-selected="${d===S.sel}" data-a="sel" data-d="${d}" aria-label="${long(d)}${d===S.today?', today':''}${c?', '+c+' planned':', nothing planned'}"><span>${DAYS[dow(d)].slice(0,2)}</span><b>${dn(d)}</b><i class="dot ${c?'on':''}"></i></button>`}).join('');
-const ms=meals(S.sel);
-const body=ms.length?`<div class="dayhead">${long(S.sel)}${S.sel===S.today?'<span class="badge">Today</span>':''}</div>`+ms.map(m=>`<button class="card" data-a="open" data-m="${m.id}"><span class="ico2"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7a2 2 0 0 0 2 2v9M5 3v6M9 3v6M7 12"/><path d="M17 21V3c-2 1.5-3 4-3 7 0 2 1 3 3 3"/></svg></span><span><b>${E(title(m))}</b><small>${rec(m.r)?E(rec(m.r).cat)+' · '+E(rec(m.r).yield):'Recipe not found'}</small></span><span class="chev">›</span></button>`).join('')+`<button class="btn" data-a="plan-sel">Add another meal</button>`
-:`<div class="empty"><span style="color:var(--ink)"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7a2 2 0 0 0 2 2v9M5 3v6M9 3v6M7 12"/><path d="M17 21V3c-2 1.5-3 4-3 7 0 2 1 3 3 3"/></svg></span><h2>Nothing planned for ${long(S.sel)}</h2><button class="btn p" data-a="plan-sel">Choose recipe</button></div>`;
-return `<div class="top"><h1>My weekly plan</h1></div><div class="strip"><div class="wkrow"><button data-a="prev" aria-label="Previous week">‹</button><span>Week ${isoWeek(S.week)} · ${range(S.week)}</span><button data-a="next" aria-label="Next week">›</button></div><div class="days" role="tablist" aria-label="Days of the week">${strip}</div></div><div class="body wk2">${body}</div>`}
+const secs=w.map(d=>{const ms=meals(d);return `<section class="ds ${d===S.sel?'cur':''}" id="day-${d}" aria-label="${long(d)}"><div class="dh2"><div class="dayhead">${long(d)}${d===S.today?'<span class="badge">Today</span>':''}</div><button class="addtxt" data-a="plan-day" data-d="${d}" aria-label="Add a meal on ${long(d)}">+ Add meal</button></div>`+(ms.length?ms.map(m=>`<button class="card" data-a="open" data-m="${m.id}"><span class="ico2"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7a2 2 0 0 0 2 2v9M5 3v6M9 3v6M7 12"/><path d="M17 21V3c-2 1.5-3 4-3 7 0 2 1 3 3 3"/></svg></span><span><b>${E(title(m))}</b><small>${rec(m.r)?E(rec(m.r).cat)+' · '+E(rec(m.r).yield):'Recipe not found'}</small></span><span class="chev">›</span></button>`).join(''):`<div class="none">Nothing planned</div>`)+`</section>`}).join('');
+return `<div class="top"><h1>My weekly plan</h1></div><div class="strip"><div class="wkrow"><button data-a="prev" aria-label="Previous week">‹</button><span>Week ${isoWeek(S.week)} · ${range(S.week)}</span><button data-a="next" aria-label="Next week">›</button></div><div class="days" role="tablist" aria-label="Days of the week">${strip}</div></div><div class="body">${secs}</div>`}
 function picker(){return `<div class="top"><button class="ib" data-a="back" aria-label="Back">‹</button><h1>Choose a recipe<small>${S.pickDay?'For '+long(S.pickDay):'Week '+isoWeek(S.week)}</small></h1><span style="width:48px"></span></div><div class="body">${R.map(r=>`<button class="item" data-a="choose" data-r="${E(r.id)}"><b>${E(r.name)}</b><small>${E(r.cat)} · ${E(r.yield)}</small></button>`).join('')}</div>`}
 function detail(){const m=S.plan.find(x=>x.id===S.mid);if(!m){S.screen='week';return week()}const r=rec(m.r);
 const head=`<div class="top"><button class="ib" data-a="back" aria-label="Back">‹</button><h1>${long(m.date)}</h1><button class="ib" data-a="menu" aria-label="More actions">⋯</button></div>`;
@@ -93,21 +101,23 @@ if(s.t==='menu')h=`<button class="btn q" data-a="move">Move to another day</butt
 if(s.t==='move'){const m=S.plan.find(x=>x.id===S.mid);h=`${msgHtml(s.msg)}<h2>Move ${E(title(m))}</h2><div class="wk"><button data-a="mprev">‹ Previous week</button><span>${range(s.w).replace(/ \d{4}$/,'')}</span><button data-a="mnext">Next week ›</button></div>${chips(s.w,s.d)}<button class="btn p" data-a="domove">${s.msg&&s.msg[0]==='e'?'Try again':'Move to '+long(s.d)}</button><button class="btn q" data-a="close">Cancel</button>`}
 if(s.t==='rm'){const m=S.plan.find(x=>x.id===S.mid);h=`${msgHtml(s.msg)}<h2>Remove ${E(title(m))} from ${long(m.date)}?</h2><div class="sub">This can't be undone. The recipe stays in the list.</div><button class="btn p dn" data-a="dorm">${s.msg?'Try again':'Remove'}</button><button class="btn q" data-a="close">Keep it</button>`}
 return `<div class="dim" data-a="close"></div><div class="sheet" role="dialog" aria-modal="true">${h}</div>`}
-function render(){const a=document.getElementById('app');a.innerHTML=(S.loading?`<div class="top"><span style="width:48px"></span><h1>Week ${isoWeek(S.week)}</h1><span style="width:48px"></span></div><div class="center">Loading your plan…</div>`:S.screen==='week'?week():S.screen==='picker'?picker():detail())+sheet()+(S.snack?`<div class="snack" role="status">${E(S.snack)}</div>`:'')}
+function render(){const a=document.getElementById('app');const keep=S.screen==='week'&&!S.scroll&&a.querySelector&&a.querySelector('.body')?a.querySelector('.body').scrollTop:null;a.innerHTML=(S.loading?`<div class="top"><span style="width:48px"></span><h1>Week ${isoWeek(S.week)}</h1><span style="width:48px"></span></div><div class="center">Loading your plan…</div>`:S.screen==='week'?week():S.screen==='picker'?picker():detail())+sheet()+(S.snack?`<div class="snack" role="status">${E(S.snack)}</div>`:'');if(S.screen==='week'&&!S.loading){const b=a.querySelector&&a.querySelector('.body');if(b){if(S.scroll||keep===null){const el=document.getElementById('day-'+S.sel);if(el&&el.scrollIntoView){b.scrollTop=el.offsetTop-b.offsetTop-8;S.lock=true;setTimeout(()=>{S.lock=false},400)}S.scroll=false}else b.scrollTop=keep;b.onscroll=()=>spy(b)}}}
+function sync(){document.querySelectorAll('.dcell').forEach(c=>c.setAttribute('aria-selected',c.dataset.d===S.sel));document.querySelectorAll('.ds').forEach(s=>s.classList.toggle('cur',s.id==='day-'+S.sel))}
+function spy(b){if(S.lock)return;const secs=[...b.querySelectorAll('.ds')];if(!secs.length)return;const top=b.getBoundingClientRect().top;let cur=secs[0];for(const s of secs){if(s.getBoundingClientRect().top-top<=40)cur=s}if(b.scrollTop+b.clientHeight>=b.scrollHeight-4)cur=secs[secs.length-1];const d=cur.id.slice(4);if(d!==S.sel){S.sel=d;sync()}}
 function openPlan(r,d){S.sheet={t:'plan',r,d,msg:null};render()}
-const inW=w=>S.today>=w&&S.today<=add(w,6);const A={prev(){S.week=add(S.week,-7);S.sel=inW(S.week)?S.today:S.week},next(){S.week=add(S.week,7);S.sel=inW(S.week)?S.today:S.week},
-sel(e){S.sel=e.d},'plan-sel'(){S.pickDay=S.sel;S.screen='picker'},back(){S.screen=S.screen==='detail'||S.screen==='picker'?'week':'week';S.pickDay=null},
+const inW=w=>S.today>=w&&S.today<=add(w,6);const A={prev(){S.scroll=true;S.week=add(S.week,-7);S.sel=inW(S.week)?S.today:S.week},next(){S.scroll=true;S.week=add(S.week,7);S.sel=inW(S.week)?S.today:S.week},
+sel(e){S.sel=e.d;S.scroll=true},'plan-day'(e){S.sel=e.d;S.pickDay=e.d;S.screen='picker'},back(){S.screen=S.screen==='detail'||S.screen==='picker'?'week':'week';S.pickDay=null},
 choose(e){const d=S.pickDay||S.sel;return openPlan(e.r,d)},
 pick(e){S.sheet.d=e.d;S.sheet.msg=null;if(S.sheet.t==='move'){}},close(){S.sheet=null},
 add(){const s=S.sheet,d=s.d;if(d<S.week||d>add(S.week,6)){s.msg=msgs.out(d,S.week);return}
 if(!R.find(x=>x.id===s.r)){s.msg=['w','That recipe is not in the catalogue.'];return}
 if(S.plan.some(m=>m.r===s.r&&m.date===d)){s.msg=msgs.dup(R.find(x=>x.id===s.r).name,d);return}
-commit([...S.plan,{id:'n'+(n++),date:d,r:s.r}],`Added to ${long(d)}.`,'fail');S.sel=d;S.screen='week';S.pickDay=null;return 1},
+commit([...S.plan,{id:'n'+(n++),date:d,r:s.r}],`Added to ${long(d)}.`,'fail');S.sel=d;S.scroll=true;S.screen='week';S.pickDay=null;return 1},
 open(e){S.mid=e.m;S.sel=S.plan.find(x=>x.id===e.m).date;S.screen='detail'},menu(){S.sheet={t:'menu'}},
 move(){const m=S.plan.find(x=>x.id===S.mid);S.sheet={t:'move',w:monday(m.date),d:m.date,msg:null}},mprev(){S.sheet.w=add(S.sheet.w,-7);S.sheet.d=S.sheet.w;S.sheet.msg=null},mnext(){S.sheet.w=add(S.sheet.w,7);S.sheet.d=S.sheet.w;S.sheet.msg=null},
 domove(){const s=S.sheet,m=S.plan.find(x=>x.id===S.mid);if(s.d===m.date){S.sheet=null;return}
 if(S.plan.some(x=>x.id!==m.id&&x.r===m.r&&x.date===s.d)){s.msg=msgs.dup(title(m),s.d);return}
-commit(S.plan.map(x=>x.id===m.id?{...x,date:s.d}:x),`Moved to ${long(s.d)}.`,'failMove');S.week=monday(s.d);S.sel=s.d;S.screen='week'},
+commit(S.plan.map(x=>x.id===m.id?{...x,date:s.d}:x),`Moved to ${long(s.d)}.`,'failMove');S.week=monday(s.d);S.sel=s.d;S.scroll=true;S.screen='week'},
 rm(){S.sheet={t:'rm',msg:null}},dorm(){const m=S.plan.find(x=>x.id===S.mid);commit(S.plan.filter(x=>x.id!==m.id),'Removed from your plan.','failMove');S.screen='week'}};
 document.getElementById('app').addEventListener('click',ev=>{const t=ev.target.closest('[data-a]');if(!t)return;const f=A[t.dataset.a];if(f){f(t.dataset);render()}});
 document.getElementById('load').onclick=()=>{S.loading=true;render();setTimeout(()=>{S.loading=false;render()},1400)};
