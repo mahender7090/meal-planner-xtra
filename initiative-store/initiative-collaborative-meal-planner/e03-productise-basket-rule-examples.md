@@ -25,10 +25,10 @@ sources:
 
 ## What I found while writing them
 
-1. **About half of the recipe lines cannot reach the basket as the rules stand.** Of the 139 ingredient lines in the 11 recipes, 19 have no amount. Of the 120 with an amount, **I count 64 whose unit fits the product's pack unit**. Another 54 would stay "unmatched" under REQ-15.5 and TC-MP-73: spoon and centilitre measures (29 lines: *el*, *kl*, *cl*) against packs in grams or millilitres, and 25 counts or weights (*4 wortelen*, *5 tomaten*, *400 g hokkaidopompoen*) against a pack of the other kind. Two more find no product at all. So 56 of the 120 stay on the list. In the household demo plan below, **19 of 43 list lines do not reach the basket**. A few of the 54 depend on how strictly "unit matches" is read. See U-P4.
+1. **About half of the recipe lines cannot reach the basket. The PM has accepted this (INV-30).** Of the 139 ingredient lines in the 11 recipes, 19 have no amount. Of the 120 with an amount, **I count 64 whose unit fits the product's pack unit**. Another 54 would stay "unmatched" under REQ-15.5 and TC-MP-73: spoon and centilitre measures (29 lines: *el*, *kl*, *cl*) against packs in grams or millilitres, and 25 counts or weights (*4 wortelen*, *5 tomaten*, *400 g hokkaidopompoen*) against a pack of the other kind. Two more find no product at all. So 56 of the 120 stay on the list. In the household demo plan below, **19 of 43 list lines do not reach the basket**. A few of the 54 depend on how strictly "unit matches" is read. **Decided by the PM (INV-30):** these lines stay on the list marked "no product found" or "unit does not match", and OKR-3 is measured on the lines that can go.
 2. **The mock catalogue has a defect.** The recipe line "6 sint-jakobsvruchten" finds no product, because the catalogue's wording for P077 is "sint -jakobsvruchten" (with a space). Eight more lines only match if a leading unit word ("takjes", "plakken", "bol", "teentje") is dropped, and no rule says to do that. See U-P5.
 3. **Both piece-yield recipes state no persons** (Rudolfjes "25 stuks", Sneeuwmuffins "6 stuks"). So the "pieces per person" branch of INV-25 has no real recipe to test on. The fallback ("the people count multiplies the recipe") makes Rudolfjes for 4 people **100 cookies and 900 g of butter**. See U-P1.
-4. **The story and the design disagree on which meals go on the list.** US-26 says "all meals planned in the week". The design says "the plan's chosen meals only". See U-P9.
+4. **The story and the design disagree on which meals go on the list.** US-26 says "all meals planned in the week". The design says "the plan's chosen meals only". **Decided by the PM (INV-29):** only chosen meals go on the list, solo meals are chosen from the start, and proposed meals stay off. The story US-26 (REQ-14.1) still says "all meals planned in the week" and should be reworded.
 
 Tags used below: **[PRD]** = stated in the PRD. **[STORY TC-MP-nn]** = stated in that test case. **[DESIGN]** = stated only in the Architect's solution design. **[ASSUMPTION]** = my reading, to confirm.
 
@@ -81,9 +81,11 @@ Tags used below: **[PRD]** = stated in the PRD. **[STORY TC-MP-nn]** = stated in
 | 26.4 | Risotto for **5 people**, factor 1.25 | The list is built | Rijst 375 g, pompoen 500 g, pecorino 2.5 el, mascarpone 1.25 el shown as **1.3 el**, bouillon 1.25 l shown as **1.3 l**, witte wijn 18.75 cl shown as **18.8 cl**, boter 25 g, olijfolie 5 el. Rounded to one decimal, halves rounded up **[ASSUMPTION, U-P8]**. |
 | 26.5 | Cake (**10 personen**) for **4 people**, factor 0.4 | The list is built | Boter 80 g, suiker 80 g, zelfrijzende bloem 100 g, fondantchocolade 60 g, cacaopoeder 1.2 el, melk 1.2 el, vanillesuiker 0.8 zakjes, **eieren 1.6**, "1 el boter voor het glazuur" 0.4 el. Eggs are whole things: see 27.6. |
 | 26.6 | 26.1 was done | The catalogue recipe is opened | It still reads 300 g and "4 personen". Scaling changed only the list. **[STORY TC-MP-55, PRD INV-6]** |
-| 26.7 | Plan H is chosen for W01. Another meal is planned on Mon 11 Jan (week 2027-W02) | The W01 list is built | It holds the ingredients of the three W01 meals and **nothing from W02**. **[STORY TC-MP-53, PRD INV-20]** |
+| 26.7 | Plan H is chosen for W01. Another meal is planned on Mon 11 Jan (week 2027-W02) | The W01 list is built | It holds the ingredients of the three W01 meals and **nothing from W02**. **[STORY TC-MP-53, PRD INV-20, INV-29]** |
+| 26.8 | Household plan after the vote: **Stoofpot is chosen**. Lamsschenkel and Groentetaartje are still only proposed | The list is built | Only Stoofpot's ingredients are on the list. The proposed meals stay off. **[PRD INV-29]** |
+| 26.9 | A solo plan that was never shared: the planner adds Risotto for dinner on Tue 5 Jan | The list is built | Risotto is on the list with no extra "choose" step: a solo meal is chosen from the start. **[PRD INV-29. How the app knows a plan is solo: U-V9]** |
 
-**Not covered on purpose:** whether meals that are only *proposed* are on the list (26.7 uses chosen meals). See U-P9.
+**Decided (INV-29):** only chosen meals are on the list. What counts as a solo plan, and what happens when a plan is shared later, is U-V9 in [the voting examples](e02-voting-rule-examples.md#still-undecided).
 
 ## US-27 · To-taste items and whole pieces (INV-18, INV-25)
 
@@ -142,9 +144,9 @@ All of these use **Plan H at 4 people** (factor 1), unless said otherwise.
 | 31.4 | Plan H: tomatenblokjes 650 g (28.2) in 400 g tins. Schorseneren 750 g in 500 g. Cantharellen 250 g in 150 g. Gegrilde groenten 500 g in 300 g pots | Sent | **2 tins, 2 packs, 2 packs, 2 pots.** |
 | 31.5 | Plan H: parmezaan 100 g (28.1) in 150 g packs. Ricotta 120 g in 250 g. Hindestoofvlees 800 g in 500 g | Sent | **1, 1 and 2 packs.** |
 | 31.6 | Plan H: "4 lamsschenkels" in packs of 2. "4 verse vijgen" in a box of 4. Eggs: 1 in a box of 6 | Sent | **2 packs, 1 box, 1 box.** Counts against counted packs. **[ASSUMPTION: a count matches "(N stuks)"]** |
-| 31.7 | Risotto for 8 people: "8 el extra vierge olijfolie" against P031 sold in 500 ml | Sent | **Unit does not match** (el against ml). It stays on the list as unmatched, is not sent, and the user is told. **[STORY TC-MP-73]** |
+| 31.7 | Risotto for 8 people: "8 el extra vierge olijfolie" against P031 sold in 500 ml | Sent | **Unit does not match** (el against ml). It stays on the list marked "unit does not match", is not sent, and the user is told. **[STORY TC-MP-73, PRD INV-30]** |
 | 31.8 | Same: "30 cl witte wijn" against P069 in 750 ml | Sent | cl against ml: unmatched as written. Whether cl may be converted is open: **U-P3**. |
-| 31.9 | Plan H has "125 g rode ui" (P065, sold as "1 stuk") and "5 tomaten" (P082, sold as "500 g (tros)"). Risotto for 8 people has "800 g hokkaidopompoen" (P041, "1 stuk") | Sent | All three **unmatched**: grams against a piece, a count against a weight, grams against a piece. **[STORY TC-MP-73 as written]** |
+| 31.9 | Plan H has "125 g rode ui" (P065, sold as "1 stuk") and "5 tomaten" (P082, sold as "500 g (tros)"). Risotto for 8 people has "800 g hokkaidopompoen" (P041, "1 stuk") | Sent | All three **unmatched**: grams against a piece, a count against a weight, grams against a piece. Each stays on the list marked "unit does not match". **[STORY TC-MP-73, PRD INV-30]** |
 | 31.10 | The planner keeps the list for a physical store | They keep it | Nothing is sent. **[STORY TC-MP-63]** |
 | 31.11 | The planner sends the list | They send it | The stub receives each matched line as **product id and number of packs**, nothing else, and the user sees that it did. **[STORY TC-MP-64, DESIGN]** |
 
@@ -159,7 +161,7 @@ Plan H at 4 people has **55 recipe lines**. After merging they become **43 list 
 | **"To taste"** (what goes to the basket is open) | **2** | boter, olijfolie |
 | **No product found** | **1** | peper en zout |
 
-So a household run (TC-MP-66) that "sends the list to the basket stub" sends 24 lines and leaves 19 on the list. Whether that is the intended result is U-P4.
+So a household run (TC-MP-66) that "sends the list to the basket stub" sends 24 lines and leaves 19 on the list. The PM accepted this (INV-30): the 16 mismatches are marked "unit does not match", the 1 "no product found", and OKR-3 counts only the lines that can go.
 
 ---
 
@@ -172,29 +174,30 @@ These are **rule gaps and conflicts**. None has an example outcome above, or the
 | **U-P1** | **Piece yields.** The fallback "the people count multiplies the recipe" makes Rudolfjes for 4 people 100 cookies and 900 g butter (27.4). Is that intended? And the "pieces per person" branch has no real recipe to test on (27.5): can the PM give one example with numbers, for example what 2 people should get of a "12 stuks" recipe? | The Developer cannot tell a deliberate rule from a slip, and one branch is untestable. | US-27 | PM |
 | **U-P2** | **What is "a piece" that rounds up?** TC-MP-57 says 1.5 pieces becomes 2. Does that apply to countable lines (eggs, shallots, onions), to named counts (teentjes, takjes), or only to a recipe's piece yield? With whole people counts the fallback never produces a fraction, so the rule only bites on persons-based recipes. | Decides whether "1.6 eggs" shows as 1.6 or 2, and whether rounding comes before or after merging. | US-27, US-28 | PM |
 | **U-P3** | **Unit conversion.** cl, ml and l are not the same unit, and *el* and *kl* are not grams or millilitres. 28.8 and 28.9 stay two lines. Is there a conversion table, or do only identical units merge? | Decides 28.8, 28.9, 31.8, and the 29 spoon and centilitre lines. | US-28, US-31 | PM with Architect |
-| **U-P4** | **The pack-unit rule against the catalogue.** By my count 56 of the 120 lines with an amount would stay on the list (54 on units, 2 with no product), and 19 of the 43 lines in Plan H. Is that acceptable for the exercise, or does the PM want the catalogue's pack units changed to match the recipes' units (or a count-to-weight rule)? | Decides whether "send to basket" is useful at all, and what OKR-3 can measure. | US-31, US-33 | PM with PO |
+| **U-P4** | **Answered by the PM (Rik).** Accepted for the exercise: lines that cannot go to the basket stay on the list marked "no product found" or "unit does not match". 56 of the 120 lines with an amount, and 19 of the 43 lines in Plan H, are in this group. **[PRD INV-30]** | n/a | US-31, US-33 | PO aligns the story wording |
 | **U-P5** | **How a name finds a product.** (a) Dropping a leading unit word ("takjes", "plakken", "bol", "teentje"): 8 lines. (b) "peper en zout" as two lines: 4 lines. (c) The catalogue defect "sint -jakobsvruchten". (d) "teentje" and "teentjes" as one unit. (e) Water: marked and the user told, or silently left out. (f) Units shown in Dutch or English. | INV-22 says the lookup by name must work; the lookup rule is not written. | US-29, US-30 | PM (catalogue) with the Developer |
 | **U-P6** | **"To taste" lines and the basket.** Is a to-taste line matched to a product and shown? Is it sent to the basket, and with what quantity? Does "boter, to taste" merge with "20 g boter"? | 28.11 only covers two to-taste lines. | US-28, US-31 | PM |
 | **U-P7** | **People count.** The default before the planner chooses one, and the limits: 0, negative, 2.5, 1000, text. | Decides the first list the planner sees and the error cases. | US-25 | PM |
 | **U-P8** | **Rounding detail.** Half up or half even (1.25 l as 1.3 or 1.2)? Round after merging or before? Are packs counted from the exact amount or from the rounded one? | A number near a pack boundary can flip. | US-28, US-31 | PM with Architect |
-| **U-P9** | **Conflict: which meals go on the list.** US-26 (REQ-14.1) says "all meals planned in the week". The design (D13, C14) says "the plan's chosen meals only". What about a meal that is still only proposed? | Decides what 26.7 and the solo run list. Related to S3 in the [state diagrams](state-diagrams-plan-meal-share-link.md). | US-26, US-32 | PO with PM and Architect |
+| **U-P9** | **Answered by the PM (Rik).** Only chosen meals go on the list. Meals in a solo plan are chosen from the start. Proposed meals stay off. **[PRD INV-29]** What a "solo plan" is: new question U-V9 in the voting examples. | n/a | US-26, US-32 | PO rewords REQ-14.1 |
 
 ## What blocks which story
 
 | Story | Can start now | Needs a decision first |
 |---|---|---|
 | US-25 Set the number of people | Yes (25.1 to 25.3) | U-P7 for the default and limits |
-| US-26 A scaled shopping list | Yes (26.1 to 26.6) | **U-P9** for 26.7 |
+| US-26 A scaled shopping list | Yes (26.1 to 26.9) | none. The story wording needs updating (INV-29) |
 | US-27 To taste and whole pieces | Partly (27.1, 27.2) | **U-P1, U-P2** |
 | US-28 Merge and round | Mostly (28.1 to 28.3, 28.6, 28.7, 28.10) | U-P3, U-P5, U-P6, U-P8 |
 | US-29 Match to products | Partly (29.1) | **U-P5** |
 | US-30 List language | Yes (30.1) | U-P5(f) |
-| US-31 Keep or send to the basket | Mostly (31.1 to 31.7, 31.10, 31.11) | **U-P3, U-P4**, U-P6 |
-| US-32, US-33 End to end | Not yet | U-P4 decides what "passes" means |
+| US-31 Keep or send to the basket | Yes (31.1 to 31.7, 31.9 to 31.11) | U-P3, U-P6 |
+| US-32, US-33 End to end | Mostly. The Plan H table is the expected result | U-P3, U-P6. US-33 also needs U-V9 |
 
 ## To confirm with the team
 
 - The demo plans and numbers of people are mine, so a test may use others. The calculations hold for any.
 - The assumptions: 26.4 (halves round up), 27.6 (countable lines round up), 28.4 and 28.5 (unit words count as the same unit), 28.10 and 28.11 (unquantified "extra" and two to-taste lines), 31.6 (a count matches "(N stuks)").
 - The message wording ("no product found", "unmatched", the list language) is the PM's. The rules only ask that the user is told.
-- U-P1 to U-P9 above, in the order the stories need them: U-P9, U-P4 and U-P1 first.
+- U-P1 to U-P8 above, in the order the stories need them: U-P1 first, then U-P2 and U-P5. U-P4 and U-P9 are answered.
+- The wording the PM changed: US-26 (REQ-14.1) says "all meals planned in the week", INV-29 says chosen only. TC-MP-73 says "unmatched", INV-30 says "unit does not match". The PO should align the stories.
