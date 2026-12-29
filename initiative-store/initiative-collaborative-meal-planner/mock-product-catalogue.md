@@ -13,7 +13,7 @@ Built from the 11 catalogue recipes: 89 products cover all 139 ingredient lines 
 
 The names were cleaned by hand from the first generated draft: quantities, units and preparation words were removed ("gehakte munt" is "munt"), singular and plural spellings were merged, and recipe notes ("voor de frosting") were dropped. The last column lists the recipe wordings that match the product, so the lookup works by name.
 
-[ASSUMPTION: the pack sizes are placeholders and not real Xtra pack sizes. The PM should adjust them.]
+Pack sizes are typical Belgian supermarket sizes, rounded. They are approximate and not taken from real Xtra products. [ASSUMPTION: close enough for the exercise.]
 
 **Not products (never matched):** water, and "peper en zout", which is read as two lines (peper and zout).
 
@@ -42,7 +42,7 @@ The names were cleaned by hand from the first generated draft: quantities, units
 | P021 | vanille-extract | 50 ml | vanille-extract voor het beslag, kl vanille-extract voor de frosting |
 | P022 | cacaopoeder | 250 g | cacaopoeder |
 | P023 | camembert | 1 stuk (250 g) | camembert |
-| P024 | cantharellen | 250 g | cantharellen |
+| P024 | cantharellen | 150 g | cantharellen |
 | P025 | cayennepeper | 1 potje (40 g) | cayennepeper |
 | P026 | citroen | 1 stuk | kl geraspte citroenschil |
 | P027 | citroensap | 250 ml | citroensap |
@@ -66,7 +66,7 @@ The names were cleaned by hand from the first generated draft: quantities, units
 | P045 | knoflook | 1 bol | teentjes knoflook, knoflook voor de risotto |
 | P046 | kokospoeder | 200 g | kokospoeder |
 | P047 | kruidentuiltje | 1 stuk | kruidentuiltje |
-| P048 | lamsschenkels | 1 stuk | lamsschenkels |
+| P048 | lamsschenkels | 1 pak (2 stuks) | lamsschenkels |
 | P049 | laurier | 1 potje | laurierblaadjes |
 | P050 | melk | 1 l | lauwe melk |
 | P051 | mascarpone | 250 g | mascarpone |
@@ -90,7 +90,7 @@ The names were cleaned by hand from the first generated draft: quantities, units
 | P069 | witte wijn | 750 ml | witte wijn |
 | P070 | rodewijnazijn | 250 ml | rodewijnazijn |
 | P071 | romeinse sla of ijsbergsla | 1 stuk | romeinse sla of ijsbergsla |
-| P072 | room | 250 ml | room |
+| P072 | room | 200 ml | room |
 | P073 | roomkaas | 200 g | roomkaas |
 | P074 | rozemarijn | 1 bosje | rozemarijn |
 | P075 | tijm | 1 bosje | tijm, tijm voor de risotto |
@@ -98,13 +98,13 @@ The names were cleaned by hand from the first generated draft: quantities, units
 | P077 | sint-jakobsvruchten | 1 doos (6 stuks) | sint -jakobsvruchten |
 | P078 | stengelselder | 1 stuk | stengels selder |
 | P079 | radicchio | 1 stuk | stronkjes radicchio |
-| P080 | witloof | 500 g | stronkjes witloof |
+| P080 | witloof | 500 g (4 stuks) | stronkjes witloof |
 | P081 | suikerdecoratie | 1 potje | suikerdecoratie |
-| P082 | tomaten | 500 g | tomaten |
+| P082 | tomaten | 500 g (tros) | tomaten |
 | P083 | tomatenblokjes | 1 blik (400 g) | tomatenblokjes uit blik |
 | P084 | gegrilde groenten | 1 pot (300 g) | uitgelekte gegrilde groenten |
 | P085 | veenbessencompote | 1 pot (200 ml) | veenbessencompote |
 | P086 | verse vijgen | 1 doos (4 stuks) | verse vijgen |
-| P087 | wortelen | 1 kg | wortelen |
+| P087 | wortelen | 500 g | wortelen |
 | P088 | yoghurt | 500 g | yoghurt |
 | P089 | zachte geitenkaas | 1 stuk (150 g) | zachte geitenkaas |
