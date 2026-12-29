@@ -13,6 +13,7 @@ context:
   - initiative-store/epic-plan-my-week/ux-epic-meal-planner/EXPERIENCE.md
   - initiative-store/epic-plan-my-week/ux-epic-meal-planner/DESIGN.md
   - initiative-store/epic-plan-my-week/ux-epic-meal-planner/mockups/meal-planner-xtra.html
+  - initiative-store/epic-plan-my-week/ux-epic-meal-planner/assets/photos/photo-map.json
   - initiative-store/exercise/data/README.md
 after: []
 refined: true
@@ -54,8 +55,7 @@ The worked examples in the decisions companion are the test data. Moving and rem
 
 - Binding invariants: `INV-1` (details read, not copied), `INV-2` (catalogue untouched), `INV-3` (failed save is not shown as saved), `INV-4` (week and day rules), `INV-5` (language), `INV-6` (no source fetching).
 - Must not change: catalogue files, and the `pending/` record, which stays out of the recipe list.
-- In: a photo for each recipe (PO decision 2026-12-29: in scope for this story). The catalogue has no image field, so the photo files come from outside it.
-- Open question: where the photo files come from and whether Xtra may use them (OQ-6, owner Sofia and architecture). Until answered, the photo-fallback tile is shown.
+- In: a photo for each recipe (PO decision 2026-12-29: in scope for this story). The catalogue has no image field, so the photo files come from outside it: the 11 files in `ux-epic-meal-planner/assets/photos/`, mapped to recipes by `photo-map.json`. Photo rights are confirmed (OQ-6 closed, 2026-12-29).
 - Out: move and remove (next story).
 
 ## Verification
@@ -94,7 +94,7 @@ Verify: With the demo week 2027-W01 reached by stepping weeks, plan Pompoenrisot
 ## Notes
 
 - Design: the product is a native iOS and Android app (React Native); build the screens, states and messages as described in `EXPERIENCE.md` and `DESIGN.md` (context above). `EXPERIENCE.md` wins over the prototype if they differ.
-- Decision (UX proposed, PO accepted 2026-12-29): each recipe shows a photo, and photos are in scope for this story. The catalogue has no image field, so do not change catalogue files; keep photo files outside it. Show the photo-fallback tile described in `EXPERIENCE.md` where no photo is available. The photo source and usage rights are still open (OQ-6).
+- Decision (UX proposed, PO accepted 2026-12-29): each recipe shows a photo, and photos are in scope for this story. The catalogue has no image field, so do not change catalogue files; keep photo files outside it. Show the photo-fallback tile described in `EXPERIENCE.md` only when a photo is missing or fails to load. The photo files are in `ux-epic-meal-planner/assets/photos/` (11 files); `photo-map.json` maps each recipe to its photo. Photo rights are confirmed (2026-12-29).
 - Risk medium: it builds the whole first journey and its storage. Extra check beyond the criteria: run the restart check by fully quitting the app, not just sending it to the background.
 - Decision: 2026-12-29 — after a successful Save the app returns to the week and shows the new meal. The brief's journey ends "show updated week".
 - Decision: 2026-12-29 — build target is the iOS simulator first (architecture AD-1). Android is a stretch.

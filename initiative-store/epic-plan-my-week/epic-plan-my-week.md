@@ -101,7 +101,7 @@ The targets are proposed product validation targets for a fictional case, not cu
 - source — initiative-store/exercise/04-business-rules.md, BR1 to BR6
 - companion — initiative-store/epic-plan-my-week/business-rule-decisions.md
 - design — initiative-store/epic-plan-my-week/ux-epic-meal-planner/ux-epic-meal-planner.md (UX summary and open questions)
-- design — initiative-store/epic-plan-my-week/ux-epic-meal-planner/EXPERIENCE.md (screens, states, flows, messages; maps REQ-01 to REQ-17)
+- design — initiative-store/epic-plan-my-week/ux-epic-meal-planner/EXPERIENCE.md (screens, states, flows, messages; maps REQ-01 to REQ-21)
 - design — initiative-store/epic-plan-my-week/ux-epic-meal-planner/DESIGN.md (Xtra tokens, components, motion)
 - design — initiative-store/epic-plan-my-week/ux-epic-meal-planner/mockups/meal-planner-xtra.html (clickable prototype)
 - data — initiative-store/exercise/data/README.md
@@ -113,13 +113,12 @@ The targets are proposed product validation targets for a fictional case, not cu
 - Open question: KR3 (OKR-3) has no owning story. Owner: Sofia. Parked: it needs a two-week pilot outside the exercise.
 - Assumption: a locked-down work laptop may block installs, so design and architecture prefer a solution needing none (brief, working assumptions).
 - Design: UX design exists for both stories (Sally, 2026-12-29). Builders follow `EXPERIENCE.md` and `DESIGN.md` in the design folder. Architecture design (Winston) does not exist yet.
-- Decision: 2026-12-29 — recipe photos are included in the design (UX team decision, Sofia informed). The catalogue has no image field; where the photo files come from and whether Xtra may use them are open. PO decision 2026-12-29: photos are in scope for story 1 and are covered by REQ-19 (REQ-15 to REQ-17 are move, remove and invalid move; REQ-18 is the proposed confirm-and-undo). Still open: where the photo files come from and whether Xtra may use them (OQ-6); until answered the photo-fallback tile is shown.
+- Decision: 2026-12-29 — recipe photos are included in the design (UX team decision, Sofia informed). The catalogue has no image field. PO decision 2026-12-29: photos are in scope for story 1 and are covered by REQ-19. The 11 photo files are in `ux-epic-meal-planner/assets/photos/`, and `photo-map.json` there maps each recipe to its photo. Photo rights are confirmed (reported by Sally, 2026-12-29), so OQ-6 is closed. Photo files stay outside the catalogue (INV-2).
 - Decision: 2026-12-29 — the product is a native app for iOS and Android, built with React Native. There is no web or installable-PWA version (UX team decision, Sofia informed). Some wording in the brief and tickets assumes a browser (REQ-12 "browser or app", "same address", "normal window", a locked-down laptop). Sofia to align the wording and say how the team will run the app.
-- Decision: 2026-12-29 — removing a meal asks for confirmation and then offers Undo for a few seconds (UX team decision, Sofia informed). Not yet written as a requirement.
 - Decision: 2026-12-29 — the PO accepts the UX team's proposals: move across weeks, photos (REQ-19), and confirm-then-Undo for 5 seconds (REQ-18, REQ-20). REQ-21 covers a failed move or remove. This replaces the earlier "UX team decision, Sofia informed" wording above.
 - Decision: 2026-12-29 — the planner is a native mobile app (Expo React Native), iOS simulator first, Android a stretch (architecture AD-1). The browser wording in REQ-12 and its checks is replaced by "mobile app".
 - Decision: 2026-12-29 — Mary's suggestion to split story 1 is declined. The PO's rule decision 5 says the first story covers Q1 to Q3 together (REQ-08, REQ-09, REQ-11). Revisit if story 1 proves too big to build.
-- Decision: 2026-12-29 — design assumptions A1 to A20 are accepted, except A11 (bundled photos) applies only once photo files and rights are confirmed, and A14 (landscape) and A16 (large text) are parked as not reviewed.
+- Decision: 2026-12-29 — design assumptions A1 to A20 are accepted, except A11 (bundled photos), which applies now that the photo files and rights are confirmed, and A14 (landscape) and A16 (large text) are parked as not reviewed.
 - Decision: 2026-12-29 — OKR terms. "Without help" means the observer gives no hint beyond the task prompt. "Correctly name" means naming the exact recipe planned for the asked day. The retrieval task runs straight after the participant closes the planner.
 - Decision: 2026-12-29 — the plan lives on one device with no sync, and a meal has only a date, no mealtime.
 - Parked: a go or no-go rule and cost for the planner (PRD OQ-1) is a sponsor matter outside the exercise.

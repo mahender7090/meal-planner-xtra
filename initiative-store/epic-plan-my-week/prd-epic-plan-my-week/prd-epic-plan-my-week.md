@@ -73,7 +73,7 @@ flowchart LR
 REQ-01 to REQ-21 stand as written in the epic ticket and are settled; their ids are cited in the journeys above. The Product Owner accepted the proposals from this PRD and from the UX team on 2026-12-29 ([po-decisions-2026-12-29.md](../po-decisions-2026-12-29.md)):
 
 - **REQ-18 — Confirm removal, then undo:** the planner removes the meal on confirmation and offers Undo for 5 seconds.
-- **REQ-19 — Recipe photos:** each recipe shows its photo, with the photo-fallback tile where none is available. The photo source and rights are still open (OQ-6), so until they are answered every recipe shows the fallback tile.
+- **REQ-19 — Recipe photos:** each recipe shows its photo, with the photo-fallback tile where none is available. The 11 photo files are in the design's `assets/photos/` folder, and photo rights are confirmed (OQ-6 closed).
 - **REQ-20 — Undo restores:** Undo within 5 seconds restores the meal on its previous date.
 - **REQ-21 — Failed change:** a failed move or removal shows the meal as it was and tells the customer why.
 
@@ -115,7 +115,7 @@ Terms, defined by the Product Owner on 2026-12-29 in the epic notes: "without he
 | Other side | This epic needs or offers | Owner | If unavailable |
 | --- | --- | --- | --- |
 | Recipe catalogue (`recipes/*.recipe.jsonld`) | Needs read access to names and details; offers nothing back (INV-2) | Exercise data | Recipe details unavailable state, see [EXPERIENCE.md](../ux-epic-meal-planner/EXPERIENCE.md#state-patterns) |
-| Recipe photos on Libelle Lekker's site | Needs the pictures (REQ-19); rights unconfirmed | Product Owner and architecture | Photo-fallback tile in the design |
+| Recipe photos on Libelle Lekker's site | Needs the pictures (REQ-19); rights confirmed 2026-12-29 | Product Owner and architecture | Photo-fallback tile in the design |
 | Device storage and clock | Needs durable storage and the Europe/Brussels date | The device | Failed-save rule, REQ-13 |
 | Another epic | None. Shopping lists and recommendations are out | n/a | n/a |
 
@@ -162,7 +162,6 @@ Still open:
 | --- | --- | --- | --- | --- |
 | OQ-1 | What go/no-go rule and cost apply to the planner? | Sponsor (not named) | Before build decision | Whole epic |
 | OQ-2 | Who owns OKR-3, and how is it measured? Out of the exercise and unowned. | Sofia (PO) | Before the pilot | OKR-3 |
-| OQ-6 | Where do the photos come from, and may Xtra use them? Until then every recipe shows the fallback tile. | Sofia (PO) and architecture | Before build | REQ-19 |
 | OQ-9 | Should unreadable recipe details have their own requirement? (Failed move or remove is now REQ-21.) | Sofia (PO) | Before refinement | REQ-14 |
 
 Settled by the Product Owner on 2026-12-29 ([decisions](../po-decisions-2026-12-29.md)); she can reverse any of them:
@@ -172,6 +171,7 @@ Settled by the Product Owner on 2026-12-29 ([decisions](../po-decisions-2026-12-
 | OQ-3 | How are "without help" and "correctly name" defined? | Defined in the epic notes, see Instrumentation |
 | OQ-4 | Is retrieval tested straight after closing or after a delay? | Straight after the participant closes the planner |
 | OQ-5 | Is a mealtime per meal out, and does the plan sync across devices? | A meal has only a date, and the plan lives on one device with no sync |
+| OQ-6 | Where do the photos come from, and may Xtra use them? | The 11 files are in the design's `assets/photos/` folder; rights are confirmed (reported by Sally, 2026-12-29) |
 | OQ-7 | After Save, does the customer stay or return to the week? | Returns to the week and shows the new meal |
 | OQ-8 | How many seconds does Undo last? | 5 seconds |
-| OQ-10 | Design assumptions A1 to A20 | Accepted, except A11 (bundled photos) applies once photo rights are confirmed, and A14 (landscape) and A16 (large text) are parked as not reviewed |
+| OQ-10 | Design assumptions A1 to A20 | Accepted, except A11 (bundled photos), which now applies because photo rights are confirmed, and A14 (landscape) and A16 (large text) are parked as not reviewed |
