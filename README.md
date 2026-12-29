@@ -131,6 +131,8 @@ Do this **before** participants start, for every participant PC.
 
    ```
    setx ARTX_GITHUB_TOKEN "<the key>"
+
+   export ARTX_GITHUB_TOKEN "<the key>"
    ```
 
    Then restart Claude Desktop (a restart of the PC is safest). To check it is set without showing it, in PowerShell: `if ($env:ARTX_GITHUB_TOKEN) { "set" } else { "MISSING" }`.
