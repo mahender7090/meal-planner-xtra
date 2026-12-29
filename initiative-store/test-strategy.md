@@ -1,7 +1,7 @@
 # Test Strategy | Meal Planner (Plan my week)
 
 Author: Radha Krishna Maddukuru (Tester, team MK)
-Status: Draft v0.1. Stack, UI and storage are not decided yet, so tool choices are left open.
+Status: Draft v0.2 (updated 2026-12-29 after reading the PO's initiative, epics and stories). Stack, UI and storage are not decided yet, so tool choices are left open.
 Sources: `initiative-store/exercise/` files 01 to 05 and the recipe catalogue.
 
 ## 1. Purpose and scope
@@ -85,8 +85,8 @@ Priority: P1 = must pass for the first-slice demo, P2 = should pass, P3 = next s
 | R2-4 | A date outside the open week is rejected with a clear message and nothing is saved (BR1) | P1 |
 | R2-5 | An unknown or invalid recipe reference is rejected with a message and nothing is saved (BR2) | P1 |
 | R2-6 | Same recipe on two different days gives two separate entries (BR4) | P2 |
-| R2-7 | Save twice, and the same recipe twice on one day: behaviour depends on the analyst's decision (section 9), and the test is written once the rule is recorded | P2 |
-| R2-8 | More than one meal on one day: depends on the decision, as above | P2 |
+| R2-7 | Same recipe and same date, including pressing Save twice: no second entry, "already planned" message shown (INV-8, E01-REQ-08). Test with a rapid double click. | P1 |
+| R2-8 | Different recipe on a day that already holds a meal: both shown (E01-REQ-06) | P1 |
 
 ### R3: Persistence
 
@@ -117,7 +117,8 @@ Priority: P1 = must pass for the first-slice demo, P2 = should pass, P3 = next s
 |---|---|---|
 | R4-1 | Remove one meal: only that entry disappears, other meals and the recipe are unchanged (BR6) | P3 |
 | R4-2 | Move a meal to another day in the same week: it shows on the new day only, and persists after reload | P3 |
-| R4-3 | Move to a day outside the week: rejected or handled per the story's rule | P3 |
+| R4-3 | Move to any day in the same or another week is allowed (PO decision 2026-12-29): to Mon 11 Jan and to Sun 3 Jan (2026-W53) the meal lands there and the old day is empty | P3 |
+| R4-3b | Move onto a day that already holds the same recipe: meal stays on the old date and the "already planned" message shows (E02-REQ-04) | P3 |
 | R4-4 | Remove or move one of two entries with the same recipe: only the chosen one changes (BR4 and BR6) | P3 |
 | R4-5 | Failed save during move or remove: the last saved state stays intact | P3 |
 
@@ -152,17 +153,19 @@ Priority: P1 = must pass for the first-slice demo, P2 = should pass, P3 = next s
 
 The brief says the exercise does not validate these targets. We report observations, not pass or fail against them.
 
-## 9. Open decisions that block tests
+## 9. Decisions and open questions
 
-These come from `04-business-rules.md`. The analyst or team must decide, and the tester must not guess:
+**Decided by the PO on 2026-12-29** (see `initiative-plan-my-week/initiative-plan-my-week.md`, Notes):
+- A day can hold several planned meals.
+- The same recipe cannot be planned twice on the same date (INV-8). Different dates are allowed (INV-4).
+- A repeated Save of the same recipe and date adds no entry and shows an "already planned" message.
+- A planned meal can move to any day, in the same or another week.
 
-1. Can a day hold more than one planned meal?
-2. Is the same recipe twice on the same day allowed?
-3. What happens when Save is pressed twice?
-4. How does the product tell a duplicate submission from an intentional repeat (questions 2 and 3 can conflict)?
-5. Which of these does the first story need, and which can wait?
-
-Until they are decided, tests R2-7 and R2-8 are written as pending. Each decision is recorded with a worked example on catalogue data, including first and last day of the week and the days just outside it.
+**Still open (these block or shape tests):**
+- UX-1: wording and placement of the "already planned", "save failed" and "out of week" messages. Until answered, tests check that the message names the day and the recipe, not exact wording.
+- UX-2: does removing a meal ask for confirmation? Until answered, remove is immediate with no undo.
+- ARCH-1 and ARCH-2: UI and storage approach, and how identity and duplicate detection work. Tooling, the persistence tests (R3), and the security and performance checks below depend on this.
+- **No NFRs are written anywhere** (see section 16). I cannot give pass or fail for performance, availability or security until someone sets targets.
 
 ## 10. Entry and exit criteria
 
@@ -182,9 +185,70 @@ Each defect records: title, steps, expected and actual result, the data and date
 - For end-to-end tests, pick a browser automation tool that already works on the locked-down laptop. If none can be installed, fall back to a written manual script with the same steps and expected results.
 - TEA (BMad Test Architect) is not installed. If the facilitator adds it, revisit this document with it.
 
-## 13. Next steps
+## 13. Security checks (developer view)
 
-1. Review the PO's epics and stories for testability once shared.
-2. Agree the open decisions in section 9 with the analyst.
+Scope is a local, single-customer, no-login app, so the attack surface is small. Real threats are injection through data, leaking data out, and weak handling of stored data.
+
+| # | Check | How | Pri |
+|---|---|---|---|
+| S1 | No outbound network requests during normal use. The `isBasedOn` source is plain text and never fetched (E01-REQ-14, INV-7). | Browser network panel or a test that blocks the network and fails on any request | P1 |
+| S2 | Recipe text and stored data are rendered as text, never as HTML or script (no XSS). Use a test catalogue copy with `<script>` and `"><img onerror=...>` in name, ingredient and step fields. | Automated test plus manual check | P1 |
+| S3 | Corrupt, hand-edited or oversized stored plan data does not crash the app or run code. Unknown recipe `@id` in storage is handled (E01-REQ-15). | Tamper with the stored data, reload | P1 |
+| S4 | Input validation on the save path: date format, date inside week, `@id` in catalogue. Reject anything else without saving (E01-REQ-09, E01-REQ-10). | Negative tests with malformed dates (`2027-02-30`, empty, text) and fake `@id`s | P1 |
+| S5 | Stored data holds only the identity, date and recipe `@id`. No personal data, no recipe copy (INV-7). | Inspect storage | P1 |
+| S6 | No secrets or tokens in the repo, config or logs. `ARTX_GITHUB_TOKEN` stays outside the repo. | Secret scan before sharing | P1 |
+| S7 | Dependencies: keep third-party packages to a minimum. Check each against known vulnerabilities and licences. The locked-down laptop favours few or none. | Dependency audit once a stack is chosen | P2 |
+| S8 | Headers and hardening if served over HTTP: Content-Security-Policy that blocks external hosts, no inline script if avoidable, `X-Content-Type-Options`. | Config review | P2 |
+| S9 | Run `security-review` on each change set. | Skill | P1 |
+
+A formal penetration test is out of reach in this exercise. If this were going to production, it would be a human or vendor activity, and its sign-off belongs on the readiness checklist.
+
+## 14. Performance checks
+
+No performance targets exist. These are **proposed** targets for the team to confirm or change. They are my suggestions, not requirements.
+
+| # | Measure | Proposed target | How |
+|---|---|---|---|
+| P-1 | Planner opens and shows the week | under 1 s on the work laptop | Browser performance timings, 5 runs, median |
+| P-2 | Browse list of 11 recipes | under 200 ms to display | Same |
+| P-3 | Save a meal and see it on its day | under 200 ms | Same |
+| P-4 | Step to next or previous week | under 200 ms | Same |
+| P-5 | Open a planned meal and show recipe details | under 200 ms | Same |
+| P-6 | Plan with many meals (for example 200 meals across 52 weeks), then reopen | open and week switch stay within the targets above, with no growth in load time per week | Seed the storage with generated data |
+| P-7 | Catalogue loaded once, not per action | one read per session (or cached) | Check network and file reads |
+| P-8 | Memory: no growth over 100 week switches | flat heap | Browser memory profile (optional) |
+
+Performance tests need only simple timing scripts, with no new tools. Results go into a table (date, build, machine, median, worst) so they can be pasted into the readiness checklist.
+
+## 15. Run readiness (developer view)
+
+Checks that someone else can run, support and recover the app. The full production gates (CAB, pen test, go-live dependencies) are covered in the Production Readiness and Service Operating Model draft, not yet written.
+
+| # | Check | Pri |
+|---|---|---|
+| RR1 | A clean machine can start the app from written steps in under 10 minutes, with nothing installed beyond what the laptop has | P1 |
+| RR2 | One documented command to run all tests, and one to start the app. Both go in AGENTS.md "Running and verifying" via the facilitator, since I cannot edit that file. | P1 |
+| RR3 | Clear user-visible errors (save failed, recipe not found, storage blocked). None are silent. | P1 |
+| RR4 | Diagnostics: errors are logged to the browser console with enough context (action, date, recipe `@id`) and never contain secrets | P2 |
+| RR5 | Data lifecycle: what happens when the user clears browser data, or a storage format changes between versions. Document it, and add a version number to the stored format. | P2 |
+| RR6 | Rollback: previous version can be restored without losing the stored plan (storage format is backward compatible) | P3 |
+| RR7 | Known limitations documented: private windows do not persist, data is per browser and per device, one simulated customer | P1 |
+| RR8 | Runbook page: how to start, how to check it works (smoke test = the Verify steps in story 1), and where to look when it fails | P2 |
+
+## 16. Gaps found in the plan (for the PO and architect)
+
+1. **No NFRs.** Not in the brief, the initiative or the stories. Performance (section 14), availability, browser support, accessibility and security (section 13) have no agreed targets. Suggest the PO or architect add an NFR list, or confirm that section 14 targets apply.
+2. **Story IDs.** The stories in both epics use `id: 1`, and E01-REQ-01, -05 and -08 are used on two rows each. This is probably intentional grouping, but traceability from a test to a single requirement is weaker. Suggest unique requirement IDs.
+3. **Messages and UX undecided** (UX-1 to UX-3). Tests for message content can only check meaning, not wording.
+4. **Architecture undecided** (ARCH-1, ARCH-2). The developer cannot start, and my persistence, security and performance tests cannot be made concrete.
+5. **Story 1 is large**: 12 requirement groups and medium risk. Consider splitting (see the week, plan a meal, validation and refusal, persistence), so each part can be tested and accepted on its own.
+6. **Fault injection** (E01-REQ-11) needs a way to make storage fail on demand. Ask the architect for a test seam (an injectable storage adapter) in the design.
+7. **Clock control** needs the same: an injectable "today" so tests can run at fixed dates, including the Brussels time zone.
+
+## 17. Next steps
+
+1. Get the architect's answers to ARCH-1 and ARCH-2, and raise gaps 1, 5, 6 and 7 with the PO and architect.
+2. Confirm or change the proposed performance targets and the security checks.
 3. Turn P1 conditions into automated tests with Amelia once the stack exists.
 4. Run the exploratory charters after the first slice.
+5. Draft the Production Readiness and Service Operating Model document.
