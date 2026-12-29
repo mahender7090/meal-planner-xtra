@@ -1,0 +1,19 @@
+# A container's agreed children, in its tickets/ folder; tickets.py ignores unknown keys.
+# Table order is build order. `id` is permanent, never reused.
+
+[[epic]]
+id = 1
+slug = "epic-weekly-planner"
+title = "Weekly Planner"
+description = "A customer opens a week, browses the catalogue, schedules a recipe on a day, and finds it again later — including after a full restart — with full recipe detail available."
+covers = ["CAP-1", "CAP-2", "CAP-3", "CAP-4"]
+okrs = ["OKR-1", "OKR-2", "OKR-3"]
+
+[[epic]]
+id = 2
+slug = "epic-change-your-plans"
+title = "Change Your Plans"
+description = "A customer moves or removes a planned meal without touching the original recipe or any other planned meal."
+covers = ["CAP-5"]
+okrs = ["OKR-3"]
+after = [{ epic = 1, needs = "the planned-meal identity model (INV-4) and a verified E01 (R1-R3, R5)" }]
