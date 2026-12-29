@@ -18,8 +18,22 @@ The team's changes are now in these local files: the epic, story 1, the plan, an
 
 Git still sees the branches as unmerged, so the facilitator must combine them. Sofia's files already hold the combined result, so this should be a quick step.
 
-## Open for Sofia
+## Review of the team's requests
 
-- Mary suggests splitting story 1 into two (see `review-story-1-sizing`). Not decided.
-- Mary's design assumptions A1 to A20 need confirming.
-- Photo source and rights.
+| Request | Outcome | Reason |
+| --- | --- | --- |
+| Split story 1 (Mary) | Declined | The PO decided the first story covers Q1 to Q3 together, so the split would leave a very thin second slice. Revisit if story 1 proves too big. |
+| Photos need a check (Mary gap 1) | Accepted | Fallback tile check added to story 1. |
+| REQ-12 check says browser (gap 2) | Done | Wording says mobile app. |
+| REQ-13 check method (gap 3) | Accepted | Now an automated test with an injected failing store. |
+| Architecture in story context (gap 4) | Done | Both stories link it. |
+| Design assumptions A1 to A20 (gap 5) | Accepted, with A11 only once photo rights are confirmed; A14 and A16 parked | They match the brief. |
+| Define "without help" and "correctly name" (gap 6) | Defined in the epic notes | Needed to score OKR-1 and OKR-2 the same way twice. |
+| New Year date test first (gap 7) | Noted in story 1 | |
+| Single device, no sync (PRD OQ-5) | Accepted | One simulated customer. |
+
+## Still open
+
+- Photo source and Xtra's right to use the photos.
+- OKR-3 owner (out of the exercise).
+- Go or no-go rule and cost (sponsor).

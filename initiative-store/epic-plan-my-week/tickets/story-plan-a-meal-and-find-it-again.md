@@ -95,3 +95,4 @@ Verify: With the demo week 2027-W01 reached by stepping weeks, plan Pompoenrisot
 - Decision: 2026-12-29 — after a successful Save the app returns to the week and shows the new meal. The brief's journey ends "show updated week" (made by the assistant for the PO, to confirm).
 - Decision: 2026-12-29 — build target is the iOS simulator first (architecture AD-1). Android is a stretch.
 - Risk medium: it builds the whole first journey and its storage. Extra check beyond the criteria: run the restart check by fully quitting the app, not just sending it to the background.
+- Check first: the New Year date test (set today to 3 January 2027, expect week 2026-W53), because the iOS runtime's Brussels time zone support is unverified (architecture, open questions).
