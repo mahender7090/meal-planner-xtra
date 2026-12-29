@@ -1,0 +1,89 @@
+scalar Date                       # "YYYY-MM-DD", no time
+
+enum Slot { BREAKFAST LUNCH DINNER SNACK }
+
+type Query {
+  weekContaining(date: Date!): Week!   # app sends today, read in Europe/Brussels
+  week(id: ID!): Week!                 # id like "2026-W53"
+  recipes: [RecipeSummary!]!           # sorted by name
+  recipe(id: ID!): Recipe              # null when not in the catalogue
+}
+
+type Week {
+  id: ID!
+  startDate: Date!                     # Monday
+  endDate: Date!                       # Sunday
+  previousWeekId: ID!
+  nextWeekId: ID!
+  days: [Day!]!                        # always 7, Monday to Sunday
+}
+
+type Day { date: Date!  meals: [PlannedMeal!]! }   # sorted: slot order, then created order
+
+type PlannedMeal {
+  id: ID!
+  date: Date!
+  slot: Slot!
+  recipe: Recipe                       # null only if the recipe left the catalogue
+}
+
+type RecipeSummary { id: ID!  name: String! }
+
+type Recipe {
+  id: ID!                              # the catalogue @id
+  name: String!
+  category: String
+  yield: String
+  ingredients: [String!]!
+  steps: [String!]!                    # in position order
+  source: String                       # text only, never a link target (INV-9)
+}
+
+type Mutation { addPlannedMeal(input: AddPlannedMealInput!): AddPlannedMealPayload! }
+
+input AddPlannedMealInput {
+  weekId: ID!
+  recipeId: ID!
+  date: Date!
+  slot: Slot                           # nullable on purpose: the backend returns SLOT_REQUIRED
+  confirmed: Boolean                   # true after the customer accepts a repeat prompt (S2)
+}
+
+type AddPlannedMealPayload {
+  meal: PlannedMeal                    # set only when saved
+  needsConfirmation: Boolean!          # true: nothing saved, ask, then resend with confirmed
+  userErrors: [UserError!]!
+}
+
+type UserError { code: String!  message: String! }   # message in English, built by the BFF
+
+extend type Mutation {
+  movePlannedMeal(input: MovePlannedMealInput!): MovePlannedMealPayload!
+  removePlannedMeal(input: RemovePlannedMealInput!): RemovePlannedMealPayload!
+  restorePlannedMeal(input: RestorePlannedMealInput!): RestorePlannedMealPayload!   # Undo of a removal
+}
+
+input MovePlannedMealInput {
+  weekId: ID!
+  mealId: ID!
+  date: Date!
+  slot: Slot!
+  confirmed: Boolean          # true after the repeat prompt, and for Undo of a move
+}
+type MovePlannedMealPayload {
+  meal: PlannedMeal           # set only when saved
+  needsConfirmation: Boolean!
+  userErrors: [UserError!]!
+}
+
+input RemovePlannedMealInput { weekId: ID!  mealId: ID! }
+type RemovePlannedMealPayload { removedMealId: ID  userErrors: [UserError!]! }
+
+input RestorePlannedMealInput {
+  weekId: ID!
+  mealId: ID!                 # the id the meal had before it was removed (INV-10)
+  recipeId: ID!
+  date: Date!
+  slot: Slot!
+}
+type RestorePlannedMealPayload { meal: PlannedMeal  userErrors: [UserError!]! }
