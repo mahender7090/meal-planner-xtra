@@ -35,7 +35,7 @@ export interface ServiceAnswer {
  * @throws ServiceUnavailableError when the service is down, is too slow, or does not answer with JSON.
  */
 export async function callService(
-  method: "GET" | "PUT" | "PATCH" | "DELETE",
+  method: "GET" | "PUT" | "PATCH" | "DELETE" | "POST",
   url: string,
   options: CallOptions,
   content?: unknown,

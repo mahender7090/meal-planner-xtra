@@ -44,16 +44,16 @@ function readSlot(slot: unknown): MealSlot | undefined {
  * @param week The ISO year-week that is open in the user app.
  * @param mealId The id that the user app made for this meal.
  * @param content The content of the request, which can have any form.
- * @returns The meal, with the state "chosen" because the planner adds it directly.
+ * @returns The meal. Its state is "chosen" when the user app sends no state.
  * @throws InvalidWeekError when the week does not exist.
- * @throws InvalidMealError when the id, the date, the slot or the recipe is missing or wrong.
+ * @throws InvalidMealError when the id, the date, the slot or the recipe is missing or wrong, or when the state is wrong.
  */
 export function readNewMeal(plannerId: string, week: string, mealId: string, content: unknown): NewMeal {
   const dates = datesOfWeek(week);
   if (!UUID_FORM.test(mealId)) {
     throw new InvalidMealError("The meal id must be a UUID in lower case.");
   }
-  const { date, slot, recipeId } = (content ?? {}) as { date?: unknown; slot?: unknown; recipeId?: unknown };
+  const { date, slot, recipeId, state = "chosen" } = (content ?? {}) as Record<string, unknown>;
   if (typeof recipeId !== "string" || recipeId === "") {
     throw new InvalidMealError("Choose a recipe.");
   }
@@ -67,7 +67,11 @@ export function readNewMeal(plannerId: string, week: string, mealId: string, con
   if (!chosenSlot) {
     throw new InvalidMealError("Choose a meal slot: breakfast, lunch or dinner.");
   }
-  return { id: mealId, plannerId, week, date, slot: chosenSlot, recipeId, state: "chosen" };
+  // A suggested meal comes from another user, so the planner can only add proposed and chosen meals.
+  if (state !== "proposed" && state !== "chosen") {
+    throw new InvalidMealError("Add the meal as proposed or as chosen.");
+  }
+  return { id: mealId, plannerId, week, date, slot: chosenSlot, recipeId, state };
 }
 
 /**

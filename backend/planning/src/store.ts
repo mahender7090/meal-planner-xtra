@@ -125,7 +125,9 @@ export class PlanStore {
   }
 
   /**
-   * Looks for a meal that an earlier attempt already saved.
+   * Looks for a meal that an earlier attempt already saved. A different state
+   * is not a conflict, because the planner can choose a proposed meal before a
+   * late repeat of the proposal arrives.
    *
    * @param meal The meal that the user wants to save.
    * @returns The saved meal, or undefined when the id is not in use.
@@ -210,6 +212,26 @@ export class PlanStore {
         .prepare("UPDATE planned_meal SET date = ?, slot = ? WHERE id = ?")
         .run(moved.date, moved.slot, mealId);
       return moved;
+    });
+  }
+
+  /**
+   * Marks one planned meal as chosen. The other meals stay as they are, so
+   * other proposals for the same day stay proposed.
+   *
+   * @param plannerId The id of the planner.
+   * @param week The ISO year-week of the plan.
+   * @param mealId The id of the meal.
+   * @returns The chosen meal, or undefined when this plan does not have the meal.
+   */
+  chooseMeal(plannerId: string, week: string, mealId: string): PlannedMeal | undefined {
+    return this.#inTransaction(() => {
+      const meal = this.mealsOfWeek(plannerId, week).find(({ id }) => id === mealId);
+      if (!meal) {
+        return undefined;
+      }
+      this.#database.prepare("UPDATE planned_meal SET state = 'chosen' WHERE id = ?").run(mealId);
+      return { ...meal, state: "chosen" };
     });
   }
 

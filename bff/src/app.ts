@@ -72,12 +72,12 @@ interface MealRoute {
 }
 
 /**
- * Asks the planning service to add, move or remove one planned meal.
+ * Asks the planning service to add, move, choose or remove one planned meal.
  *
  * @param settings The addresses of the services.
  * @param request The request of the user app.
  * @param reply The answer to the user app.
- * @param method PUT to add a meal, PATCH to move it, or DELETE to remove it.
+ * @param method PUT to add a meal, PATCH to move it, POST to choose it, or DELETE to remove it.
  * @param content The checked fields of the request, or undefined when the request needs no content.
  * @returns The answer of the planning service, or status 503 when that service gives no answer.
  * @throws ServiceUnavailableError when the identity service gives no usable answer.
@@ -86,7 +86,7 @@ async function changePlan(
   settings: BffSettings,
   request: FastifyRequest<MealRoute>,
   reply: FastifyReply,
-  method: "PUT" | "PATCH" | "DELETE",
+  method: "PUT" | "PATCH" | "POST" | "DELETE",
   content?: Record<string, unknown>,
 ): Promise<FastifyReply> {
   const { week, mealId } = request.params;
@@ -94,8 +94,8 @@ async function changePlan(
   const planner = await plannerAddress(settings, options);
   let answer: ServiceAnswer;
   try {
-    const url = `${planner}/weeks/${encodeURIComponent(week)}/meals/${encodeURIComponent(mealId)}`;
-    answer = await callService(method, url, options, content);
+    const meal = `${planner}/weeks/${encodeURIComponent(week)}/meals/${encodeURIComponent(mealId)}`;
+    answer = await callService(method, method === "POST" ? `${meal}/choose` : meal, options, content);
   } catch (error) {
     request.log.error(error);
     const subject = method === "PUT" ? "meal" : "change";
@@ -163,15 +163,19 @@ export function buildBff(settings: BffSettings, logger = false): FastifyInstance
   });
 
   app.put<MealRoute>("/api/weeks/:week/meals/:mealId", async (request, reply) => {
-    // Only these three fields go to the planning service, so the client cannot set a planner or a state.
-    const { date, slot, recipeId } = (request.body ?? {}) as { date?: unknown; slot?: unknown; recipeId?: unknown };
-    return changePlan(settings, request, reply, "PUT", { date, slot, recipeId });
+    // Only these four fields go to the planning service, so the client cannot set a planner.
+    const { date, slot, recipeId, state } = (request.body ?? {}) as Record<string, unknown>;
+    return changePlan(settings, request, reply, "PUT", { date, slot, recipeId, state });
   });
 
   app.patch<MealRoute>("/api/weeks/:week/meals/:mealId", async (request, reply) => {
     const { date, slot } = (request.body ?? {}) as { date?: unknown; slot?: unknown };
     return changePlan(settings, request, reply, "PATCH", { date, slot });
   });
+
+  app.post<MealRoute>("/api/weeks/:week/meals/:mealId/choose", async (request, reply) =>
+    changePlan(settings, request, reply, "POST"),
+  );
 
   app.delete<MealRoute>("/api/weeks/:week/meals/:mealId", async (request, reply) =>
     changePlan(settings, request, reply, "DELETE"),

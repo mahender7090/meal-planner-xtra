@@ -22,6 +22,16 @@ interface MealRoute {
 }
 
 /**
+ * Explains to the user that a meal is not in the open week.
+ *
+ * @param week The ISO year-week that is open in the user app.
+ * @returns The explanation.
+ */
+function mealNotInPlan(week: string): { message: string } {
+  return { message: `This meal is not in the plan of week ${week}.` };
+}
+
+/**
  * Tells the user that the database could not store a change.
  *
  * @param error The problem. A problem that the user can solve goes on to the error handler of the server.
@@ -122,7 +132,17 @@ export function buildPlanning(store: PlanStore, settings: PlanningSettings, logg
     const move = readMealMove(week, request.body);
     try {
       const moved = store.moveMeal(plannerId, week, mealId, move);
-      return moved ?? reply.code(404).send({ message: `This meal is not in the plan of week ${week}.` });
+      return moved ?? reply.code(404).send(mealNotInPlan(week));
+    } catch (error) {
+      return answerFailedSave(error, request, reply, "change");
+    }
+  });
+
+  app.post<MealRoute>("/planners/:plannerId/weeks/:week/meals/:mealId/choose", async (request, reply) => {
+    const { plannerId, week, mealId } = request.params;
+    datesOfWeek(week);
+    try {
+      return store.chooseMeal(plannerId, week, mealId) ?? reply.code(404).send(mealNotInPlan(week));
     } catch (error) {
       return answerFailedSave(error, request, reply, "change");
     }

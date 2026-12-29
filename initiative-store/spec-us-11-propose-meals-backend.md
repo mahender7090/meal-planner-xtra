@@ -41,7 +41,7 @@ The planner can propose several meals for one day, and can later choose one of t
 - **REQ-03:** IF the state has another value, also `suggested`, THEN the system shall save nothing and shall return status 400 with a clear message (design D8).
 - **REQ-04:** The rules for a new meal shall also apply to a proposed meal: a date in the week, a slot, a catalogue recipe, and not the same recipe twice in one slot. This is also true when one of the two meals is proposed and the other is chosen.
 - **REQ-05:** The system shall accept several proposed meals for one day, in the same slot or in different slots.
-- **REQ-06:** WHEN the user app sends the same meal again, the system shall return the saved meal and shall not change its state. A late repeat of a proposal thus cannot undo a choice.
+- **REQ-06:** WHEN the user app sends the same meal again, the system shall return the saved meal and shall not change its state. A late repeat of a proposal thus cannot undo a choice. This is also true when the user app sends another state with the same id. The user app must show the state that is in the answer.
 
 **Choose a proposed meal (BFF, new call `POST /api/weeks/{week}/meals/{mealId}/choose`, without content)**
 
