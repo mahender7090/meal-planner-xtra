@@ -94,6 +94,11 @@ The PRD is a sound base for E01 to E04 and reads well. It is **not yet ready to 
   - Answer: Decision: go with the architect's default (D13). Each mock product carries a pack size and unit; the basket quantity is the number of packs, rounded up; an item whose unit does not match the pack unit stays on the list unmatched. An item with no matching product stays on the list marked "no product found", is not sent to the basket, and the user is told (INV-26, INV-27, Rik's PRD). (Suresh, Product Owner, 2026-12-29)
 - The architect's other open questions (SD-Q7, SD-Q9, SD-Q10, SD-Q14 to SD-Q17, SD-Q19) are listed on the Open questions tab of the traceability workbook.
 
+## G. Raised by the UX team, answered by the PM
+
+- **UX-Q1. Do we want to change to other meal timings?** The add-meal screen shows the chips All recipes, Hapje, Voorgerecht, Hoofdgerecht and Dessert ([screenshot](ux-q1-recipe-filter-chips.png)).
+  - Answer: Decision: no change to meal timings. The chips are a recipe filter, to browse the catalogue by course. The slots (breakfast, lunch, dinner, INV-28) say when a meal is eaten and are chosen after the user picks a day. Both stay: filter by course, then pick the slot. A dinner can hold a voorgerecht, hoofdgerecht and dessert. The screen must keep the two clearly separate. (Rik, PM, 2026-12-29)
+
 ## Suggested epic order, to confirm after the answers
 E01 plan and propose (brief's first slice first), then E03 productise, then E02 share and vote, then E04 list to basket.
 - Confirm or change: Decision: order E01, E03, E02, E04.
