@@ -65,17 +65,17 @@ The PRD is a sound base for E01 to E04 and reads well. It is **not yet ready to 
 
 ## D. Added by the PO review
 16. **Brief's working assumptions.** `02` settles: "today" is the device clock in Europe/Brussels; a week is an ISO year-week, Monday to Sunday (1 to 3 January 2027 are week 2026-W53); the week view needs previous and next stepping; screen text is English and recipe content stays Dutch; a restart means closing and reopening the browser (not a private window); no installs on a locked-down laptop. None is in the PRD. Adopt them, or say which do not apply to the sharing and shopping-list parts.
-    - Answer:
+    - Answer: Decision: adopt all. They become INV-19.
 17. **How the key results are tested in this exercise.** OKR-1 to OKR-3 are measured "in production", but the exercise has one simulated customer and no production. The brief asks the team to explain how it would test the hypothesis with customers. What is the exercise-level check for each OKR, and what is only a post-launch measure? Also confirm that KR2 (find a plan again) and KR3 (repeat use) stay as OKRs or counter-metrics beside CM-1.
-    - Answer:
+    - Answer: Decision: each OKR gets an exercise check plus a post-launch measure (see the OKRs section). KR2 and KR3 are added as counter-metrics CM-2 and CM-3 beside CM-1.
 18. **What is a plan?** The PRD says a plan covers "a few days or a week". The brief's information model says a meal plan is one customer's plan for one calendar week. Is a plan always one ISO week? What if a few days cross a week boundary? What does the share link share: one week or several?
-    - Answer:
+    - Answer: Decision: a plan is one ISO week; the link shares that week only; days crossing a week boundary become two plans (INV-20).
 19. **Voters in the information model.** The brief's model has one simulated customer and no voter. Where does a vote live in the data (own record, tied to plan, day, recipe and a voter name or device), and does a vote refer to a recipe by `@id` like a planned meal? Confirm so BR2 and BR4 (same recipe on different dates, each its own identity) still hold when a meal is proposed or chosen.
-    - Answer:
+    - Answer: Decision: a vote is its own record tied to plan, day, recipe `@id` and voter name, so BR2 and BR4 still hold (INV-21).
 20. **Owner of the basket question.** The PRD gives open question 3 (OQ-3, how the list reaches the existing basket) to the Architect, but question 15 asks John whether E04 is in this exercise at all. Settle scope first (John), then the how (Winston). Confirm that order.
-    - Answer:
+    - Answer: Decision: confirmed. Scope first (E04 is a stub, decided by the PM), then how (Winston). OQ-3 is rewritten in that order.
 21. **Language of the shopping list.** Recipe content is Dutch and screen text is English. Is the shopping list English labels over Dutch ingredient names, and is the mock product catalogue Dutch or English?
-    - Answer:
+    - Answer: Decision: English labels, Dutch ingredient and product names; the mock catalogue uses the Dutch names (INV-22).
 
 ## E. Not for John (route separately)
 - **Winston (architect), fresh chat:** a shared link with voting from other devices needs something shared between devices. The brief assumes one customer, local storage and a locked-down laptop with no installs. Decide whether sharing is real or simulated before the share-and-vote epic is written. Also the vote clock, if it must be the same for everyone.
