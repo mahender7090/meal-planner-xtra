@@ -1,0 +1,27 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Customers plan and keep meals on a week"
+description = "A customer sees a week, steps between weeks, schedules catalogue recipes on its days, and finds the saved meals on the same days after a full restart. Duplicates, wrong dates, unknown recipes and failed saves are refused with a clear message."
+verify = "In the week of 4 January 2027 a customer schedules two recipes on Tuesday and the first again on Thursday; a second Tuesday save of the first recipe shows the already-planned message; after quitting and reopening the browser or app, all three meals are on the same days."
+covers = ["E01-REQ-01", "E01-REQ-02", "E01-REQ-03", "E01-REQ-04", "E01-REQ-05", "E01-REQ-06", "E01-REQ-07", "E01-REQ-08", "E01-REQ-09", "E01-REQ-10", "E01-REQ-11", "E01-REQ-12"]
+okrs = ["OKR-1", "OKR-2", "OKR-3"]
+invariants = ["INV-1", "INV-2", "INV-3", "INV-4", "INV-5", "INV-8"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Customers read the recipe of a planned meal"
+description = "A customer opens a planned meal and reads its recipe name, category, yield, ingredients and steps, taken from the catalogue and never copied into the plan."
+verify = "Opening the Tuesday meal in the week of 4 January 2027 shows Pompoenrisotto met pecorino with its category, yield, ingredients and steps from the catalogue file; the saved plan holds only the recipe reference."
+covers = ["E01-REQ-13", "E01-REQ-14", "E01-REQ-15"]
+okrs = ["OKR-1", "OKR-2"]
+invariants = ["INV-7"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true

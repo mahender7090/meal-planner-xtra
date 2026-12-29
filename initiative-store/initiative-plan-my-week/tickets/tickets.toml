@@ -1,0 +1,16 @@
+[[epic]]
+id = 1
+slug = "epic-plan-meals-on-a-week"
+title = "Customers plan meals on a week and find them again"
+description = "A customer sees a week, schedules catalogue recipes on its days, reopens the same week later and opens a planned meal to read its recipe."
+covers = ["R1", "R2", "R3", "R5"]
+okrs = ["OKR-1", "OKR-2", "OKR-3"]
+
+[[epic]]
+id = 2
+slug = "epic-change-my-plans"
+title = "Customers change their plans"
+description = "A customer moves or removes a planned meal and nothing else in the plan or the recipe changes."
+covers = ["R4"]
+okrs = ["OKR-3"]
+after = [{ epic = 1, needs = "saved planned meals verified end to end" }]
