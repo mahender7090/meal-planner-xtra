@@ -41,3 +41,9 @@ Git still sees the branches as unmerged, so the facilitator must combine them. S
 - Photo source and Xtra's right to use the photos.
 - OKR-3 owner (out of the exercise).
 - Go or no-go rule and cost (sponsor).
+
+## Follow-up for the plan (tickets.toml)
+
+Sofia chose to keep Sally's version of `tickets/tickets.toml` unchanged to avoid a conflict. After the branches are combined, update two lines:
+- Story 1, `verify`: "restart the browser" should read "restart the mobile app".
+- Story 2, `covers`: add REQ-18, REQ-20 and REQ-21 so it matches `story-change-my-mind.md` and the epic. The coverage check flags this mismatch until then.
