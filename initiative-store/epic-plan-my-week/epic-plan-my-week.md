@@ -57,8 +57,8 @@ These are proposed validation targets for the fictional case, not current Xtra r
 - **REQ-10 — Save failure (BR5):** IF saving fails, THEN the planner shall show the message "Problem saving the Meal. Please try again", shall not show the meal as saved and shall leave the last saved plan intact.
 - **REQ-11 — Persistence (R3, BR5):** WHEN the customer reloads the page, or fully quits the browser and opens it again in a normal window at the same address, and opens the same week, the planner shall show each saved meal on its saved date.
 - **REQ-12 — Recipe details (R5):** WHEN the customer opens a planned meal, the planner shall read its recipe from the catalogue by `@id` at that moment and shall show name, category, yield, ingredients and preparation steps as text.
-- **REQ-13 — Number of persons (R5):** WHEN the planner shows recipe details, the planner shall show a dropdown for the number of persons that changes nothing in the ingredient amounts and is not saved with the plan.
-- **REQ-14 — Move a meal (R4, BR6):** WHEN the customer moves a planned meal to another date in the shown week, the planner shall change only that meal's date and shall leave the recipe and all other meals unchanged.
+- **REQ-13 — Yield as written (R5):** WHEN the planner shows recipe details, the planner shall show the recipe's yield exactly as the catalogue holds it (for example "4 personen", "25 stuks") and shall show no number-of-persons control. (Replaces the earlier persons dropdown; decision 2026-12-29.)
+- **REQ-14 — Move a meal (R4, BR6):** WHEN the customer moves a planned meal to another date in the shown week, the planner shall change only that meal's date and shall leave the recipe and all other meals unchanged; IF the chosen date already holds the same recipe, THEN the planner shall show the REQ-08 confirmation before moving, and WHEN the customer selects "Cancel", the planner shall leave the meal on its original date.
 - **REQ-15 — Remove a meal (R4, BR6):** WHEN the customer removes a planned meal, the planner shall delete only that meal and shall leave the recipe and all other meals unchanged.
 
 - **REQ-16 (OKR-1) — First-use planning:** WHEN a first-time customer is asked to schedule three meals on three different days from the weekly view, the planner shall let the customer finish within three minutes without help.
@@ -70,7 +70,7 @@ These are proposed validation targets for the fictional case, not current Xtra r
 | Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants | OKRs Moved |
 | --- | --- | --- | --- | --- |
 | **S1** | See the week, add one recipe to a day, reload and find it on that day | REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06, REQ-07, REQ-10, REQ-11, REQ-16, REQ-17 | INV-1, INV-2, INV-3, INV-4 | OKR-1, OKR-2 |
-| **S2** | Open a planned meal and read its recipe | REQ-12, REQ-13 | INV-1, INV-4, INV-5 | OKR-2 |
+| **S2** | Open a planned meal and read its recipe, with its yield as written | REQ-12, REQ-13 | INV-1, INV-4, INV-5 | OKR-2 |
 | **S3** | Plan several meals, with a confirmation when a recipe repeats on a day | REQ-08, REQ-09, REQ-16 | INV-1, INV-3 | OKR-1 |
 | **S4** | Change plans: move or remove one meal | REQ-14, REQ-15, REQ-18 | INV-1, INV-3 | OKR-3 |
 
@@ -86,7 +86,7 @@ These are proposed validation targets for the fictional case, not current Xtra r
 ## Boundaries
 
 - Non-goal: recipe authoring, generated plans, recommendations, allergy or nutrition advice, real login, household sharing, shopping lists, checkout, live recipe services and production deployment.
-- Non-goal: scaling ingredient amounts by the number of persons, and saving that number.
+- Non-goal: a number-of-persons dropdown, scaling ingredient amounts by the number of persons, and saving that number.
 - Non-goal: showing recipe images; the catalogue has none.
 - Non-goal: time of day or time zone on a planned meal.
 - Touch point: recipe catalogue — read-only source of recipes; owner: the exercise data in `initiative-store/exercise/data/`.
@@ -104,11 +104,11 @@ These are proposed validation targets for the fictional case, not current Xtra r
 
 - Decision: 2026-12-29 — a day may hold several planned meals; the same recipe twice on one day is allowed after confirmation (REQ-08, REQ-09).
 - Decision: 2026-12-29 — all customers are on Central European time; a planned meal stores a calendar date only; this replaces the earlier idea of device time zone and UTC storage.
-- Decision: 2026-12-29 — the number-of-persons dropdown is display only, stays inside the exercise scope and is part of R5.
+- Decision: 2026-12-29 — superseded below: the number-of-persons dropdown was first display only and in scope.
 - Decision: 2026-12-29 — the save failure message is "Problem saving the Meal. Please try again".
 - Decision: 2026-12-29 — the move and remove stories (S4) are written now and built only after S1 to S3 are verified.
-- Open question: What numbers does the persons dropdown offer, and what does it show for recipes whose yield is "25 stuks" or "6 stuks"? Owner: Prasad Renikunta (PO).
-- Open question: What is the exact wording of the duplicate confirmation message? Owner: Prasad Renikunta (PO).
-- Open question: When a meal is moved onto a day that already holds the same recipe, does REQ-08 apply? Owner: Prasad Renikunta (PO), for S4.
+- Decision: 2026-12-29 — no persons dropdown; the yield is shown as written ("4 personen", "25 stuks"). Replaces the earlier dropdown decision and REQ-13's old wording, and agrees with the UX design. (PO)
+- Decision: 2026-12-29 — duplicate confirmation wording: title "Already planned", text "[Recipe] is already planned on [Day]. Add it again?", buttons "Cancel" and "Add again". The recipe name stays in Dutch (INV-4). (PO)
+- Decision: 2026-12-29 — moving a meal onto a day that already holds the same recipe shows the same confirmation (REQ-08 applies); Cancel leaves the meal on its original day. (PO, S4)
 - Open question: How can a tester force a failed save (for example a storage failure switch)? Owner: Architect and Developer, for S1.
 - Assumption: The catalogue's text-only yield ("4 personen", "25 stuks") is shown as written.

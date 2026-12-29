@@ -53,7 +53,7 @@ The UI and the local storage approach are the team's design choice; no UX design
 
 - Binding invariants: `INV-1` (reference only), `INV-2` (Central European date), `INV-3` (saved means saved), `INV-4` (language)
 - Must not change: the recipe files in `initiative-store/exercise/data/recipes/`; the planner reads them and never edits them.
-- Out of this story: recipe details and the persons dropdown (S2), the repeat confirmation (S3), moving and removing (S4).
+- Out of this story: recipe details (S2), the repeat confirmation (S3), moving and removing (S4).
 
 ## Verification
 
