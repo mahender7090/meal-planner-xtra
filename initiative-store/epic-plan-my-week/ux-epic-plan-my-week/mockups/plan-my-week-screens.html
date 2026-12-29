@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan my week — styled screens</title>
+<style>
+:root{
+  --surface-base:#F0F2F8; --surface-raised:#FFFFFF; --ink:#1B2530; --ink-2:#5B6672; --ink-dis:#A9B0BA;
+  --accent:#00A99D; --accent-pressed:#008C82; --accent-text:#00857B; --accent-tint:#E3F5F2;
+  --hair:#E3E6EC; --error:#C62F3E; --error-tint:#FDECEE; --overlay:rgba(27,37,48,.6);
+  --r-sm:8px; --r-md:12px; --r-lg:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#DDE1EA;color:var(--ink);padding:32px 16px 64px}
+h1{font-size:26px;text-align:center}
+.lead{max-width:760px;margin:8px auto 32px;text-align:center;color:var(--ink-2);font-size:15px;line-height:1.5}
+.grid{display:flex;flex-wrap:wrap;gap:32px 28px;justify-content:center}
+figure{width:360px}
+figcaption{font-size:14px;margin-top:10px;color:var(--ink-2);line-height:1.45}
+figcaption b{color:var(--ink)}
+.phone{position:relative;width:360px;height:720px;background:var(--surface-base);border-radius:28px;overflow:hidden;border:8px solid #11161C;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.phone > .scroll{height:100%;overflow-y:auto;scrollbar-width:none}
+.phone > .scroll::-webkit-scrollbar{display:none}
+.scroll.underbar{padding-bottom:210px}
+.status{height:28px;background:var(--surface-raised);display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-size:12px;font-weight:700}
+.topbar{height:56px;background:var(--surface-raised);display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--hair)}
+.topbar h2{font-size:20px;font-weight:700;letter-spacing:-.2px;flex:1}
+svg{display:block;flex:none}
+.ico{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico.t{stroke:var(--accent-text)}
+.stepper{background:var(--surface-raised);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;border-bottom:1px solid var(--hair)}
+.stepper button{width:44px;height:44px;border:0;background:none;display:flex;align-items:center;justify-content:center}
+.stepper .lbl{text-align:center}
+.stepper .lbl b{display:block;font-size:16px}
+.stepper .lbl span{font-size:13px;color:var(--ink-2)}
+.days{padding:12px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.day{background:var(--surface-raised);border-radius:var(--r-md);overflow:hidden}
+.dayhead{display:flex;align-items:baseline;gap:8px;padding:10px 12px}
+.dayhead b{font-size:16px}
+.dayhead span{font-size:14px;color:var(--ink-2)}
+.dayhead.today{background:var(--accent-tint)}
+.dayhead.today b,.dayhead.today span{color:var(--accent-text)}
+.dayhead.today b{font-weight:800}
+.nothing{padding:2px 12px 4px;font-size:14px;color:var(--ink-2)}
+.meal{display:flex;align-items:center;gap:8px;padding:10px 4px 10px 12px;border-top:1px solid var(--hair)}
+.meal .thumb{width:48px;height:48px}
+.meal .thumb .ico{width:24px;height:24px}
+.meal .t{flex:1;min-width:0}
+.meal b{font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meal small{display:block;font-size:13px;color:var(--ink-2);margin-top:2px}
+.meal .dots{width:44px;height:44px;border:0;background:none;display:flex;align-items:center;justify-content:center}
+.add{display:flex;align-items:center;gap:6px;padding:0 12px;height:44px;color:var(--accent-text);font-weight:700;font-size:15px;border-top:1px solid var(--hair)}
+.day .nothing + .add{border-top:0}
+.sk{background:linear-gradient(90deg,#E8EBF1,#F4F6FA,#E8EBF1);border-radius:6px;height:14px}
+.chips{display:flex;gap:8px;padding:12px 16px;background:var(--surface-raised);border-bottom:1px solid var(--hair);overflow:hidden}
+.chip{padding:8px 12px;border:1px solid var(--hair);border-radius:var(--r-sm);font-size:14px;background:#fff;white-space:nowrap;font-weight:600;color:var(--ink-2)}
+.chip.on{background:var(--accent-tint);border-color:var(--accent-tint);color:var(--accent-text)}
+.list{margin:12px 16px;background:var(--surface-raised);border-radius:var(--r-md);overflow:hidden}
+.row{display:flex;align-items:center;gap:8px;padding:12px;min-height:60px;border-top:1px solid var(--hair)}
+.row:first-child{border-top:0}
+.row .t{flex:1;min-width:0}
+.row b{font-size:15px;line-height:1.25;display:block}
+.row small{font-size:13px;color:var(--ink-2)}
+.thumb{width:64px;height:64px;flex:none;border-radius:var(--r-sm);background:var(--accent-tint);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.thumb .ico{width:28px;height:28px;stroke:var(--accent-text);stroke-width:1.6}
+.thumb.photo{background:linear-gradient(135deg,#E9B872,#B5562F 60%,#6E2F1B)}
+.addbtn{width:44px;height:44px;flex:none;border:1.5px solid var(--accent);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;background:#fff}
+.addbtn .ico{stroke:var(--accent-text)}
+.listbanner{margin:12px 16px 0}
+.hero{height:150px;background:var(--accent-tint);display:flex;align-items:center;justify-content:center}
+.hero .ico{width:48px;height:48px;stroke:var(--accent-text);stroke-width:1.5}
+.addbar{position:absolute;left:0;right:0;bottom:0;background:var(--surface-raised);border-top:1px solid var(--hair);padding:12px 16px 16px}
+.addbtn.done{background:var(--accent);border-color:var(--accent)}
+.addbtn.done .ico{stroke:#fff}
+.scrim{position:absolute;inset:0;background:var(--overlay)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface-raised);border-radius:var(--r-lg) var(--r-lg) 0 0;padding:8px 16px 20px}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--hair);margin:0 auto 12px}
+.sheet h3{font-size:18px;margin-bottom:2px}
+.sheet .sub{font-size:14px;color:var(--ink-2);margin-bottom:12px}
+.rec{background:var(--surface-base);border-radius:var(--r-md);padding:12px;margin-bottom:16px}
+.rec b{display:block;font-size:16px;line-height:1.25}
+.rec small{font-size:13px;color:var(--ink-2)}
+.lab{font-size:14px;font-weight:700;margin-bottom:8px}
+.dchips{display:flex;gap:4px;margin-bottom:16px}
+.dchip{flex:1;text-align:center;padding:8px 0;border-radius:var(--r-md);font-size:12px;color:var(--ink-2)}
+.dchip b{display:block;font-size:17px;color:var(--ink);margin-top:2px}
+.dchip::after{content:"";display:block;width:6px;height:6px;margin:4px auto 0;border-radius:50%}
+.dchip.planned::after{background:var(--accent)}
+.legend{font-size:12px;font-weight:400;color:var(--ink-2);margin-left:8px}
+.dchip.on{background:var(--accent-tint);color:var(--accent-text)}
+.dchip.on b{color:var(--accent-text);font-weight:800}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;border-radius:var(--r-md);background:var(--accent);color:#fff;font-weight:700;font-size:17px;border:0}
+.btn.dis{background:var(--accent);opacity:.55}
+.txt{display:block;text-align:center;color:var(--accent-text);font-weight:700;font-size:16px;padding:14px 0 0}
+.banner{display:flex;gap:8px;align-items:flex-start;background:var(--error-tint);color:var(--error);border-radius:var(--r-sm);padding:10px 12px;font-size:14px;font-weight:600;line-height:1.35;margin-bottom:12px}
+.banner svg{stroke:var(--error);width:20px;height:20px;margin-top:1px}
+.dialog{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);background:var(--surface-raised);border-radius:var(--r-md);padding:20px 16px 16px}
+.dialog h3{font-size:18px;margin-bottom:8px}
+.dialog p{font-size:15px;line-height:1.45;color:var(--ink-2);margin-bottom:16px}
+.dialog .two{display:flex;gap:12px}
+.dialog .two > *{flex:1}
+.dialog .btn{height:48px;font-size:16px}
+.btn.ghost{background:#fff;color:var(--accent-text);border:1px solid var(--hair)}
+.toast{position:absolute;left:16px;right:16px;bottom:20px;background:var(--ink);color:#fff;border-radius:var(--r-md);padding:12px 16px;font-size:14px;font-weight:600}
+.detail{padding:16px;background:var(--surface-raised);margin:12px 16px;border-radius:var(--r-md)}
+.detail h3{font-size:20px;line-height:1.25;margin-bottom:4px}
+.detail .meta{font-size:14px;color:var(--ink-2);margin-bottom:12px}
+.sel{display:flex;align-items:center;justify-content:space-between;height:44px;border:1px solid var(--hair);border-radius:var(--r-sm);padding:0 12px;font-size:15px;margin-bottom:4px}
+.help{font-size:13px;color:var(--ink-2);margin-bottom:14px}
+.detail h4{font-size:16px;margin:12px 0 6px}
+.detail ul,.detail ol{padding-left:20px;font-size:15px;line-height:1.5}
+.act{display:flex;align-items:center;gap:12px;height:52px;font-size:16px;font-weight:600;border-top:1px solid var(--hair)}
+.act:first-of-type{border-top:0}
+.act.danger{color:var(--error)}
+.act .ico{stroke:currentColor}
+.act.danger .ico{stroke:var(--error)}
+.dim{opacity:.55}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="dots" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></symbol>
+  <symbol id="warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3zM12 10v5M12 18v.5"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="move" viewBox="0 0 24 24"><path d="M4 12h16M15 7l5 5-5 5"/></symbol>
+  <symbol id="bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="fork" viewBox="0 0 24 24"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 21V3c-2.5 1.5-3 4-3 7 0 2 1 3 3 3"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+</svg>
+
+<h1>Plan my week — styled screens</h1>
+<p class="lead">Mobile screens for epic <b>Plan my week</b> (stories S1 to S4), styled after the Xtra app. Screen text is English; recipe names and categories are Dutch, as the catalogue holds them. The demo week is 4 – 10 January 2027. Behavior rules are in <code>EXPERIENCE.md</code>; tokens are in <code>DESIGN.md</code>.</p>
+
+<div class="grid">
+
+<!-- 1 -->
+<figure>
+<div class="phone"><div class="scroll">
+  <div class="status"><span>13:44</span><span>94%</span></div>
+  <div class="topbar"><svg class="ico"><use href="#back"/></svg><h2>My week</h2></div>
+  <div class="stepper">
+    <button aria-label="Previous week"><svg class="ico"><use href="#prev"/></svg></button>
+    <div class="lbl"><b>28 Dec – 3 Jan</b><span>Week 53 · 2026</span></div>
+    <button aria-label="Next week"><svg class="ico"><use href="#next"/></svg></button>
+  </div>
+  <div class="days">
+    <div class="day"><div class="dayhead today"><b>Tuesday</b><span>29 Dec · Today</span></div><div class="nothing">Nothing planned</div><div class="add"><svg class="ico t"><use href="#plus"/></svg>Add meal</div></div>
+    <div class="day"><div class="dayhead"><b>Wednesday</b><span>30 Dec</span></div><div class="nothing">Nothing planned</div><div class="add"><svg class="ico t"><use href="#plus"/></svg>Add meal</div></div>
+    <div class="day"><div class="dayhead"><b>Thursday</b><span>31 Dec</span></div><div class="nothing">Nothing planned</div><div class="add"><svg class="ico t"><use href="#plus"/></svg>Add meal</div></div>
+    <div class="day"><div class="dayhead"><b>Friday</b><span>1 Jan</span></div><div class="nothing">Nothing planned</div><div class="add"><svg class="ico t"><use href="#plus"/></svg>Add meal</div></div>
+  </div>
+</div></div>
+<figcaption><b>1 · Week view, empty week (S-1).</b> Opens on the week that holds today (REQ-01). Empty days say "Nothing planned" with no error (REQ-05). Mon is above the fold; the list scrolls.</figcaption>
+</figure>
+
+<!-- 2 -->
+<figure>
+<div class="phone"><div class="scroll">
+  <div class="status"><span>13:44</span><span>94%</span></div>
+  <div class="topbar"><svg class="ico"><use href="#back"/></svg><h2>My week</h2></div>
+  <div class="stepper">
+    <button><svg class="ico"><use href="#prev"/></svg></button>
+    <div class="lbl"><b>4 – 10 Jan</b><span>Week 1 · 2027</span></div>
+    <button><svg class="ico"><use href="#next"/></svg></button>
+  </div>
+  <div class="days">
+    <div class="day"><div class="dayhead"><b>Monday</b><span>4 Jan</span></div><div style="padding:0 12px 12px;display:flex;flex-direction:column;gap:8px"><div class="sk" style="width:70%"></div><div class="sk" style="width:40%"></div></div></div>
+    <div class="day"><div class="dayhead"><b>Tuesday</b><span>5 Jan</span></div><div style="padding:0 12px 12px;display:flex;flex-direction:column;gap:8px"><div class="sk" style="width:80%"></div><div class="sk" style="width:35%"></div></div></div>
+    <div class="day"><div class="dayhead"><b>Wednesday</b><span>6 Jan</span></div><div style="padding:0 12px 12px;display:flex;flex-direction:column;gap:8px"><div class="sk" style="width:60%"></div></div></div>
+    <div class="day"><div class="dayhead"><b>Thursday</b><span>7 Jan</span></div><div style="padding:0 12px 12px;display:flex;flex-direction:column;gap:8px"><div class="sk" style="width:75%"></div></div></div>
+  </div>
+</div></div>
+<figcaption><b>2 · Week view, loading.</b> Stepper and seven day cards show at once with grey placeholders while saved meals are read. The real week replaces them.</figcaption>
+</figure>
+
+<!-- 3 -->
+<figure>
+<div class="phone"><div class="scroll">
+  <div class="status"><span>13:44</span><span>94%</span></div>
+  <div class="topbar"><svg class="ico"><use href="#back"/></svg><h2>My week</h2></div>
+  <div class="stepper">
+    <button><svg class="ico"><use href="#prev"/></svg></button>
+    <div class="lbl"><b>4 – 10 Jan</b><span>Week 1 · 2027</span></div>
+    <button><svg class="ico"><use href="#next"/></svg></button>
+  </div>
+  <div class="days">
+    <div class="day"><div class="dayhead"><b>Monday</b><span>4 Jan</span></div><div class="nothing">Nothing planned</div><div class="add"><svg class="ico t"><use href="#plus"/></svg>Add meal</div></div>
+    <div class="day"><div class="dayhead"><b>Tuesday</b><span>5 Jan</span></div>
+      <div class="meal"><span class="thumb" aria-hidden="true"><svg class="ico"><use href="#fork"/></svg></span><div class="t"><b>Pompoenrisotto met pecorino</b><small>Hoofdgerecht</small></div><button class="dots" aria-label="Meal actions"><svg class="ico"><use href="#dots"/></svg></button></div>
+      <div class="meal"><span class="thumb" aria-hidden="true"><svg class="ico"><use href="#fork"/></svg></span><div class="t"><b>Hindestoofpot met vijgen en chocolade</b><small>Hoofdgerecht</small></div><button class="dots"><svg class="ico"><use href="#dots"/></svg></button></div>
+      <div class="add"><svg class="ico t"><use href="#plus"/></svg>Add meal</div></div>
+    <div class="day"><div class="dayhead"><b>Wednesday</b><span>6 Jan</span></div><div class="nothing">Nothing planned</div><div class="add"><svg class="ico t"><use href="#plus"/></svg>Add meal</div></div>
+    <div class="day"><div class="dayhead"><b>Thursday</b><span>7 Jan</span></div>
+      <div class="meal"><span class="thumb" aria-hidden="true"><svg class="ico"><use href="#fork"/></svg></span><div class="t"><b>Rudolfjes</b><small>Dessert</small></div><button class="dots"><svg class="ico"><use href="#dots"/></svg></button></div>
+      <div class="add"><svg class="ico t"><use href="#plus"/></svg>Add meal</div></div>
+  </div>
+</div></div>
+<figcaption><b>3 · Week view with meals (S-1).</b> The demo week. Tuesday holds two meals (REQ-05); each shows on its saved day after a reload or restart (REQ-11). Each planned meal shows its recipe image (the placeholder today) at the left. Tap a row for the recipe, the dots for actions.</figcaption>
+</figure>
+
+<!-- 4 -->
+<figure>
+<div class="phone"><div class="scroll">
+  <div class="status"><span>13:44</span><span>94%</span></div>
+  <div class="topbar"><svg class="ico"><use href="#back"/></svg><h2>Add to Tuesday 5 Jan</h2></div>
+  <div class="chips"><span class="chip on">All</span><span class="chip">Hapje</span><span class="chip">Voorgerecht</span><span class="chip">Hoofdgerecht</span></div>
+  <div class="list">
+    <div class="row"><span class="thumb" aria-hidden="true"><svg class="ico"><use href="#fork"/></svg></span><div class="t"><b>Camembertkroketjes</b><small>Hapje · 4 personen</small></div><span class="addbtn" role="button" aria-label="Add to Tuesday 5 Jan"><svg class="ico"><use href="#plus"/></svg></span></div>
+    <div class="row"><span class="thumb" aria-hidden="true"><svg class="ico"><use href="#fork"/></svg></span><div class="t"><b>Gevulde nestjes van geitenkaas en zalm</b><small>Voorgerecht · 4 personen</small></div><span class="addbtn" role="button" aria-label="Add to Tuesday 5 Jan"><svg class="ico"><use href="#plus"/></svg></span></div>
+    <div class="row"><span class="thumb" aria-hidden="true"><svg class="ico"><use href="#fork"/></svg></span><div class="t"><b>Groentetaartje met drie kazen en tomatenchutney</b><small>Voorgerecht · 4 personen</small></div><span class="addbtn" role="button" aria-label="Add to Tuesday 5 Jan"><svg class="ico"><use href="#plus"/></svg></span></div>
+    <div class="row"><span class="thumb" aria-hidden="true"><svg class="ico"><use href="#fork"/></svg></span><div class="t"><b>Hasselbackaardappelen met gegrilde halloumi en een wintersalade</b><small>Hoofdgerecht · 4 personen</small></div><span class="addbtn" role="button" aria-label="Add to Tuesday 5 Jan"><svg class="ico"><use href="#plus"/></svg></span></div>
+    <div class="row"><span class="thumb" aria-hidden="true"><svg class="ico"><use href="#fork"/></svg></span><div class="t"><b>Hindestoofpot met vijgen en chocolade</b><small>Hoofdgerecht · 4 personen</small></div><span class="addbtn" role="button" aria-label="Add to Tuesday 5 Jan"><svg class="ico"><use href="#plus"/></svg></span></div>
+    <div class="row"><span class="thumb" aria-hidden="true"><svg class="ico"><use href="#fork"/></svg></span><div class="t"><b>Lamsschenkel met kruidenrisotto</b><small>Hoofdgerecht · 4 personen</small></div><span class="addbtn" role="button" aria-label="Add to Tuesday 5 Jan"><svg class="ico"><use href="#plus"/></svg></span></div>
+    <div class="row"><span class="thumb" aria-hidden="true"><svg class="ico"><use href="#fork"/></svg></span><div class="t"><b>Marmercake met chocoladeglazuur</b><small>Dessert · 10 personen</small></div><span class="addbtn" role="button" aria-label="Add to Tuesday 5 Jan"><svg class="ico"><use href="#plus"/></svg></span></div>
+  </div>
+</div></div>
+<figcaption><b>4 · Choose recipe and add (S-2).</b> The title names the target day. All 11 catalogue recipes are listed (4 more below the fold); none from <code>pending/</code> (REQ-03). Tapping + adds that recipe to Tuesday 5 Jan in one step (REQ-04). Tapping the recipe name opens the recipe details (screen 8). Each card has a 64 px image on the left. The catalogue has no images today, so every card shows the placeholder (mint tile with a fork-and-knife icon); the Pompoenrisotto card shows a sample photo tile to illustrate a card with an image. Category chips only filter the list.</figcaption>
+</figure>
+
+<!-- 5 -->
+<figure>
+<div class="phone"><div class="scroll">
+  <div class="status"><span>13:44</span><span>94%</span></div>
+  <div class="topbar"><svg class="ico"><use href="#back"/></svg><h2>Add to Tuesday 5 Jan</h2></div>
+  <div class="chips"><span class="chip on">All</span><span class="chip">Hapje</span><span class="chip">Voorgerecht</span><span class="chip">Hoofdgerecht</span></div>
+  <div class="list"><div class="row"><span class="thumb" aria-hidden="true"><svg class="ico"><use href="#fork"/></svg></span><div class="t"><b>Camembertkroketjes</b><small>Hapje · 4 personen</small></div><span class="addbtn"><svg class="ico"><use href="#plus"/></svg></span></div><div class="row"><span class="thumb" aria-hidden="true"><svg class="ico"><use href="#fork"/></svg></span><div class="t"><b>Pompoenrisotto met pecorino</b><small>Hoofdgerecht · 4 personen</small></div><span class="addbtn done" aria-label="Added"><svg class="ico"><use href="#check"/></svg></span></div><div class="row"><span class="thumb" aria-hidden="true"><svg class="ico"><use href="#fork"/></svg></span><div class="t"><b>Lamsschenkel met kruidenrisotto</b><small>Hoofdgerecht · 4 personen</small></div><span class="addbtn"><svg class="ico"><use href="#plus"/></svg></span></div><div class="row"><span class="thumb" aria-hidden="true"><svg class="ico"><use href="#fork"/></svg></span><div class="t"><b>Marmercake met chocoladeglazuur</b><small>Dessert · 10 personen</small></div><span class="addbtn"><svg class="ico"><use href="#plus"/></svg></span></div></div>
+</div>
+<div class="toast" role="status">Added to Tuesday 5 Jan</div></div>
+<figcaption><b>5 · Added, same screen (S-2).</b> After + a toast confirms "Added to Tuesday 5 Jan" for 2 seconds and the button shows a check, then goes back to +; the button stays tappable. The customer stays on the list and can add more recipes. Back returns to the week view, where the meal shows on Tuesday.</figcaption>
+</figure>
+
+<!-- 6 -->
+<figure>
+<div class="phone"><div class="scroll">
+  <div class="status"><span>13:44</span><span>94%</span></div>
+  <div class="topbar"><svg class="ico"><use href="#back"/></svg><h2>Add to Tuesday 5 Jan</h2></div>
+  <div class="chips"><span class="chip on">All</span><span class="chip">Hapje</span><span class="chip">Voorgerecht</span><span class="chip">Hoofdgerecht</span></div>
+  <div class="banner listbanner" role="alert"><svg class="ico"><use href="#warn"/></svg><span>Problem saving the Meal. Please try again</span></div>
+  <div class="list">
+    <div class="row"><span class="thumb" aria-hidden="true"><svg class="ico"><use href="#fork"/></svg></span><div class="t"><b>Camembertkroketjes</b><small>Hapje · 4 personen</small></div><span class="addbtn"><svg class="ico"><use href="#plus"/></svg></span></div>
+    <div class="row"><span class="thumb photo" role="img" aria-label="Photo of Pompoenrisotto met pecorino"></span><div class="t"><b>Pompoenrisotto met pecorino</b><small>Hoofdgerecht · 4 personen</small></div><span class="addbtn"><svg class="ico"><use href="#plus"/></svg></span></div>
+    <div class="row"><span class="thumb" aria-hidden="true"><svg class="ico"><use href="#fork"/></svg></span><div class="t"><b>Lamsschenkel met kruidenrisotto</b><small>Hoofdgerecht · 4 personen</small></div><span class="addbtn"><svg class="ico"><use href="#plus"/></svg></span></div>
+    <div class="row"><span class="thumb" aria-hidden="true"><svg class="ico"><use href="#fork"/></svg></span><div class="t"><b>Marmercake met chocoladeglazuur</b><small>Dessert · 10 personen</small></div><span class="addbtn"><svg class="ico"><use href="#plus"/></svg></span></div>
+  </div>
+</div></div>
+<figcaption><b>6 · Add failed, same screen (S-2).</b> Fixed text from REQ-10 in a banner above the list. Nothing is added, the week view is unchanged, and the customer taps + again to retry (INV-3). The messages for a day outside the week (REQ-06) and a recipe not in the catalogue (REQ-07) use the same banner.</figcaption>
+</figure>
+
+<!-- 7 -->
+<figure>
+<div class="phone"><div class="scroll dim">
+  <div class="status"><span>13:44</span><span>94%</span></div>
+  <div class="topbar"><svg class="ico"><use href="#back"/></svg><h2>Add to Tuesday 5 Jan</h2></div>
+  <div class="chips"><span class="chip on">All</span><span class="chip">Hapje</span><span class="chip">Voorgerecht</span><span class="chip">Hoofdgerecht</span></div>
+  <div class="list">
+    <div class="row"><span class="thumb" aria-hidden="true"><svg class="ico"><use href="#fork"/></svg></span><div class="t"><b>Camembertkroketjes</b><small>Hapje · 4 personen</small></div><span class="addbtn"><svg class="ico"><use href="#plus"/></svg></span></div>
+    <div class="row"><span class="thumb photo" role="img" aria-label="Photo of Pompoenrisotto met pecorino"></span><div class="t"><b>Pompoenrisotto met pecorino</b><small>Hoofdgerecht · 4 personen</small></div><span class="addbtn"><svg class="ico"><use href="#plus"/></svg></span></div>
+    <div class="row"><span class="thumb" aria-hidden="true"><svg class="ico"><use href="#fork"/></svg></span><div class="t"><b>Lamsschenkel met kruidenrisotto</b><small>Hoofdgerecht · 4 personen</small></div><span class="addbtn"><svg class="ico"><use href="#plus"/></svg></span></div>
+    <div class="row"><span class="thumb" aria-hidden="true"><svg class="ico"><use href="#fork"/></svg></span><div class="t"><b>Marmercake met chocoladeglazuur</b><small>Dessert · 10 personen</small></div><span class="addbtn"><svg class="ico"><use href="#plus"/></svg></span></div>
+  </div>
+</div>
+<div class="scrim"></div>
+<div class="dialog" role="alertdialog">
+  <h3>Already planned</h3>
+  <p><b style="color:var(--ink)">Pompoenrisotto met pecorino</b> is already planned on Tuesday 5 January. Add it again?</p>
+  <div class="two"><div class="btn ghost">Cancel</div><div class="btn">Add again</div></div>
+</div></div>
+<figcaption><b>7 · Repeat confirmation (S-3).</b> Shown when + is tapped for a recipe already on that day, including a double tap (REQ-08). "Add again" saves a second meal; "Cancel" leaves the plan unchanged (REQ-09). Wording is a proposal for the PO.</figcaption>
+</figure>
+
+<!-- 8 -->
+<figure>
+<div class="phone"><div class="scroll underbar">
+  <div class="status"><span>13:44</span><span>94%</span></div>
+  <div class="topbar"><svg class="ico"><use href="#back"/></svg><h2>Recipe</h2></div>
+  <div class="hero" aria-hidden="true"><svg class="ico"><use href="#fork"/></svg></div>
+  <div class="detail">
+    <h3>Pompoenrisotto met pecorino</h3>
+    <div class="meta">Hoofdgerecht · 4 personen</div>
+    <h4>Ingrediënten</h4>
+    <ul><li>Ingredient lines as the catalogue holds them</li><li>One line per ingredient</li><li>Dutch text, unchanged</li><li>More ingredient lines</li><li>More ingredient lines</li><li>More ingredient lines</li></ul>
+    <h4>Bereiding</h4>
+    <ol><li>Preparation steps as the catalogue holds them</li><li>Numbered, one step per line</li><li>Plain text, no links</li><li>More preparation steps</li><li>More preparation steps</li><li>Last step: the end of the recipe</li></ol>
+  </div>
+</div>
+<div class="addbar"><div class="lab">Add to day</div><div class="dchips"><div class="dchip">Mo<b>4</b></div><div class="dchip on">Tu<b>5</b></div><div class="dchip">We<b>6</b></div><div class="dchip">Th<b>7</b></div><div class="dchip">Fr<b>8</b></div><div class="dchip">Sa<b>9</b></div><div class="dchip">Su<b>10</b></div></div><button class="btn">Add to plan</button></div></div>
+<figcaption><b>8 · Recipe details from the recipe list (S-4).</b> Opened by tapping the recipe name on the list. The bar at the bottom lets the customer pick a day of the shown week (the day from the list is preselected) and add the recipe (REQ-04). The same toast, failure banner and repeat dialog apply. The recipe text scrolls behind the bar, and the last line stays reachable above it. The recipe image sits at the top, with the placeholder when there is none. Ingredient and step lines are placeholders.</figcaption>
+</figure>
+
+<!-- 9 -->
+<figure>
+<div class="phone"><div class="scroll underbar">
+  <div class="status"><span>13:44</span><span>94%</span></div>
+  <div class="topbar"><svg class="ico"><use href="#back"/></svg><h2>Recipe</h2></div>
+  <div class="hero" aria-hidden="true"><svg class="ico"><use href="#fork"/></svg></div>
+  <div class="detail">
+    <h3>Pompoenrisotto met pecorino</h3>
+    <div class="meta">Hoofdgerecht · 4 personen</div>
+    <h4>Ingrediënten</h4>
+    <ul><li>Ingredient lines as the catalogue holds them</li><li>One line per ingredient</li><li>Dutch text, unchanged</li></ul>
+    <h4>Bereiding</h4>
+    <ol><li>Preparation steps as the catalogue holds them</li><li>Numbered, one step per line</li><li>Plain text, no links</li></ol>
+  </div>
+</div><div class="addbar"><div class="lab">Add to day<span class="legend">● already planned</span></div><div class="dchips"><div class="dchip">Mo<b>4</b></div><div class="dchip on planned">Tu<b>5</b></div><div class="dchip">We<b>6</b></div><div class="dchip">Th<b>7</b></div><div class="dchip">Fr<b>8</b></div><div class="dchip">Sa<b>9</b></div><div class="dchip">Su<b>10</b></div></div><button class="btn">Add to plan</button></div></div>
+<figcaption><b>9 · Recipe details from a planned meal (S-4).</b> The bar at the bottom works as on screen 8. The day this meal is planned on (Tuesday 5 Jan) is preselected and "Add to plan" is active. A dot marks each day that already holds this recipe. Tapping "Add to plan" for Tuesday opens the repeat confirmation from screen 7 ("Add again" or "Cancel"); picking a day without a dot adds the recipe straight away.  Read from the catalogue when opened (REQ-12). The recipe image sits at the top, with the placeholder when there is none. Ingredient and step lines here are placeholders, not the real recipe text.</figcaption>
+</figure>
+
+<!-- 10 -->
+<figure>
+<div class="phone"><div class="scroll dim">
+  <div class="status"><span>13:44</span><span>94%</span></div>
+  <div class="topbar"><svg class="ico"><use href="#back"/></svg><h2>My week</h2></div>
+  <div class="days"><div class="day"><div class="dayhead"><b>Tuesday</b><span>5 Jan</span></div>
+    <div class="meal"><span class="thumb" aria-hidden="true"><svg class="ico"><use href="#fork"/></svg></span><div class="t"><b>Pompoenrisotto met pecorino</b><small>Hoofdgerecht</small></div><button class="dots"><svg class="ico"><use href="#dots"/></svg></button></div></div></div>
+</div>
+<div class="scrim"></div>
+<div class="sheet">
+  <div class="grab"></div>
+  <h3 style="margin-bottom:8px">Pompoenrisotto met pecorino</h3>
+  <div class="act"><svg class="ico"><use href="#eye"/></svg>View recipe</div>
+  <div class="act"><svg class="ico"><use href="#move"/></svg>Move to another day</div>
+  <div class="act danger"><svg class="ico"><use href="#bin"/></svg>Remove from plan</div>
+</div></div>
+<figcaption><b>10 · Meal actions (S-5).</b> One place for view, move and remove (REQ-14, REQ-15). No swipe or drag, so it works with keyboard and mouse.</figcaption>
+</figure>
+
+<!-- 11 -->
+<figure>
+<div class="phone"><div class="scroll dim">
+  <div class="status"><span>13:44</span><span>94%</span></div>
+  <div class="topbar"><svg class="ico"><use href="#back"/></svg><h2>My week</h2></div>
+</div>
+<div class="scrim"></div>
+<div class="sheet">
+  <div class="grab"></div>
+  <h3>Move to another day</h3><div class="sub">Pompoenrisotto met pecorino · now on Tuesday 5 Jan</div>
+  <div class="dchips">
+    <div class="dchip">Mo<b>4</b></div><div class="dchip" style="opacity:.5">Tu<b>5</b></div><div class="dchip">We<b>6</b></div><div class="dchip on">Th<b>7</b></div><div class="dchip">Fr<b>8</b></div><div class="dchip">Sa<b>9</b></div><div class="dchip">Su<b>10</b></div>
+  </div>
+  <button class="btn">Move here</button>
+  <span class="txt">Cancel</span>
+</div></div>
+<figcaption><b>11 · Move to day (S-6).</b> Only days of the shown week. The current day is dimmed and cannot be chosen. Only this meal's date changes; the recipe and other meals stay as they are (REQ-14).</figcaption>
+</figure>
+
+<!-- 12 -->
+<figure>
+<div class="phone"><div class="scroll dim">
+  <div class="status"><span>13:44</span><span>94%</span></div>
+  <div class="topbar"><svg class="ico"><use href="#back"/></svg><h2>My week</h2></div>
+</div>
+<div class="scrim"></div>
+<div class="dialog" role="alertdialog">
+  <h3>Remove from plan?</h3>
+  <p><b style="color:var(--ink)">Pompoenrisotto met pecorino</b> will be removed from Tuesday 5 January. Your other meals stay as they are.</p>
+  <div class="two"><div class="btn ghost">Cancel</div><div class="btn" style="background:var(--error)">Remove</div></div>
+</div></div>
+<figcaption><b>12 · Remove confirmation (S-7).</b> Deletes only that meal (REQ-15). Uses red for the destructive button, the one place red appears on a button. Proposal: the epic does not require a confirmation; the PO can drop this dialog.</figcaption>
+</figure>
+
+</div>
+</body>
+</html>
