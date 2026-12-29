@@ -2,7 +2,7 @@
   "@context": "https://schema.org",
   "@type": "Recipe",
   "@id": "urn:xtra:mealplanner:fixture:libelle-lekker-90338",
-  "name": "Camembertkroketjes",
+  "name": "Srikanth",
   "inLanguage": "nl-BE",
   "recipeCategory": "Hapje",
   "isBasedOn": "https://www.libelle-lekker.be/bekijk-recept/90338/camembertkroketjes-1",
