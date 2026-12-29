@@ -35,6 +35,7 @@ const config = {
     hooks: { onBrokenMarkdownLinks: 'warn' },
   },
   themes: ['@docusaurus/theme-mermaid'],
+  plugins: [['./plugins/doc-history', { docsPath: '../initiative-store', skip: ['exercise/data/'] }]],
 
   presets: [
     [
