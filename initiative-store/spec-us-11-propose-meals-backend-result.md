@@ -55,6 +55,6 @@ The states stay after a restart of the backend (live).
 - **Not done:** the extra Copilot review. The monthly quota was used up earlier on 2026-12-29.
 - **For US-22 and US-23:** the call to choose a meal accepts each state. When suggestions of other users exist, decide if the planner can choose a suggested meal directly.
 
-## Still to do
+## Test scripts
 
-The test cases TC-MP-22 and TC-MP-23 need a test script, in the workbook and in the ticket.
+The test cases TC-MP-22 and TC-MP-23 have a test script, in the workbook and in the ticket.
