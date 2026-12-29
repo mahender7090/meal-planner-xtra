@@ -208,3 +208,4 @@ And breakfast and lunch on Tuesday 5 January are shown as empty
 ## Notes
 
 - Decision: approved by the PO (Suresh), 2026-12-29. The requirement IDs are the workbook's REQ numbers, because the epic has no requirement IDs of its own yet.
+- Decision: updated by the PO (Suresh), 2026-12-29, after the PM's answer to the UX team (UX-Q1): meal timings do not change. The slots (breakfast, lunch, dinner, INV-28) are chosen after the user picks a day, and stay separate from the recipe course filter chips on the add-meal screen. A dinner can hold a voorgerecht, hoofdgerecht and dessert. Status and approval unchanged.
