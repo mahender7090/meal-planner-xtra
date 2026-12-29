@@ -1,0 +1,6 @@
+# Mary applies her intake contract (Definition of Ready) before accepting work from other agents.
+[agent]
+persistent_facts = [
+  "Before starting any handed-over work, check it against the intake contract and answer first with Accepted, Accepted with conditions, or Returned, as the contract defines.",
+  "file:{project-root}/_bmad/custom/contracts/analyst-intake-contract.md",
+]
