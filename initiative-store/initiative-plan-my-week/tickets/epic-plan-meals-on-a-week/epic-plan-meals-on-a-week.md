@@ -8,7 +8,11 @@ okrs: [OKR-1, OKR-2, OKR-3]
 invariants: [INV-1, INV-2, INV-3, INV-4, INV-5, INV-7, INV-8]
 sources:
   - initiative-store/initiative-plan-my-week/initiative-plan-my-week.md
-companions: []
+companions:
+  - initiative-store/initiative-plan-my-week/tickets/epic-plan-meals-on-a-week/ux-epic-plan-meals-on-a-week/EXPERIENCE.md
+  - initiative-store/initiative-plan-my-week/tickets/epic-plan-meals-on-a-week/ux-epic-plan-meals-on-a-week/DESIGN.md
+  - initiative-store/initiative-plan-my-week/tickets/epic-plan-meals-on-a-week/arch-epic-plan-meals-on-a-week/arch-epic-plan-meals-on-a-week.md
+  - initiative-store/initiative-plan-my-week/tickets/epic-plan-meals-on-a-week/arch-epic-plan-meals-on-a-week/contract.yaml
 after: []
 refined: true
 risk: medium
@@ -55,12 +59,13 @@ Binding from the initiative: INV-1, INV-2, INV-3, INV-4, INV-5, INV-7, INV-8 (se
 - **E01-REQ-13 — Open a planned meal (R5, INV-7):** WHEN the customer opens a planned meal, the planner shall read the recipe from the catalogue by its `@id` and show its name, category, yield, ingredients and preparation steps, in text only and without copying them into the plan. (OKR-1, OKR-2)
 - **E01-REQ-14 — Recipe source as text (R5):** WHERE a recipe has an `isBasedOn` source, the planner shall show it as plain text and shall not follow or fetch it.
 - **E01-REQ-15 — Recipe not found (R5, INV-7):** IF the recipe of a planned meal cannot be found in the catalogue when the meal is opened, THEN the planner shall tell the customer and shall leave the planned meal unchanged.
+- **E01-REQ-16 — Plan could not be loaded:** IF the planner cannot load the saved plan, THEN the planner shall tell the customer the plan could not be loaded, shall offer to try again, and shall not show the week as empty.
 
 ## Story Coverage Matrix
 
 | Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants | OKRs Moved |
 | --- | --- | --- | --- | --- |
-| **S1** | Customers plan and keep meals on a week | E01-REQ-01 to E01-REQ-12 | INV-1, INV-2, INV-3, INV-4, INV-5, INV-8 | OKR-1, OKR-2, OKR-3 |
+| **S1** | Customers plan and keep meals on a week | E01-REQ-01 to E01-REQ-12, E01-REQ-16 | INV-1, INV-2, INV-3, INV-4, INV-5, INV-8 | OKR-1, OKR-2, OKR-3 |
 | **S2** | Customers read the recipe of a planned meal | E01-REQ-13 to E01-REQ-15 | INV-7 | OKR-1, OKR-2 |
 
 ## Done when
@@ -87,6 +92,9 @@ Binding from the initiative: INV-1, INV-2, INV-3, INV-4, INV-5, INV-7, INV-8 (se
 
 - Decision: 2026-12-29 — UX and architecture questions go to Sally and Winston through `open-questions-by-role.md` and are answered when they start their work; the user chose not to hold story slicing for them.
 - Decision: 2026-12-29 — keep E01-REQ-15: when a planned meal's recipe cannot be found in the catalogue, the planner tells the customer and leaves the meal unchanged. The brief does not state it; the user added it.
-- Open question: Wording and placement of the already-planned message and the save-failure message. Owner: Sally or the team.
-- Open question: UI and local storage approach, undecided; the team settles it in design and architecture (Winston), since persistence across restart and the catalogue lookup shape the first story.
+- Decision: 2026-12-29 — the user accepted the UX wording and placement of messages (UX-1) in `ux-epic-plan-meals-on-a-week/EXPERIENCE.md`, State Patterns and the microcopy table of the run summary.
+- Decision: 2026-12-29 — the customer chooses the day first, then the recipe (UX-4).
+- Decision: 2026-12-29 — add a plan-could-not-be-loaded state with a try-again action (UX-5); written as E01-REQ-16.
+- Decision: 2026-12-29 — Winston settled UI and storage (ARCH-1, ARCH-2): React Native app, GraphQL BFF on Node.js, .NET backend, SQLite file; see the architecture companions.
+- Open question: Real brand colours for Xtra, if any (UX-6). Owner: facilitator or Xtra; needed before a demo.
 - Decision: 2026-12-29 — story 1 is not a bare tracer. It includes several meals per day, the duplicate rule and message (INV-8), the same recipe on different dates (INV-4), and invalid or failed saves (INV-2, INV-5), besides one recipe on one date saved, reloaded and opened. Answers PO-2.
