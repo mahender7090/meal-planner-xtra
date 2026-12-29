@@ -62,24 +62,27 @@ The targets are proposed product validation targets for a fictional case, not cu
 - **REQ-09 — No same recipe twice a day:** IF the chosen recipe is already planned on the chosen date, THEN the planner shall not save a second meal and shall tell the customer why.
 - **REQ-10 — Same recipe on other days (BR4):** WHEN the customer plans a recipe on a date where it is not yet planned, the planner shall save it even if the recipe is planned on other dates.
 - **REQ-11 — Save once:** WHEN the customer presses Save, the planner shall disable Save so that a second press does not submit again.
-- **REQ-12 (OKR-2) — Return later (R3, BR5):** WHEN the customer reopens a week after fully quitting and restarting the browser or app, the planner shall show every saved meal on its saved date.
+- **REQ-12 (OKR-2) — Return later (R3, BR5):** WHEN the customer reopens a week after fully quitting and restarting the mobile app, the planner shall show every saved meal on its saved date.
 - **REQ-13 — Failed save (BR5):** IF saving fails, THEN the planner shall not show the meal as saved.
 - **REQ-14 — Recipe details (R5):** WHEN the customer opens a planned meal, the planner shall show the recipe's name, category, yield, ingredients and preparation steps from the catalogue.
 - **REQ-15 — Move a meal (R4, BR6):** WHEN the customer moves a planned meal to another date, the planner shall change that meal's date only.
 - **REQ-16 — Remove a meal (R4, BR6):** WHEN the customer removes a planned meal, the planner shall delete that meal only.
 - **REQ-17 — Invalid move (R4, BR1):** IF the chosen new date is invalid, THEN the planner shall leave the meal on its saved date and tell the customer why.
+- **REQ-18 — Confirm removal, then undo (R4):** WHEN the customer confirms removing a planned meal, the planner shall remove that meal and offer Undo for 5 seconds.
 - **REQ-19 — Recipe photos (PO decision 2026-12-29):** WHEN the planner shows a recipe on a card, in a list or in its details, the planner shall show that recipe's photo, and IF no photo is available or it fails to load, THEN the planner shall show the photo-fallback tile with the recipe's category and name instead. Photo files are kept outside the catalogue (INV-2).
+- **REQ-20 — Undo restores:** WHEN the customer chooses Undo within 5 seconds, the planner shall restore that meal on its previous date.
+- **REQ-21 — Failed change:** IF saving a move or removal fails, THEN the planner shall show the meal as it was before and tell the customer why.
 
 ## Story Coverage Matrix
 
 | Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants | OKRs Moved |
 | --- | --- | --- | --- | --- |
 | **S1** | Plan a meal and find it again | REQ-01 to REQ-14, REQ-19 | INV-1 to INV-6 | OKR-1, OKR-2 |
-| **S2** | Change my mind | REQ-15 to REQ-17 | INV-1 to INV-6 | none |
+| **S2** | Change my mind | REQ-15 to REQ-18, REQ-20, REQ-21 | INV-1 to INV-6 | none |
 
 ## Done when
 
-- A tester schedules one recipe on one date, fully quits and reopens the browser at the same address, and sees the meal on the same day (REQ-12).
+- A tester schedules one recipe on one date, fully quits and reopens the mobile app, and sees the meal on the same day (REQ-12).
 - The tester opens that planned meal and sees name, category, yield, ingredients and steps matching the catalogue file (REQ-14, INV-1).
 - The tester plans a second meal on the same day and a same-day duplicate is refused with a message (REQ-08, REQ-09).
 - The tester presses Save twice quickly and exactly one meal exists (REQ-11).
@@ -113,3 +116,10 @@ The targets are proposed product validation targets for a fictional case, not cu
 - Decision: 2026-12-29 — recipe photos are included in the design (UX team decision, Sofia informed). The catalogue has no image field; where the photo files come from and whether Xtra may use them are open. PO decision 2026-12-29: photos are in scope for story 1 and are covered by REQ-19 (REQ-15 to REQ-17 are move, remove and invalid move; REQ-18 is the proposed confirm-and-undo). Still open: where the photo files come from and whether Xtra may use them (OQ-6); until answered the photo-fallback tile is shown.
 - Decision: 2026-12-29 — the product is a native app for iOS and Android, built with React Native. There is no web or installable-PWA version (UX team decision, Sofia informed). Some wording in the brief and tickets assumes a browser (REQ-12 "browser or app", "same address", "normal window", a locked-down laptop). Sofia to align the wording and say how the team will run the app.
 - Decision: 2026-12-29 — removing a meal asks for confirmation and then offers Undo for a few seconds (UX team decision, Sofia informed). Not yet written as a requirement.
+- Decision: 2026-12-29 — the PO accepts the UX team's proposals: move across weeks, photos (REQ-19), and confirm-then-Undo for 5 seconds (REQ-18, REQ-20). REQ-21 covers a failed move or remove. This replaces the earlier "UX team decision, Sofia informed" wording above.
+- Decision: 2026-12-29 — the planner is a native mobile app (Expo React Native), iOS simulator first, Android a stretch (architecture AD-1). The browser wording in REQ-12 and its checks is replaced by "mobile app".
+- Decision: 2026-12-29 — Mary's suggestion to split story 1 is declined. The PO's rule decision 5 says the first story covers Q1 to Q3 together (REQ-08, REQ-09, REQ-11). Revisit if story 1 proves too big to build.
+- Decision: 2026-12-29 — design assumptions A1 to A20 are accepted, except A11 (bundled photos) applies only once photo files and rights are confirmed, and A14 (landscape) and A16 (large text) are parked as not reviewed.
+- Decision: 2026-12-29 — OKR terms. "Without help" means the observer gives no hint beyond the task prompt. "Correctly name" means naming the exact recipe planned for the asked day. The retrieval task runs straight after the participant closes the planner.
+- Decision: 2026-12-29 — the plan lives on one device with no sync, and a meal has only a date, no mealtime.
+- Parked: a go or no-go rule and cost for the planner (PRD OQ-1) is a sponsor matter outside the exercise.
