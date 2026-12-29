@@ -2,7 +2,7 @@
 title: "Plan My Week — Meal Planner: Architecture Spine"
 template: arch-spine
 version: 1.0.0
-status: draft
+status: final
 created: "2026-12-29"
 updated: "2026-12-29"
 sources:
@@ -20,15 +20,15 @@ sources:
 
 - [Context and inherited invariants](#context-and-inherited-invariants): what the PRD already fixes
 - [Coupling radar](#coupling-radar): what both epics must agree on
-- [Design paradigm and boundaries](#design-paradigm-and-boundaries): two components, who owns what
+- [Design paradigm and boundaries](#design-paradigm-and-boundaries): three components, who owns what
 - [Invariants and decisions](#invariants-and-decisions): AD-1 to AD-10
 - [Consistency conventions](#consistency-conventions): names, dates, errors, tests
 - [Stack](#stack): pinned versions
 - [Structural seed and operations](#structural-seed-and-operations): how it runs, folders, entities
-- [Contract index](#contract-index): the one shared contract
+- [Contract index](#contract-index): the two shared contracts
 - [Capability map](#capability-map): capability to module
 - [Explicitly deferred decisions](#explicitly-deferred-decisions): what waits for each epic's design
-- [Open questions](#open-questions): OQ-7 to OQ-10
+- [Open questions](#open-questions): none open; OQ-7 and OQ-10 settled
 
 ## Context and inherited invariants
 
@@ -54,112 +54,108 @@ Swept from the PRD's `Saved for this epic` notes. Each signal below reaches both
 
 | Signal | Why it is cross-cutting | Settled by |
 | --- | --- | --- |
-| ISO year-week math, including 2026-W53 | The screen and the server both handle weeks; E02 moves meals between dates | AD-6 |
-| "Today" is the device clock in Europe/Brussels | The device is the browser; the server validates dates | AD-6 |
+| ISO year-week math, including 2026-W53 | The screen, the BFF and the backend all handle weeks; E02 moves meals between dates | AD-6 |
+| "Today" is the device clock in Europe/Brussels | The device is the browser; the backend validates dates | AD-6 |
 | Restart means a full quit and reopen at the same address | Fixes where the record lives and how the app is served | AD-4, AD-9 |
 | Planned-meal identity (INV-4), needed by E02 | E01 creates the identity that E02 moves and removes | AD-7 |
-| Recipe detail is read live by `@id`, never copied | Storage and screen could each keep a copy | AD-5 |
-| Locked-down laptop, prefer no installs | The chosen stack needs `npm install` | AD-1, AD-2, OQ-7 |
+| Recipe detail is read live by `@id`, never copied | Storage, BFF and screen could each keep a copy | AD-5 |
+| Locked-down laptop, prefer no installs | The chosen stack needs `npm install`, including one native addon | AD-1, AD-2 |
 | Screen text English, recipe content Dutch as in the catalogue | Every screen | Conventions |
 | The analyst's answers on several meals per day, same recipe twice, double Save (PRD OQ-1 to OQ-4) | They decide the create contract and a possible uniqueness rule | Deferred to E01's design |
 
 ## Design paradigm and boundaries
 
-A client-server web application in two components. The server is a layered monolith: HTTP routes call domain rules, and domain rules call storage and the catalogue. The screen is a single-page application that talks only to the server's HTTP API.
+A web application in three components that follows the backend-for-frontend (BFF) pattern. The screen is a single-page application that talks only to the BFF. The BFF shapes responses for the screen and calls the backend. The backend is a layered service: HTTP routes call domain rules, and domain rules call storage and the catalogue.
 
 | Component | Folder | Owns | Must not |
 | --- | --- | --- | --- |
-| Screen | `mobile-app/` | Rendering the week, the recipe browser, recipe detail, messages; reading today's date | Read recipe files; compute week membership; hold the plan as its record |
-| Server | `backend/` | The HTTP API, every business rule (INV-1 to INV-6), week math, the plan store, the recipe catalogue reader | Call any outside network address; write to the catalogue files |
+| Screen | `mobile-app/` | Rendering the week, the recipe browser, recipe detail, messages; reading today's date | Call the backend; read recipe files; compute week membership; hold the plan as its record |
+| BFF | `bff/` | The only address the screen uses; serving the built screen; screen-shaped endpoints that compose backend calls into one response per view | Hold a business rule; store or cache plan or recipe data; read recipe files; open the database |
+| Backend | `backend/` | Every business rule (INV-1 to INV-6), week math, the plan store, the recipe catalogue reader, a resource API for the BFF | Shape a response for one screen; call any outside network address; write to the catalogue files |
 
 ```mermaid
 flowchart LR
-    UI["mobile-app/ (React SPA)"] -->|"HTTP /api"| API["backend/ api (Express routes)"]
+    UI["mobile-app/ (React SPA)"] -->|"HTTP /api"| BFF["bff/ (Express, screen-shaped)"]
+    BFF -->|"HTTP /v1"| API["backend/ api (Express routes)"]
     API --> DOM["backend/ domain (rules, week math)"]
     DOM --> STO["backend/ storage (SQLite file)"]
     DOM --> CAT["backend/ catalogue (reads recipe files)"]
     CAT -.->|read only| FIX[("exercise/data/recipes")]
 ```
 
-Dependencies point one way, left to right. The domain layer imports no Express type and no SQL, so a rule is testable without a server or a database.
+Dependencies point one way, left to right. The backend's domain layer imports no Express type and no SQL, so a rule is testable without a server or a database. The BFF and the backend share no code; they meet only at the backend API contract.
 
-**Auth, tenancy, audit.** None. One simulated customer, held as a constant in server configuration (AD-8).
+**Auth, tenancy, audit.** None. One simulated customer, held as a constant in backend configuration (AD-8).
 
-**Telemetry.** The OKRs are measured by moderated tasks, not by the product. The server logs one line per save, move or remove attempt with its outcome, so the save-error counter-metric can be counted after a session.
-
-## AI and probabilistic boundaries
-
-<!-- settled out: the Meal Planner has no LLM, retrieval or other probabilistic component; generated meal plans and recommendations are out of scope in the PRD. -->
+**Telemetry.** The OKRs are measured by moderated tasks, not by the product. The backend logs one line per save, move or remove attempt with its outcome, so the save-error counter-metric can be counted after a session.
 
 ## Invariants and decisions
-<!-- open -->
-
-Every decision below clears the OKR bounds: with 11 recipes held in memory and a local SQLite file, each request completes far inside the 3-minute (OKR-1) and 30-second (OKR-2) task limits, so no decision trades against them.
+Every decision below clears the OKR bounds: with 11 recipes held in memory, a local SQLite file and one extra local HTTP hop through the BFF, each request completes far inside the 3-minute (OKR-1) and 30-second (OKR-2) task limits, so no decision trades against them.
 
 ### AD-1 — Framework stack
 
 - **Binds:** all
 - **Prevents:** components built on incompatible tools.
-- **Rule:** The screen is React with Vite. The server is Express with TypeScript. Storage is SQLite. Versions are pinned in [Stack](#stack).
-- **Why:** Chosen by the architect on 2026-12-29 for the structure it gives a product that grows, over a zero-install Node option and a browser-only option. The cost accepted: `npm install` must work on each laptop (OQ-7).
+- **Rule:** The screen is React with Vite. The BFF and the backend are each Express with TypeScript. Storage is SQLite. Versions are pinned in [Stack](#stack).
+- **Why:** Chosen by the architect on 2026-12-29 for the structure it gives a product that grows, over a zero-install Node option and a browser-only option. The cost accepted: `npm install` must work on each laptop; the architect confirmed on 2026-12-29 that it does.
 
-### AD-2 — SQLite through Node's built-in module
-
-- **Binds:** all
-- **Prevents:** a native database addon that a locked-down laptop cannot download or compile.
-- **Rule:** The server reaches SQLite only through `node:sqlite`. The server adds no SQLite package from npm.
-- **Why:** `better-sqlite3` needs a prebuilt binary download or a C++ toolchain. `node:sqlite` ships inside Node 22 and was tested on this workstation. Cost: Node 22 prints an experimental-feature warning at start. [ASSUMPTION: Winston's lean; the architect has not confirmed it (OQ-8).]
-
-### AD-3 — Two components, no BFF
+### AD-2 — SQLite through the better-sqlite3 package
 
 - **Binds:** all
-- **Prevents:** a third tier with nothing to translate.
-- **Rule:** Code lives in `backend/` and `mobile-app/`. The team does not create `bff/`. `mobile-app/` holds a mobile-first web application, not a native app.
-- **Why:** One screen and one API need no intermediary. [ASSUMPTION: Winston's lean; the architect has not confirmed it (OQ-9).]
+- **Prevents:** two database libraries, or raw SQL scattered outside the storage module.
+- **Rule:** The backend reaches SQLite only through the `better-sqlite3` npm package, and only from `backend/src/storage/`. No component uses `node:sqlite`.
+- **Why:** Chosen by the architect on 2026-12-29 over Node's built-in `node:sqlite`, which is still marked experimental in Node 22. Cost accepted: `better-sqlite3` is a native addon, so `npm install` must fetch a prebuilt binary for each laptop's platform or compile one with a C++ toolchain; the architect confirmed on 2026-12-29 that installs work on every team laptop. The install and a query were tested on the architect's workstation.
 
-### AD-4 — The server is the system of record
+### AD-3 — BFF pattern, three components
 
 - **Binds:** all
-- **Prevents:** a plan that lives in one browser profile, and a screen that shows a meal the server never stored.
-- **Rule:** The server stores every plan and planned meal in one SQLite file. The screen keeps no plan in `localStorage` or any other browser store. The screen shows a planned meal as saved only after the server confirms the write (INV-5); the screen applies no optimistic update.
+- **Prevents:** business rules split between two servers, and a screen that depends on the backend's resource shapes.
+- **Rule:** Code lives in `mobile-app/`, `bff/` and `backend/`. The screen calls only the BFF. The BFF calls only the backend. The BFF holds no business rule and no state: it composes backend calls into one response per screen view and forwards writes. The backend validates every write as if no BFF existed. `mobile-app/` holds a mobile-first web application, not a native app.
+- **Why:** Chosen by the architect on 2026-12-29 over a two-component design. It matches the repository layout and lets the backend API stay screen-neutral. Cost accepted: a second server process, a second contract, and one more thing to start for the demo.
+
+### AD-4 — The backend is the system of record
+
+- **Binds:** all
+- **Prevents:** a plan that lives in one browser profile or in BFF memory, and a screen that shows a meal the backend never stored.
+- **Rule:** The backend stores every plan and planned meal in one SQLite file. The BFF keeps no plan or recipe data between requests. The screen keeps no plan in `localStorage` or any other browser store. The screen shows a planned meal as saved only after the backend's confirmation reaches it through the BFF (INV-5); the screen applies no optimistic update.
 
 ### AD-5 — The plan stores a recipe reference only
 
 - **Binds:** all
 - **Prevents:** recipe content copied into the plan, and two readers of the recipe files.
-- **Rule:** A planned meal stores the recipe `@id` and no other recipe field. The database has no recipe table. The server's catalogue module loads `*.recipe.jsonld` from the recipes folder at start, read-only, and is the only code that reads those files. The server resolves recipe detail from the catalogue at the moment of each request.
+- **Rule:** A planned meal stores the recipe `@id` and no other recipe field. The database has no recipe table. The backend's catalogue module loads `*.recipe.jsonld` from the recipes folder at start, read-only, and is the only code that reads those files. The backend resolves recipe detail from the catalogue at the moment of each request. The BFF joins recipe names onto planned meals for a view by asking the backend each time.
 - **Why:** PRD recipe detail lookup (CAP-4) and the brief's "storing is not showing".
 
 ### AD-6 — One implementation of dates and weeks
 
 - **Binds:** all
 - **Prevents:** two builders computing ISO weeks differently, most visibly at 2026-W53.
-- **Rule:** A date is a calendar date string `YYYY-MM-DD` with no time and no zone. A week is an ISO year-week string `YYYY-Www`. One server module owns the conversion between them and the Monday-to-Sunday range. For a requested week the API returns that week's seven dates and the previous and next week keys; the screen renders them and computes none. The screen's only date logic is reading today's calendar date in the `Europe/Brussels` time zone and asking the server for the week that contains it.
+- **Rule:** A date is a calendar date string `YYYY-MM-DD` with no time and no zone. A week is an ISO year-week string `YYYY-Www`. One backend module owns the conversion between them and the Monday-to-Sunday range. For a requested week the backend returns that week's seven dates and the previous and next week keys; the BFF passes them on, and neither the BFF nor the screen computes any. The screen's only date logic is reading today's calendar date in the `Europe/Brussels` time zone and asking for the week that contains it.
 - **Why:** PRD week boundary (INV-1); the demo week is reached by stepping, never hard-coded.
 
-### AD-7 — Planned-meal identity is server-generated and opaque
+### AD-7 — Planned-meal identity is backend-generated and opaque
 
 - **Binds:** all
 - **Prevents:** an identity derived from date and recipe, which would break independent identity (INV-4) and E02's move.
-- **Rule:** The server assigns each planned meal a random UUID at creation. No component derives, parses or reuses that identity. A move changes the date and keeps the identity.
+- **Rule:** The backend assigns each planned meal a random UUID at creation. No component derives, parses or reuses that identity. A move changes the date and keeps the identity.
 
 ### AD-8 — One simulated customer, no login
 
 - **Binds:** all
 - **Prevents:** half-built authentication.
-- **Rule:** The server holds one customer identifier as a configuration constant and attaches it to every plan. No component implements login, sessions or user management.
+- **Rule:** The backend holds one customer identifier as a configuration constant and attaches it to every plan. The BFF sends no customer identifier. No component implements login, sessions or user management.
 
-### AD-9 — One address in the demo
+### AD-9 — One address for the customer
 
 - **Binds:** all
-- **Prevents:** a restart check that depends on two processes and two ports.
-- **Rule:** For the demo the server serves the built screen and the API from one address, `http://localhost:3000`. During development the Vite server proxies `/api` to the server. Every API route starts with `/api`.
+- **Prevents:** a screen that needs two addresses, a browser that calls the backend directly, and a restart check with an unclear address.
+- **Rule:** The BFF serves the built screen and its API from one address, `http://localhost:3000`; every BFF route for the screen starts with `/api`. The backend listens on `http://localhost:3001`; every backend route starts with `/v1`, and only the BFF calls it. During development the Vite server proxies `/api` to the BFF.
 
 ### AD-10 — Failures are explicit and leave the plan intact
 
 - **Binds:** all
 - **Prevents:** a failed write that half-changes the plan, and screens that each invent error handling.
-- **Rule:** Each write runs in one database transaction. Every API failure returns the error envelope in [Consistency conventions](#consistency-conventions). After any failed write the screen shows the message and reloads the week from the server.
+- **Rule:** The backend runs each write in one database transaction. The backend and the BFF both return failures in the error envelope in [Consistency conventions](#consistency-conventions). The BFF passes a backend error on with its code and message unchanged, and returns `BACKEND_UNAVAILABLE` when the backend does not answer. After any failed write the screen shows the message and reloads the week.
 - **Why:** PRD no false saves (INV-5), isolated edits (INV-6), and the zero save-error counter-metric.
 
 ## Consistency conventions
@@ -170,15 +166,15 @@ Every decision below clears the OKR bounds: with 11 recipes held in memory and a
 | Files | TypeScript, `kebab-case.ts`; React components `PascalCase.tsx`; a test sits beside its file as `<name>.test.ts` |
 | Dates and weeks | `YYYY-MM-DD` and `YYYY-Www` strings everywhere, in the API, the database and the screen (AD-6); no `Date` object crosses the API |
 | Identity | Planned meal: UUID string (AD-7). Recipe: the catalogue `@id`, unchanged |
-| API style | JSON over HTTP under `/api`; resource nouns in the plural; no request reaches an outside address |
+| API style | JSON over HTTP. BFF: `/api`, one endpoint per screen view or action. Backend: `/v1`, resource nouns in the plural. No request reaches an outside address |
 | Error envelope | `{ "error": { "code": "<STABLE_CODE>", "message": "<English sentence for the customer>" } }` with a 4xx or 5xx status; codes are upper snake case and never renamed once used |
-| Mutation | The server validates every write against INV-1 to INV-6 before storing; the screen may pre-check for comfort and is never the only guard |
+| Mutation | The backend validates every write against INV-1 to INV-6 before storing; the screen may pre-check for comfort, and neither the screen nor the BFF is ever the only guard |
 | Language | Screen text and error messages in English; recipe name and content rendered exactly as the catalogue holds them |
 | Recipe source | `isBasedOn` rendered as plain text, never as a link, and never requested |
-| Server TypeScript | Run directly by Node 22 type stripping; erasable syntax only (no `enum`, no parameter properties, no namespaces) |
-| Tests | Server: Node's built-in test runner. Screen: Vitest. Domain rules are tested without HTTP or a database |
-| Logging | One line per write attempt: time, action, outcome, error code when failed; no recipe content |
-| Configuration | Port, database file path and recipes folder path come from environment variables with defaults; no secret exists in this product |
+| BFF and backend TypeScript | Run directly by Node 22 type stripping; erasable syntax only (no `enum`, no parameter properties, no namespaces) |
+| Tests | Backend and BFF: Node's built-in test runner. Screen: Vitest. Domain rules are tested without HTTP or a database; the BFF is tested against a stubbed backend |
+| Logging | Backend: one line per write attempt with time, action, outcome, and error code when failed. BFF: one line per failed backend call. No recipe content in either |
+| Configuration | Ports, the backend address used by the BFF, the database file path and the recipes folder path come from environment variables with defaults; no secret exists in this product |
 
 ## Stack
 
@@ -186,14 +182,14 @@ Versions read from the npm registry on 2026-12-29 and from this workstation. The
 
 | Name | Version | Where | Note |
 | --- | --- | --- | --- |
-| Node.js | 22.23.4 | both | Present on the workstation; Vite 8 needs 22.12 or later |
-| TypeScript | 7.1.2 | both | Type checking only; the server runs through Node type stripping |
+| Node.js | 22.23.4 | all | Present on the workstation; Vite 8 needs 22.12 or later, better-sqlite3 13 needs 22 or later |
+| TypeScript | 7.1.2 | all | Type checking only; the BFF and the backend run through Node type stripping |
 | React, React DOM | 19.3.1 | `mobile-app/` | |
 | Vite | 8.4.6 | `mobile-app/` | With `@vitejs/plugin-react` 6.4.0 |
 | Vitest | 5.1.2 | `mobile-app/` | Screen tests |
-| Express | 5.3.0 | `backend/` | With `@types/express` 5.0.6 |
-| SQLite | 3.53.4 | `backend/` | Through `node:sqlite`, built into Node (AD-2); no npm package |
-| Node test runner | built in | `backend/` | Server tests; `supertest` 7.3.2 if a route test needs it |
+| Express | 5.3.0 | `bff/`, `backend/` | With `@types/express` 5.0.6 |
+| better-sqlite3 | 13.2.0 | `backend/` | Native addon that bundles SQLite 3.54.1 (AD-2) |
+| Node test runner | built in | `bff/`, `backend/` | `supertest` 7.3.2 if a route test needs it |
 
 ## Structural seed and operations
 
@@ -203,13 +199,13 @@ Versions read from the npm registry on 2026-12-29 and from this workstation. The
 
 | Purpose | What runs |
 | --- | --- |
-| Development | The server on port 3000 and the Vite server with `/api` proxied to it |
-| Demo and restart check | The screen built by Vite and served by the server at `http://localhost:3000` (AD-9) |
-| Reset | Stop the server and delete the database file |
+| Development | The backend on port 3001, the BFF on port 3000, and the Vite server with `/api` proxied to the BFF |
+| Demo and restart check | The backend on port 3001, and the BFF serving the Vite-built screen at `http://localhost:3000` (AD-9) |
+| Reset | Stop the backend and delete the database file |
 
 **Data.** The database is one file, `backend/data/mealplanner.db`, created at first start and excluded from version control. The file is what makes a plan survive a full restart (PRD persisted plan, CAP-3).
 
-**Pre-ship checks.** Server tests and screen tests pass; the restart check is run by hand at one address in a normal browser window; the week of 4 January 2027 is reached by stepping and shows 3 January 2027 in 2026-W53.
+**Pre-ship checks.** Backend, BFF and screen tests pass; the restart check is run by hand at one address in a normal browser window; the week of 4 January 2027 is reached by stepping and shows 3 January 2027 in 2026-W53.
 
 **Directory scaffold.**
 
@@ -217,17 +213,23 @@ Versions read from the npm registry on 2026-12-29 and from this workstation. The
 backend/
   package.json
   src/
-    server.ts            start, static files, /api mount
+    server.ts            start, /v1 mount
     api/                 Express routes; no rules here
     domain/              week math, plan rules (INV-1 to INV-6)
     catalogue/           the only reader of the recipe files
-    storage/             node:sqlite access
+    storage/             better-sqlite3 access; the only SQL in the product
   data/                  database file, not in version control
+bff/
+  package.json
+  src/
+    server.ts            start, static files of the built screen, /api mount
+    views/               one route per screen view or action
+    backend-client.ts    the only code that calls the backend
 mobile-app/
   package.json
   index.html
-  vite.config.ts         /api proxy for development
-  src/                   React components and the API client
+  vite.config.ts         /api proxy to the BFF for development
+  src/                   React components and the BFF client
 ```
 
 **Core entities.** Names and relationships only; columns belong to E01's design.
@@ -245,23 +247,24 @@ erDiagram
 
 | Contract | Status | Owning epic | Canonical path |
 | --- | --- | --- | --- |
-| Plan and catalogue HTTP API (`/api`) | Not written | E01 | To be created with E01's epic design; E02 extends it with move and remove |
+| Backend API (`/v1`): plans, planned meals, recipes, weeks | Not written | E01 | To be created with E01's epic design; E02 extends it with move and remove |
+| Screen API (`/api`) served by the BFF | Not written | E01 | To be created with E01's epic design, after the UX design names the views |
 
 ## Capability map
 
-| Capability | Epic | Screen | Server | Governing decisions |
-| --- | --- | --- | --- | --- |
-| Weekly view and navigation (CAP-1) | E01 | Week view, previous and next | `domain/` week math, `api/` week read | AD-6, AD-9 |
-| Browse and schedule (CAP-2) | E01 | Recipe browser, day selection, save | `catalogue/`, `domain/` plan rules | AD-4, AD-5, AD-7, AD-10 |
-| Persisted plan (CAP-3) | E01 | None beyond reloading the week | `storage/` | AD-2, AD-4 |
-| Recipe detail lookup (CAP-4) | E01 | Recipe detail view | `catalogue/` | AD-5 |
-| Edit a planned meal (CAP-5) | E02 | Move and remove actions | `domain/` plan rules, `storage/` | AD-7, AD-10 |
+| Capability | Epic | Screen | BFF | Backend | Governing decisions |
+| --- | --- | --- | --- | --- | --- |
+| Weekly view and navigation (CAP-1) | E01 | Week view, previous and next | Week view endpoint: week dates plus planned meals with recipe names | `domain/` week math, `api/` week read | AD-3, AD-6, AD-9 |
+| Browse and schedule (CAP-2) | E01 | Recipe browser, day selection, save | Recipe list endpoint; forwards the save | `catalogue/`, `domain/` plan rules | AD-4, AD-5, AD-7, AD-10 |
+| Persisted plan (CAP-3) | E01 | None beyond reloading the week | None; holds no state | `storage/` | AD-2, AD-4 |
+| Recipe detail lookup (CAP-4) | E01 | Recipe detail view | Planned-meal detail endpoint | `catalogue/` | AD-5 |
+| Edit a planned meal (CAP-5) | E02 | Move and remove actions | Forwards move and remove | `domain/` plan rules, `storage/` | AD-7, AD-10 |
 
 ## Explicitly deferred decisions
 
 | Deferred | Owner | Revisit when |
 | --- | --- | --- |
-| Endpoint list, request and response payloads, error code list | E01 epic design | E01 design starts |
+| Endpoint lists of the backend API and the screen API, request and response payloads, error code list | E01 epic design | E01 design starts |
 | Table columns, keys and indexes | E01 epic design | E01 design starts |
 | Whether the database enforces one meal per day, or forbids the same recipe twice on one day | E01 epic design | The analyst answers PRD OQ-1 and OQ-2 |
 | What a second Save of the same input does, including any idempotency key | E01 epic design | The analyst answers PRD OQ-3 and OQ-4 |
@@ -271,7 +274,9 @@ erDiagram
 
 ## Open questions
 
-- **OQ-7 — Installs on team laptops:** Does `npm install` from the public registry work on every team member's laptop? It works on the architect's workstation. If it fails on any laptop, AD-1 must be revisited. Who: each developer, before E01 build starts.
-- **OQ-8 — SQLite driver:** Does the architect accept `node:sqlite` with its experimental warning (AD-2), or prefer `better-sqlite3`? Who: architect; needed by E01.
-- **OQ-9 — No BFF:** Does the architect accept two components with no `bff/` folder (AD-3)? Who: architect; needed by E01.
-- **OQ-10 — Initiative ticket:** The team branch has a PRD and no initiative or epic tickets. Who creates them from the PRD so that stories can cite this spine? Who: Product Owner; needed before E01 stories.
+None open. Settled on 2026-12-29 by the architect:
+
+- **OQ-7 — Installs on team laptops:** `npm install` from the public registry works on every team member's laptop, including the `better-sqlite3` native addon. AD-1 and AD-2 stand.
+- **OQ-10 — Initiative ticket:** The Product Owner creates the initiative and epic tickets from the PRD now, so that stories can cite this spine.
+
+The analyst's questions on several meals per day, the same recipe twice on one day and a double Save stay open in the [PRD](../prd-meal-planner/prd-meal-planner.md) (OQ-1 to OQ-5); the decisions that wait on them are listed under [Explicitly deferred decisions](#explicitly-deferred-decisions).
