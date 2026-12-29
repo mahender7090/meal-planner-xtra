@@ -12,7 +12,7 @@ sources:
 
 # Xtra Meal Planner — Experience Spine
 
-> Scope: Story 1, "Plan a meal and find it again" (REQ-01 to REQ-14), and Story 2, "Change my mind" (REQ-15 to REQ-17). The visual identity is in [DESIGN.md](DESIGN.md). Where this file and a mockup disagree, this file wins.
+> Scope: Story 1, "Plan a meal and find it again" (REQ-01 to REQ-14 and REQ-19), and Story 2, "Change my mind" (REQ-15 to REQ-17, and REQ-18 if accepted). The visual identity is in [DESIGN.md](DESIGN.md). Where this file and a mockup disagree, this file wins.
 
 ## Foundation
 
@@ -20,7 +20,7 @@ A native app for iOS and Android, built with React Native. Phones are the main t
 
 - **Language (INV-5):** screen text is English. Recipe names and recipe content show exactly as in the catalogue (Dutch).
 - **Today (INV-4):** "today" comes from the device clock in the Europe/Brussels time zone. A week runs Monday to Sunday.
-- **Recipe photos (decision, 2026-12-29):** each recipe shows a photo. The UX team decided to include photos. The catalogue files have no image field today, so the photo files and their link to each recipe come from outside the catalogue and must not change a catalogue file (INV-2). The prototype uses the image Libelle Lekker publishes for each recipe. Still open for Sofia and Winston: where the photo files come from and whether Xtra may use them.
+- **Recipe photos (decision, 2026-12-29):** each recipe shows a photo. The UX team decided to include photos, and Sofia accepted them. The catalogue files have no image field today, so the photo files and their link to each recipe come from outside the catalogue and must not change a catalogue file (INV-2). The prototype uses the image Libelle Lekker publishes for each recipe. Still open for Sofia and Winston: where the photo files come from and whether Xtra may use them.
 - **Install and updates:** the app installs from the App Store and Google Play. It works fully offline, because the plan, the recipes and the photos are all on the device. No permissions are asked (no notifications, camera, location or contacts).
 
 ## Information Architecture
@@ -66,7 +66,7 @@ Behavioral rules. Visual specs are in [DESIGN.md](DESIGN.md#components).
 | Suggested recipe card | Week | Up to three recipes not yet planned on the selected day (up to six on tablets). Tap runs the choose animation, then opens Add a meal with this recipe and day already selected. |
 | Day chip | Add a meal | Seven chips, one for each day of the open week. The day selected on the Week screen is pre-selected. Only days of the open week are offered. |
 | Recipe row | Add a meal | One row for each catalogue recipe, 11 in total, by name only from `recipes/*.recipe.jsonld`. The Christmas buche in `pending/` is never listed (REQ-03). One row is selected at a time. |
-| Save button | Add a meal | Disabled with the label "Choose a recipe" until a recipe is chosen. Then the label is "Save to {day}". On the first press, disable it at once and change its label to "Saved ✓" on success (REQ-11). A second press does nothing. |
+| Save button | Add a meal | Disabled with the label "Choose a recipe" until a recipe is chosen. Then the label is "Save to {day}". On the first press, disable it at once (REQ-11); on success the app returns to the Week screen. A second press does nothing. |
 | Cancel button | Add a meal | Returns to Week. Saves nothing. |
 | Back arrow | Add a meal, Recipe details | Returns to Week with the same day selected. |
 | Planned chip | Recipe details | When opened from a planned meal, a chip shows the planned day, for example "Planned Tue 5 Jan". |
@@ -87,7 +87,7 @@ Behavioral rules. Visual specs are in [DESIGN.md](DESIGN.md#components).
 | Undo expired | Week | The Undo button disappears after 9 seconds. The meal stays removed. |
 | Invalid move: not a valid date | Move meal | The chips cannot produce this case, because every chip is a real day. If it happens anyway, do not move and show: "Not moved. That day is not valid. Your meal is still on {Day} {date}." (REQ-17). |
 | Move or remove fails to save (INV-3) | Move meal, Week | Do not change what the screen shows. Show: "Not changed. Something went wrong on this device. Your plan is as it was. Try again." (REQ-17, INV-3). |
-| Meal saved | Add a meal | Success message: "Saved. {Recipe} is on {Day} {date}." Save button shows "Saved ✓" and stays disabled. The customer goes back to see the meal on the Week screen. |
+| Meal saved | Add a meal | Success message: "Saved. {Recipe} is on {Day} {date}." The app returns to the Week screen on the saved day, scrolls to the new meal card and highlights it. The success message shows there (decision 2026-12-29: the brief's journey ends with "show updated week"). |
 | Duplicate on same day | Add a meal, Week | Error message: "Not saved. {Recipe} is already planned on {Day} {date}. Your plan has not changed." The plan shows one entry (REQ-09). |
 | Same recipe, other day | Add a meal | Allowed. Save works and the recipe shows on both days (REQ-10). |
 | Date outside the open week | Add a meal | The day chips cannot produce this case. If it happens anyway, do not save and show: "Not saved. {Date} is not in this week ({range}). Choose a day from this week." (REQ-05). |
@@ -96,7 +96,7 @@ Behavioral rules. Visual specs are in [DESIGN.md](DESIGN.md#components).
 | Recipe list cannot load | Add a meal | Show "We can't load the recipes right now." with a "Try again" button. Save stays disabled. |
 | Save fails (INV-3) | Add a meal | Do not show the meal as saved. Show: "Not saved. Something went wrong on this device. Your earlier meals are still there. Try again." Re-enable Save. Earlier meals stay unchanged (REQ-13). |
 | Recipe details cannot load | Recipe details | Show "We can't show this recipe right now. Your plan has not changed." with a "Try again" button and a back arrow. |
-| Photo fails to load | Cards, rows, details | Show a `{colors.photo-fallback}` tile with the category tag and the recipe name. Layout does not shift. |
+| No photo, or photo fails to load (REQ-19) | Cards, rows, details | Show a `{colors.photo-fallback}` tile with the category tag and the recipe name. Layout does not shift. Until the photo files are agreed (OQ-6), every recipe shows this tile. The "No photos" state in the prototype shows it. |
 | Offline | Any | The app works with what it has loaded. Saving still works on the device. No banner unless an action cannot finish. |
 | Focus | Any | VoiceOver and TalkBack show their own focus frame. Do not hide it. An external keyboard moves focus in reading order. |
 | Permissions | Any | The app asks for none, so there is no permission-denied state. |
@@ -110,7 +110,7 @@ Behavioral rules. Visual specs are in [DESIGN.md](DESIGN.md#components).
 | K1 Chosen | The tapped card shrinks, pops, shows a teal ring and a drawn check mark. The photo zooms in. About 0.55 s. |
 | K2 Add a meal | The Add a meal screen slides in. The recipe row is selected with a check mark. The day chip matches the day the customer was on. |
 | K3 Saving | Save disabled. |
-| K4a Success | Success message. Save shows "Saved ✓". |
+| K4a Success | The app returns to the Week screen. The new meal card is highlighted and the success message shows. |
 | K4b Failure | Error message. Save is enabled again. Nothing is saved. |
 
 ### Keyframes: move a meal
@@ -159,7 +159,7 @@ The requirements do not say these things, but a customer would expect an answer.
 | A8 | Back button | The Android back button and gesture, and the iOS swipe-back gesture, go from Recipe details, Add a meal and Move meal back to Week, in the same way as the back arrow. They never leave the app from those screens. A stack navigator gives this. |
 | A9 | One customer, one device | There is no login. The plan lives on this device only. It does not sync to another device, and it is lost if the app is deleted. A new phone starts empty. |
 | A10 | App data and reinstall | Deleting the app deletes the plan. The app does not warn about this. Phone backups may restore it; that is up to the device. |
-| A11 | Photos | The app bundles the photos inside the app, so they show offline and never load from another website. The prototype loads Libelle Lekker photos from the internet for preview only. Photos make the app bigger by about 0.3 MB each at the prototype size. Sofia and Winston: photo files and rights. |
+| A11 | Photos | The app bundles the photos inside the app, so they show offline and never load from another website. The prototype uses the Libelle Lekker photos saved in `assets/photos` (11 files, about 0.8 MB in total), for preview only. Photos make the app bigger by about 0.3 MB each at the prototype size. Sofia and Winston: photo files and rights (OQ-6). Until then the app shows the fallback tile (REQ-19). |
 | A12 | Recipe source link | The source link shows as plain text on Recipe details and is never opened by the app (INV-6). |
 | A13 | Recipe wording | Category and yield show as in the catalogue, in Dutch (for example "Hoofdgerecht", "4 personen") (INV-5). |
 | A14 | Screen orientation | Portrait is the design target on phones. Landscape on a phone uses the wider layout, with the left rail, and has not been reviewed. |
@@ -400,3 +400,5 @@ Decision (2026-12-29): a meal can move to a different week, and Remove needs bot
 | REQ-15 | Move a meal (any day, any week) | Planned meal card, Move meal; [Flow 4](#flow-4--change-my-mind-story-2) |
 | REQ-16 | Remove a meal (confirm, then undo) | Planned meal card, Remove confirmation, Undo; [Flow 4](#flow-4--change-my-mind-story-2) |
 | REQ-17 | Invalid move | State patterns "Invalid move" |
+| REQ-18 (proposed) | Confirm removal, then undo | Remove confirmation, Undo (9 seconds, N open in OQ-8) |
+| REQ-19 | Recipe photos, with fallback tile | Recipe card, recipe row, Recipe details; state pattern "No photo, or photo fails to load" |

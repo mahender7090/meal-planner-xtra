@@ -5,12 +5,16 @@ Made by the assistant for Sofia (Product Owner) on her instruction to accept the
 | # | Question | Decision | Source |
 | --- | --- | --- | --- |
 | 1 | Move across weeks | Yes, to any week | UX proposal, accepted |
-| 2 | Recipe photos | In. The photo-fallback tile is the minimum. Photo files and Xtra's right to use them are open. | UX proposal, accepted |
-| 3 | Confirm removal and Undo | Accepted: REQ-18 (confirm, then Undo for 5 seconds), REQ-19 (Undo restores) | UX proposal and Mary's PRD |
-| 4 | Failed move or remove | REQ-20, from Mary's gap list | Mary's PRD |
+| 2 | Recipe photos | In, as REQ-19 in story 1. The photo-fallback tile is the minimum. Photo files and Xtra's right to use them are open. | UX proposal, accepted; Sally's REQ-19 |
+| 3 | Confirm removal and Undo | Accepted: REQ-18 (confirm, then Undo for 5 seconds), REQ-20 (Undo restores) | UX proposal and Mary's PRD |
+| 4 | Failed move or remove | REQ-21, from Mary's gap list | Mary's PRD |
 | 5 | After Save | Return to the week and show the new meal | Brief, customer journey |
 | 6 | Platform | Native mobile app, Expo React Native. iOS simulator first, Android a stretch. | Architecture AD-1, UX design |
 | 7 | OKR-3 repeat planning | Out of the exercise, unowned | Brief |
+
+## Requirement numbers
+
+REQ-19 is Sally's recipe photos requirement, so Undo restores moved to REQ-20 and the failed move or remove to REQ-21. Story 2 covers REQ-15 to REQ-18, REQ-20 and REQ-21. Story 1 covers REQ-01 to REQ-14 and REQ-19. Mary's PRD still says REQ-18 is proposed and lists only REQ-01 to REQ-17; she should update it.
 
 ## Merge state
 

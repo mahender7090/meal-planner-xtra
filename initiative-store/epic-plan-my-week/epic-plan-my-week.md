@@ -69,15 +69,16 @@ The targets are proposed product validation targets for a fictional case, not cu
 - **REQ-16 — Remove a meal (R4, BR6):** WHEN the customer removes a planned meal, the planner shall delete that meal only.
 - **REQ-17 — Invalid move (R4, BR1):** IF the chosen new date is invalid, THEN the planner shall leave the meal on its saved date and tell the customer why.
 - **REQ-18 — Confirm removal, then undo (R4):** WHEN the customer confirms removing a planned meal, the planner shall remove that meal and offer Undo for 5 seconds.
-- **REQ-19 — Undo restores:** WHEN the customer chooses Undo within 5 seconds, the planner shall restore that meal on its previous date.
-- **REQ-20 — Failed change:** IF saving a move or removal fails, THEN the planner shall show the meal as it was before and tell the customer why.
+- **REQ-19 — Recipe photos (PO decision 2026-12-29):** WHEN the planner shows a recipe on a card, in a list or in its details, the planner shall show that recipe's photo, and IF no photo is available or it fails to load, THEN the planner shall show the photo-fallback tile with the recipe's category and name instead. Photo files are kept outside the catalogue (INV-2).
+- **REQ-20 — Undo restores:** WHEN the customer chooses Undo within 5 seconds, the planner shall restore that meal on its previous date.
+- **REQ-21 — Failed change:** IF saving a move or removal fails, THEN the planner shall show the meal as it was before and tell the customer why.
 
 ## Story Coverage Matrix
 
 | Story | Chunky Vertical Slice | Requirements Covered | Binding Invariants | OKRs Moved |
 | --- | --- | --- | --- | --- |
-| **S1** | Plan a meal and find it again | REQ-01 to REQ-14 | INV-1 to INV-6 | OKR-1, OKR-2 |
-| **S2** | Change my mind | REQ-15 to REQ-20 | INV-1 to INV-6 | none |
+| **S1** | Plan a meal and find it again | REQ-01 to REQ-14, REQ-19 | INV-1 to INV-6 | OKR-1, OKR-2 |
+| **S2** | Change my mind | REQ-15 to REQ-18, REQ-20, REQ-21 | INV-1 to INV-6 | none |
 
 ## Done when
 
@@ -113,8 +114,8 @@ The targets are proposed product validation targets for a fictional case, not cu
 - Open question: KR3 (OKR-3) has no owning story. Owner: Sofia. Parked: it needs a two-week pilot outside the exercise.
 - Assumption: a locked-down work laptop may block installs, so design and architecture prefer a solution needing none (brief, working assumptions).
 - Design: UX design exists for both stories (Sally, 2026-12-29) and an architecture spine exists (Rajneesh). Builders follow `EXPERIENCE.md`, `DESIGN.md` and `arch-spine-meal-planner.md`.
-- Decision: 2026-12-29 — recipe photos are included in the design (UX team proposal, accepted by the PO). The catalogue has no image field; where the photo files come from and whether Xtra may use them are open. REQ-03 and REQ-14 do not mention photos; the build shows the photo-fallback tile where no photo is available. Open question: photo source and rights. Owner: Sofia and Rajneesh.
-- Decision: 2026-12-29 — removing a meal asks for confirmation and then offers Undo for 5 seconds (UX team proposal, accepted by the PO). Written as REQ-18 and REQ-19.
+- Decision: 2026-12-29 — recipe photos are included in the design (UX team proposal, accepted by the PO). The catalogue has no image field; where the photo files come from and whether Xtra may use them are open. Photos are covered by REQ-19; the build shows the photo-fallback tile where no photo is available. Open question: photo source and rights. Owner: Sofia and Rajneesh.
+- Decision: 2026-12-29 — removing a meal asks for confirmation and then offers Undo for 5 seconds (UX team proposal, accepted by the PO). Written as REQ-18 (confirm, then Undo) and REQ-20 (Undo restores).
 - Decision: 2026-12-29 — Mary's suggestion to split story 1 is declined. The PO's rule decision 5 says the first story covers Q1 to Q3 together (REQ-08, REQ-09, REQ-11), so a split would leave a thin S1b of REQ-05, REQ-06 and REQ-10 only. Revisit if story 1 proves too big to build.
 - Decision: 2026-12-29 — design assumptions A1 to A20 are accepted. Two exceptions: A11 (bundled photos) applies only once photo files and rights are confirmed, until then the photo-fallback tile is shown; A14 (landscape) and A16 (large text) are parked as not reviewed.
 - Decision: 2026-12-29 — OKR measurement terms. "Without help" means the observer gives no hint beyond the task prompt. "Correctly name" means the participant names the exact recipe planned for the asked day. The retrieval task runs straight after the participant closes the planner.

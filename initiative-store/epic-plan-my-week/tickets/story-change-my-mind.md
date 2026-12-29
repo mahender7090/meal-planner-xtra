@@ -4,7 +4,7 @@ id: 2
 type: story
 title: "Change my mind"
 parent: epic-plan-my-week
-covers: [REQ-15, REQ-16, REQ-17, REQ-18, REQ-19, REQ-20]
+covers: [REQ-15, REQ-16, REQ-17, REQ-18, REQ-20, REQ-21]
 okrs: []
 invariants: [INV-1, INV-2, INV-3, INV-4, INV-5, INV-6]
 context:
@@ -34,8 +34,8 @@ A customer changes plans in the mobile app by moving a planned meal to another d
 - **REQ-16 — Remove a meal:** WHEN the customer removes a planned meal, the planner shall delete that meal only.
 - **REQ-17 — Invalid move:** IF the chosen new date is invalid, THEN the planner shall leave the meal on its saved date and tell the customer why.
 - **REQ-18 — Confirm removal, then undo:** WHEN the customer confirms removing a planned meal, the planner shall remove that meal and offer Undo for 5 seconds.
-- **REQ-19 — Undo restores:** WHEN the customer chooses Undo within 5 seconds, the planner shall restore that meal on its previous date.
-- **REQ-20 — Failed change:** IF saving a move or removal fails, THEN the planner shall show the meal as it was before and tell the customer why.
+- **REQ-20 — Undo restores:** WHEN the customer chooses Undo within 5 seconds, the planner shall restore that meal on its previous date.
+- **REQ-21 — Failed change:** IF saving a move or removal fails, THEN the planner shall show the meal as it was before and tell the customer why.
 
 ## Invariants & Boundaries
 
@@ -50,9 +50,9 @@ A customer changes plans in the mobile app by moving a planned meal to another d
 | REQ-15 | Move Pompoenrisotto from Tue 5 Jan to Mon 11 Jan 2027 | Meal in week 2027-W02 on Mon 11 Jan; gone from 2027-W01 | Live app check |
 | REQ-17 | Move a meal to a day that already holds the same recipe | Meal stays on saved date; message | Negative test |
 | REQ-16, REQ-18 | Remove Rudolfjes on Tue 5 Jan and confirm | Only Rudolfjes removed; Undo shown for 5 seconds | Live app check |
-| REQ-19 | Press Undo within 5 seconds | Rudolfjes back on Tue 5 Jan | Live app check |
+| REQ-20 | Press Undo within 5 seconds | Rudolfjes back on Tue 5 Jan | Live app check |
 | REQ-16, INV-2 | After a removal, open the recipe list | All 11 recipes still listed, unchanged | Live app check |
-| REQ-20, INV-3 | Make storage fail, then move | Meal shown on its old date; message | Negative test |
+| REQ-21, INV-3 | Make storage fail, then move | Meal shown on its old date; message | Negative test |
 
 Verify: Plan two meals, move one to another week, remove the other, undo the removal, fully quit and reopen the mobile app, and see the same result.
 
@@ -64,5 +64,5 @@ Verify: Plan two meals, move one to another week, remove the other, undo the rem
 ## Notes
 
 - Decision: 2026-12-29 — move to any week; Undo is 5 seconds (made by the assistant for the PO, to confirm).
-- Decision: 2026-12-29 — REQ-19 and REQ-20 come from Mary's gap list and are in the epic (made by the assistant for the PO, to confirm).
+- Decision: 2026-12-29 — REQ-20 and REQ-21 come from Mary's gap list and are in the epic (made by the assistant for the PO, to confirm).
 - Design: build the move and remove screens, states and messages as in `EXPERIENCE.md` and `DESIGN.md`.

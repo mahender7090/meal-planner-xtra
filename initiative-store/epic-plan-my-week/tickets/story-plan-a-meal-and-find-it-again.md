@@ -4,7 +4,7 @@ id: 1
 type: story
 title: "Plan a meal and find it again"
 parent: epic-plan-my-week
-covers: [REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06, REQ-07, REQ-08, REQ-09, REQ-10, REQ-11, REQ-12, REQ-13, REQ-14]
+covers: [REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06, REQ-07, REQ-08, REQ-09, REQ-10, REQ-11, REQ-12, REQ-13, REQ-14, REQ-19]
 okrs: [OKR-1, OKR-2]
 invariants: [INV-1, INV-2, INV-3, INV-4, INV-5, INV-6]
 context:
@@ -48,12 +48,15 @@ The worked examples in the decisions companion are the test data. Moving and rem
 - **REQ-12 (OKR-2) — Return later:** WHEN the customer reopens a week after fully quitting and restarting the mobile app, the planner shall show every saved meal on its saved date.
 - **REQ-13 — Failed save:** IF saving fails, THEN the planner shall not show the meal as saved.
 - **REQ-14 — Recipe details:** WHEN the customer opens a planned meal, the planner shall show the recipe's name, category, yield, ingredients and preparation steps from the catalogue.
+- **REQ-19 — Recipe photos:** WHEN the planner shows a recipe on a card, in a list or in its details, the planner shall show that recipe's photo, and IF no photo is available or it fails to load, THEN the planner shall show the photo-fallback tile with the recipe's category and name instead. Photo files are kept outside the catalogue (INV-2).
 
 ## Invariants & Boundaries
 
 - Binding invariants: `INV-1` (details read, not copied), `INV-2` (catalogue untouched), `INV-3` (failed save is not shown as saved), `INV-4` (week and day rules), `INV-5` (language), `INV-6` (no source fetching).
 - Must not change: catalogue files, and the `pending/` record, which stays out of the recipe list.
-- Out: move and remove (next story). Recipe photos are in (PO decision 2026-12-29); the catalogue has no image field, so the photo files come from outside it and the photo-fallback tile is the minimum. Photo source and rights are open.
+- In: a photo for each recipe (PO decision 2026-12-29: in scope for this story). The catalogue has no image field, so the photo files come from outside it.
+- Open question: where the photo files come from and whether Xtra may use them (OQ-6, owner Sofia and architecture). Until answered, the photo-fallback tile is shown.
+- Out: move and remove (next story).
 
 ## Verification
 
@@ -73,8 +76,8 @@ The worked examples in the decisions companion are the test data. Moving and rem
 | REQ-11 | Press Save twice quickly | Exactly one planned meal | Live app check |
 | REQ-12 | Fully quit and reopen the mobile app | Same meals on same days | Live app check |
 | REQ-13, INV-3 | Save with a storage double that fails | Not shown as saved; message; earlier meals still there | Automated test with an injected failing store |
-| Photo fallback | Open a recipe with no photo available | Photo-fallback tile as in `EXPERIENCE.md`; no error | Live app check |
 | REQ-14, INV-1 | Open Pompoenrisotto on Tue 5 Jan | Name, category, yield, ingredients, steps match the catalogue file | Live app check |
+| REQ-19, INV-2 | Open the recipe list and Pompoenrisotto's details; then make one recipe's photo unavailable | Each recipe shows its photo; the recipe with no photo shows the fallback tile with its category and name; layout does not shift; catalogue files unchanged | Live app check |
 
 Verify: With the demo week 2027-W01 reached by stepping weeks, plan Pompoenrisotto on Tue 5 Jan, fully quit and reopen the mobile app, return to 2027-W01, and open the meal to read its recipe details.
 
@@ -84,14 +87,14 @@ Verify: With the demo week 2027-W01 reached by stepping weeks, plan Pompoenrisot
 - companion — initiative-store/epic-plan-my-week/business-rule-decisions.md, section Worked examples
 - data — initiative-store/exercise/data/README.md
 - architecture — initiative-store/arch-spine-meal-planner/arch-spine-meal-planner.md (AD-1 to AD-7, Capability map)
-- design — initiative-store/epic-plan-my-week/ux-epic-meal-planner/EXPERIENCE.md (Week, Add a meal, Recipe details; states and exact messages for REQ-01 to REQ-14)
+- design — initiative-store/epic-plan-my-week/ux-epic-meal-planner/EXPERIENCE.md (Week, Add a meal, Recipe details; states and exact messages for REQ-01 to REQ-14 and REQ-19)
 - design — initiative-store/epic-plan-my-week/ux-epic-meal-planner/DESIGN.md (tokens, components, motion)
 - design — initiative-store/epic-plan-my-week/ux-epic-meal-planner/mockups/meal-planner-xtra.html (clickable prototype)
 
 ## Notes
 
 - Design: the product is a native iOS and Android app (React Native); build the screens, states and messages as described in `EXPERIENCE.md` and `DESIGN.md` (context above). `EXPERIENCE.md` wins over the prototype if they differ.
-- Decision (UX, 2026-12-29): each recipe shows a photo, but the catalogue has no image field. Photos are decided (2026-12-29). Show the photo-fallback tile described in `EXPERIENCE.md` where no photo is available. Do not change catalogue files.
+- Decision (UX proposed, PO accepted 2026-12-29): each recipe shows a photo, and photos are in scope for this story. The catalogue has no image field, so do not change catalogue files; keep photo files outside it. Show the photo-fallback tile described in `EXPERIENCE.md` where no photo is available. The photo source and usage rights are still open (OQ-6).
 - Decision: 2026-12-29 — after a successful Save the app returns to the week and shows the new meal. The brief's journey ends "show updated week" (made by the assistant for the PO, to confirm).
 - Decision: 2026-12-29 — build target is the iOS simulator first (architecture AD-1). Android is a stretch.
 - Risk medium: it builds the whole first journey and its storage. Extra check beyond the criteria: run the restart check by fully quitting the app, not just sending it to the background.
