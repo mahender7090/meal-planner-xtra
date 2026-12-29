@@ -1,6 +1,6 @@
 # DESIGN: visual system of the meal planner (v4)
 
-Source of truth for the look of the user app. Applies to [prototype-v4.html](prototype-v4.html). Behaviour, states and wording are in [EXPERIENCE.md](EXPERIENCE.md); the reasoning behind the choices is in [UX-SOLUTIONS.md](UX-SOLUTIONS.md). Research behind the mobile and desktop rules: [UI-GUIDELINES-MOBILE-DESKTOP.md](UI-GUIDELINES-MOBILE-DESKTOP.md).
+Source of truth for the look of the user app. Applies to [prototype-v4.html](prototype-v4.html). Behaviour, states and wording are in [UX-SOLUTIONS.md](UX-SOLUTIONS.md), which also gives the reasoning behind the choices.
 
 **Status of the values.** The look follows the Xtra app reference (`meal-slots-prototype-v2.html`). The colours were estimated from that screenshot; no official Xtra token set was supplied. The primary teal was darkened for contrast (see Colour). No Xtra logo is used. Treat every value below as a token to swap when brand tokens arrive.
 
@@ -77,7 +77,9 @@ Names match the class names in the prototype so developers can map them.
 | App header | `header.top`, `.statusbar`, `.hdr` | Status bar (phone only, decorative), then back, title (h1), History, Plan options (round 44 px icon buttons), then the week bar. Back, History and Plan options are placeholders in the prototype. |
 | Week bar | `.weekbar` | Previous and next arrows (44 px), centred label: bold date range, "Week 1" below. Arrow labels name the week they open. |
 | Day strip | `.days`, `.day` | Weekday, day number, up to three state dots. Selected = tint background with teal border (`aria-pressed`). Today = number in primary, underlined, `aria-current="date"`. Label example: "Thursday 7 January, today, 2 meals planned". |
-| Section bar | `.bar` | Grey bar: full date (h2) with "· Today" and the meal count. |
+| Section bar | `.bar` | Grey bar: full date (h2) with "· Today" and the recipe count. |
+| Meal-time bar | `.bar.slotbar`, `.addrow` | Lighter bar per meal time (h3: Breakfast, Lunch, Dinner) with its recipe count, then its rows, then a 44 px "Add to lunch" / "Add another to dinner" row. Empty meal times show the quiet (grey) add row. Recipes inside a meal time are sorted by course. |
+| Course tag | `.cat-tag` | Small grey tag with the Dutch course name (Hapje, Voorgerecht, Hoofdgerecht, Dessert) on every recipe row and option. Describes the recipe, not the time of day. |
 | Meal row | `.entry`, `.tile`, `.chip` | 56 px tile (dish icon, no photo), Dutch recipe name, state chip, chevron. Whole row is one button that opens details. |
 | State chip | `.chip.chosen / .proposed / .suggested` | Icon + word: "✓ Chosen", "◔ Proposed", "✎ Suggested" (dashed border). One line, never wraps. |
 | Label legend | `details.key` | "What do these labels mean?" explains the three chips. Suggested is split over two lines: "Someone else suggested it." / "It waits for your approval." |
@@ -86,11 +88,11 @@ Names match the class names in the prototype so developers can map them.
 | Link button | `.link` | Primary text, 44 px high ("Change"). |
 | Close button | `.close` | Outlined pill, 44 px. |
 | Bottom sheet | `.sheet`, `.scrim`, `.grab`, `.sheet-scroll` | Slides up over a scrim, rounded top, grab handle, title, scrolling content, `role="dialog"` and `aria-modal`. The page behind is `inert`. Escape, Close, Cancel and the scrim close it. |
-| Category buttons | `.cat` | Wrapping row: All recipes, Hapje, Voorgerecht, Hoofdgerecht, Dessert. Selected = tint + teal border. |
+| Course filter | `.cat` | Label "Filter recipes by course", then a wrapping row of outlined chips: All recipes, Hapje, Voorgerecht, Hoofdgerecht, Dessert. Selected = tint + teal border. Only filters the list; never sets the meal time. |
 | Recipe option | `.opt` | Small tile, Dutch name, category tag, portions, round tick when selected. |
 | Picked recipe | `.picked` | Tint card with the chosen recipe and a "Change" link; replaces the list once a recipe is picked on phone. |
 | Day pills (form) | `.dpill`, `.dpills` | Weekday + number; selected = primary background, white text. |
-| Segmented control | `.seg` | "Chosen" / "Proposed" with a hint line that explains the selected one. Selected = ink background. |
+| Segmented control | `.seg` | Used twice, always with a label and a hint: **Meal time** (Breakfast / Lunch / Dinner, chosen after the day) and **Add as** (Chosen / Proposed). Selected = ink background. Wraps on narrow widths. Never used for the course filter. |
 | Banner | `.banner.error / .warn` | Icon, bold title, one sentence, optional "Try again" button. Error uses `role="alert"`, warning `role="status"`; a hidden "Error." / "Notice." prefix is read by screen readers. |
 | Empty state | `.empty` | Illustration, title, one sentence, one button. Variants: empty week, empty day, no recipes. |
 | Skeleton | `.skel` | Grey shimmer blocks while loading; no shimmer if reduced motion is on. |
@@ -115,7 +117,7 @@ Names match the class names in the prototype so developers can map them.
 - Not yet tested: real iPhone and Android devices, a screen reader, landscape, the on-screen keyboard.
 
 ## 10. Not decided yet
-- Meal slots (Breakfast, Lunch, Dinner): open conflict, see [UX-SOLUTIONS.md](UX-SOLUTIONS.md) and handoff Q22. The design is per day.
+- Meal times are in the design (Breakfast, Lunch, Dinner; INV-28). Open: whether snack times are needed, and the PRD wording (handoff Q22). Course (filter) and meal time (when eaten) are kept apart, see [UX-SOLUTIONS.md](UX-SOLUTIONS.md).
 - Real brand tokens and the Neue Haas Grotesk font files.
 - Final illustration artwork (the empty-state drawing is a sketch).
 - Approve / reject UI for suggested meals, and the "Chosen | Proposed" control (PO and PM to decide).
