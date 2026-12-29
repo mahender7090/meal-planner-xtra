@@ -1,0 +1,36 @@
+{
+  "schema_version": "0.1.0",
+  "evaluated_at": "2026-12-29T00:00:00.000Z",
+  "repo": "artx-poc",
+  "target": {
+    "type": "epic",
+    "id": "meal-planner--e1",
+    "label": "Epic 1: Weekly Planner"
+  },
+  "collection_status": "COLLECTED",
+  "gate_basis": "priority_thresholds",
+  "gate_status": "PASS",
+  "gate_policy": {
+    "p0_required": 100,
+    "p1_target": 90,
+    "p1_minimum": 80,
+    "overall_minimum": 80,
+    "sources": {
+      "p0_required": "skill defaults",
+      "p1_target": "skill defaults",
+      "p1_minimum": "skill defaults",
+      "overall_minimum": "skill defaults"
+    }
+  },
+  "rationale": "P0 coverage is 100%, P1 coverage is 100% (target: 90%), and overall coverage is 92% (minimum: 80%). The one gap is E01-REQ-05 (PARTIAL, P2).",
+  "p0_status": "MET",
+  "p1_status": "MET",
+  "overall_status": "MET",
+  "critical_open": 0,
+  "links": {
+    "trace_report_path": "_bmad-output/test-artifacts/trace/traceability-matrix-epic-meal-planner--e1.md",
+    "trace_report_url": "",
+    "artifact_url": "",
+    "journey_evidence_url": ""
+  }
+}

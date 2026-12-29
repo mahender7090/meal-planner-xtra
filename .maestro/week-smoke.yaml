@@ -1,0 +1,15 @@
+# Smoke flow: the app starts, reaches the BFF and backend, and shows the week.
+# Needs the backend (:3001) and the BFF (:3000) running. Epic 1, E01-REQ-01.
+appId: ${MAESTRO_APP_ID}
+tags:
+  - P0
+  - smoke
+---
+- runFlow: subflows/launch-clean.yaml
+- assertVisible:
+    id: "week-eyebrow"
+- assertVisible:
+    id: "week-title"
+- assertVisible: "Add meal"
+- assertVisible: "Next week"
+- assertVisible: "Previous week"

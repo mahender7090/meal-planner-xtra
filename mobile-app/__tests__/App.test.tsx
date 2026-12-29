@@ -1,7 +1,7 @@
 import React from 'react';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { AppRoot } from '../src/AppRoot';
-import { fakeBff, RISOTTO } from '../test-utils/fakeBff';
+import { CAKE, fakeBff, KROKET, RISOTTO } from '../test-utils/fakeBff';
 
 async function openWeek(bff = fakeBff()) {
   await render(<AppRoot api={bff.api} />);
@@ -201,4 +201,27 @@ test('REQ-12: after a full restart the meal is on the same day (fresh app instan
   expect(screen.getByTestId('week-eyebrow')).toHaveTextContent('2026 · Week 53');
   expect(screen.getByLabelText(/^Monday 28 Dec, Pompoenrisotto met pecorino, Hoofdgerecht, 4 personen/)).toBeTruthy();
   expect(screen.getAllByText('Nothing planned · tap to add')).toHaveLength(6);
+});
+
+test('REQ-05: three different recipes on one day all save and show under that day', async () => {
+  const bff = await openWeek();
+  const course = async (name: string) => {
+    await press('Add meal');
+    await pressText(name);
+    await press('Sunday 3 Jan');
+    await pressText('Add to Sunday');
+  };
+  await course(KROKET.name);
+  await waitFor(() => expect(screen.getAllByLabelText(/^Sunday 3 Jan, /)).toHaveLength(1));
+  await course(RISOTTO.name);
+  await waitFor(() => expect(screen.getAllByLabelText(/^Sunday 3 Jan, /)).toHaveLength(2));
+  await course(CAKE.name);
+  await waitFor(() => expect(screen.getAllByLabelText(/^Sunday 3 Jan, /)).toHaveLength(3));
+  // one card per recipe, whatever its course type
+  for (const r of [KROKET, RISOTTO, CAKE]) {
+    expect(screen.getAllByLabelText(new RegExp(`^Sunday 3 Jan, ${r.name}, ${r.category}`))).toHaveLength(1);
+  }
+  const keys = bff.requests.filter(r => r.op === 'addPlannedMeal').map(r => r.variables.input.idempotencyKey);
+  expect(new Set(keys).size).toBe(3); // three separate actions
+  expect(bff.meals.map(m => m.date)).toEqual(['2027-01-03', '2027-01-03', '2027-01-03']);
 });

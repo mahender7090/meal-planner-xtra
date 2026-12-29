@@ -1,0 +1,10 @@
+# Reusable: start from a clean app state and wait for the week screen.
+# The backend keeps its data; clearState resets the app only.
+appId: ${MAESTRO_APP_ID}
+---
+- clearState
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "week-title"
+    timeout: 30000

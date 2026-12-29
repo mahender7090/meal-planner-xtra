@@ -97,3 +97,22 @@ test("recipe detail for an @id outside the catalogue is a 404 with the error env
   assert.equal(res.status, 404);
   assert.equal(res.body.error.code, "RECIPE_NOT_FOUND");
 });
+
+test("a three-course dinner plus a starter: four different recipes on one day all save and show (REQ-05)", async () => {
+  const app = build();
+  const lib = (n: number) => `urn:xtra:mealplanner:fixture:libelle-lekker-${n}`;
+  const courses = [
+    lib(90338), // Camembertkroketjes, Hapje
+    lib(78623), // Gevulde nestjes van geitenkaas en zalm, Voorgerecht
+    RISOTTO, //    Pompoenrisotto met pecorino, Hoofdgerecht
+    lib(14473), // Marmercake met chocoladeglazuur, Dessert
+  ];
+  for (const recipeId of courses) {
+    const res = await request(app).post("/v1/planned-meals").send(body({ date: "2027-01-03", recipeId }));
+    assert.equal(res.status, 201);
+  }
+  const week = await request(app).get("/v1/weeks/2026-W53");
+  const sunday = week.body.plannedMeals.filter((m: { date: string }) => m.date === "2027-01-03");
+  assert.deepEqual(sunday.map((m: { recipeId: string }) => m.recipeId), courses);
+  assert.equal(new Set(sunday.map((m: { id: string }) => m.id)).size, 4);
+});

@@ -3,6 +3,8 @@ import { createApi } from '../src/api';
 
 export const RISOTTO = { id: 'urn:risotto', name: 'Pompoenrisotto met pecorino', category: 'Hoofdgerecht', yield: '4 personen' };
 export const KROKET = { id: 'urn:kroket', name: 'Camembertkroketjes', category: 'Hapje', yield: '4 personen' };
+export const CAKE = { id: 'urn:cake', name: 'Marmercake met chocoladeglazuur', category: 'Dessert', yield: '8 stukken' };
+const RECIPES = [KROKET, RISOTTO, CAKE];
 const DATES = ['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03'];
 
 const week = (id: string, isoYear: number, weekNumber: number, previousWeek: string, nextWeek: string, dates: string[], meals: any[]) => ({
@@ -21,13 +23,13 @@ export function fakeBff() {
     week: v => v.id === '2027-W01'
       ? { week: week('2027-W01', 2027, 1, '2026-W53', '2027-W02', ['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07', '2027-01-08', '2027-01-09', '2027-01-10'], []) }
       : { week: week('2026-W53', 2026, 53, '2026-W52', '2027-W01', DATES, meals) },
-    recipes: () => ({ recipes: [KROKET, RISOTTO] }),
+    recipes: () => ({ recipes: RECIPES }),
     recipe: v => ({ recipe: v.id === RISOTTO.id ? { ...RISOTTO, ingredients: ['1 pompoen'], steps: ['Kook.'] } : null }),
     addPlannedMeal: v => {
       const i = v.input;
       const prior = meals.find(m => m.key === i.idempotencyKey);
       if (prior) return { addPlannedMeal: prior };
-      const meal = { id: `m${++n}`, date: i.date, recipeId: i.recipeId, recipe: [KROKET, RISOTTO].find(r => r.id === i.recipeId), key: i.idempotencyKey };
+      const meal = { id: `m${++n}`, date: i.date, recipeId: i.recipeId, recipe: RECIPES.find(r => r.id === i.recipeId), key: i.idempotencyKey };
       meals.push(meal);
       return { addPlannedMeal: meal };
     },

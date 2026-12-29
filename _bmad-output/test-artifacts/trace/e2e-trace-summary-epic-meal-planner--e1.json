@@ -1,0 +1,383 @@
+{
+  "schema_version": "0.3.0",
+  "snapshot_at": "2026-12-29T00:00:00.000Z",
+  "repo": "artx-poc",
+  "collection_mode": "contract_static",
+  "collection_status": "COLLECTED",
+  "inventory_basis": "acceptance_criteria",
+  "gate_basis": "priority_thresholds",
+  "source_sha": "07c564f6aca07b5e073cf50987f86134be733470",
+  "target": {
+    "type": "epic",
+    "id": "meal-planner--e1",
+    "label": "Epic 1: Weekly Planner"
+  },
+  "decision_mode": "deterministic",
+  "evaluator": "unknown",
+  "confidence": "high",
+  "oracle": {
+    "resolution_mode": "formal_requirements",
+    "confidence": "high",
+    "sources": [
+      "initiative-store/initiative-meal-planner/tickets/epic-weekly-planner/epic-weekly-planner.md"
+    ],
+    "external_pointer_status": "not_used",
+    "synthetic": false,
+    "granularity": "criteria"
+  },
+  "coverage": {
+    "inventory": {
+      "covered": 12,
+      "total": 13,
+      "pct": 92
+    },
+    "priority_breakdown": {
+      "P0": {
+        "total": 2,
+        "covered": 2,
+        "pct": 100
+      },
+      "P1": {
+        "total": 7,
+        "covered": 7,
+        "pct": 100
+      },
+      "P2": {
+        "total": 4,
+        "covered": 3,
+        "pct": 75
+      },
+      "P3": {
+        "total": 0,
+        "covered": 0,
+        "pct": 100
+      }
+    },
+    "by_level": {
+      "e2e": {
+        "tests": 0,
+        "criteria_covered": 0
+      },
+      "api": {
+        "tests": 17,
+        "criteria_covered": 13
+      },
+      "component": {
+        "tests": 16,
+        "criteria_covered": 11
+      },
+      "unit": {
+        "tests": 19,
+        "criteria_covered": 10
+      },
+      "live": {
+        "tests": 0,
+        "criteria_covered": 0
+      },
+      "other": {
+        "tests": 0,
+        "criteria_covered": 0
+      }
+    }
+  },
+  "tests": {
+    "files": 7,
+    "cases": 52,
+    "skipped_cases": 0,
+    "fixme_cases": 0,
+    "pending_cases": 0
+  },
+  "risk_summary": {
+    "critical_open": 0,
+    "high_open": 0,
+    "medium_open": 0,
+    "low_open": 0
+  },
+  "heuristics": {
+    "endpoint_gaps": 0,
+    "auth_negative_path_status": "present",
+    "error_path_status": "present",
+    "ui_journey_status": "not_applicable",
+    "ui_state_status": "not_applicable"
+  },
+  "live_evidence": {
+    "present": false,
+    "results_file": "",
+    "freshness": "not_present",
+    "recorded_source_sha": "",
+    "current_source_sha": "07c564f6aca07b5e073cf50987f86134be733470",
+    "producer": "",
+    "counted": 0,
+    "stale": 0,
+    "unverifiable": 0,
+    "failed": 0,
+    "contradicted": 0,
+    "blocked": 0,
+    "skipped": 0,
+    "unmatched": 0,
+    "invalid": 0,
+    "requirements_live_only": 0
+  },
+  "blockers": [],
+  "rejected_evidence": [],
+  "recommendations": [
+    "E01-REQ-05 (P2, PARTIAL): add a unit test for three different recipes on one date and a component test showing them under that day.",
+    "Add one device-level journey test covering E01-REQ-11 and E01-REQ-12 end to end (no E2E test exists).",
+    "Add one seam test running the real BFF against the real backend with a temporary SQLite file.",
+    "Run backend, bff and mobile-app suites on Node 24.22.0 and record the results; this trace did not execute them.",
+    "Ask the PO to confirm the inferred P0/P1/P2 priorities."
+  ],
+  "links": {
+    "trace_report_path": "_bmad-output/test-artifacts/trace/traceability-matrix-epic-meal-planner--e1.md",
+    "trace_report_url": "",
+    "artifact_url": "",
+    "journey_evidence_url": "",
+    "test_cases_path": "_bmad-output/test-artifacts/testcases_mobile/README.md"
+  },
+  "gate_status": "PASS",
+  "gate_policy": {
+    "p0_required": 100,
+    "p1_target": 90,
+    "p1_minimum": 80,
+    "overall_minimum": 80,
+    "sources": {
+      "p0_required": "skill defaults",
+      "p1_target": "skill defaults",
+      "p1_minimum": "skill defaults",
+      "overall_minimum": "skill defaults"
+    }
+  },
+  "gate_criteria": {
+    "p0_coverage_required": "100%",
+    "p0_coverage_actual": "100%",
+    "p0_status": "MET",
+    "p1_coverage_target": "90%",
+    "p1_coverage_minimum": "80%",
+    "p1_coverage_actual": "100%",
+    "p1_status": "MET",
+    "overall_coverage_minimum": "80%",
+    "overall_coverage_actual": "92%",
+    "overall_status": "MET"
+  },
+  "coverage_detail": [
+    {
+      "id": "E01-REQ-01",
+      "priority": "P1",
+      "priority_basis": "inferred",
+      "coverage": "FULL",
+      "tests": [
+        "mobile-app/__tests__/App.test.tsx:15",
+        "mobile-app/__tests__/App.test.tsx:33",
+        "bff/src/app.test.ts:69",
+        "backend/src/api/routes.test.ts:31"
+      ],
+      "linked_manual_test_cases": [
+        "TC-MOB-001",
+        "TC-MOB-003",
+        "TC-MOB-013",
+        "TC-MOB-019",
+        "TC-MOB-021",
+        "TC-MOB-023"
+      ]
+    },
+    {
+      "id": "E01-REQ-02",
+      "priority": "P1",
+      "priority_basis": "inferred",
+      "coverage": "FULL",
+      "tests": [
+        "mobile-app/__tests__/App.test.tsx:23",
+        "backend/src/domain/week.test.ts:5",
+        "backend/src/domain/week.test.ts:11",
+        "backend/src/domain/week.test.ts:20",
+        "backend/src/api/routes.test.ts:31"
+      ],
+      "linked_manual_test_cases": [
+        "TC-MOB-002",
+        "TC-MOB-004"
+      ]
+    },
+    {
+      "id": "E01-REQ-03",
+      "priority": "P2",
+      "priority_basis": "inferred",
+      "coverage": "FULL",
+      "tests": [
+        "backend/src/api/routes.test.ts:18",
+        "bff/src/app.test.ts:89",
+        "mobile-app/__tests__/App.test.tsx:120"
+      ],
+      "linked_manual_test_cases": [
+        "TC-MOB-008",
+        "TC-MOB-029"
+      ]
+    },
+    {
+      "id": "E01-REQ-04",
+      "priority": "P1",
+      "priority_basis": "inferred",
+      "coverage": "FULL",
+      "tests": [
+        "mobile-app/__tests__/App.test.tsx:33",
+        "backend/src/domain/plan.test.ts:25",
+        "backend/src/api/routes.test.ts:38",
+        "bff/src/app.test.ts:99"
+      ],
+      "linked_manual_test_cases": [
+        "TC-MOB-005",
+        "TC-MOB-020",
+        "TC-MOB-022",
+        "TC-MOB-024",
+        "TC-MOB-026",
+        "TC-MOB-029"
+      ]
+    },
+    {
+      "id": "E01-REQ-05",
+      "priority": "P2",
+      "priority_basis": "inferred",
+      "coverage": "PARTIAL",
+      "tests": [
+        "backend/src/domain/plan.test.ts:31",
+        "backend/src/api/routes.test.ts:38"
+      ],
+      "linked_manual_test_cases": [
+        "TC-MOB-007"
+      ]
+    },
+    {
+      "id": "E01-REQ-06",
+      "priority": "P2",
+      "priority_basis": "inferred",
+      "coverage": "FULL",
+      "tests": [
+        "backend/src/domain/plan.test.ts:31",
+        "backend/src/api/routes.test.ts:38",
+        "bff/src/app.test.ts:69",
+        "mobile-app/__tests__/App.test.tsx:54"
+      ],
+      "linked_manual_test_cases": [
+        "TC-MOB-006"
+      ]
+    },
+    {
+      "id": "E01-REQ-07",
+      "priority": "P1",
+      "priority_basis": "inferred",
+      "coverage": "FULL",
+      "tests": [
+        "backend/src/domain/plan.test.ts:39",
+        "backend/src/domain/plan.test.ts:48",
+        "backend/src/domain/plan.test.ts:74",
+        "backend/src/api/routes.test.ts:38",
+        "bff/src/app.test.ts:99",
+        "mobile-app/__tests__/App.test.tsx:68"
+      ],
+      "linked_manual_test_cases": [
+        "TC-MOB-010",
+        "TC-MOB-012"
+      ]
+    },
+    {
+      "id": "E01-REQ-08",
+      "priority": "P2",
+      "priority_basis": "inferred",
+      "coverage": "FULL",
+      "tests": [
+        "mobile-app/__tests__/App.test.tsx:54",
+        "backend/src/domain/plan.test.ts:31",
+        "backend/src/api/routes.test.ts:38"
+      ],
+      "linked_manual_test_cases": [
+        "TC-MOB-006"
+      ]
+    },
+    {
+      "id": "E01-REQ-09",
+      "priority": "P1",
+      "priority_basis": "inferred",
+      "coverage": "FULL",
+      "tests": [
+        "backend/src/domain/plan.test.ts:54",
+        "backend/src/domain/plan.test.ts:61",
+        "backend/src/api/routes.test.ts:38",
+        "bff/src/app.test.ts:107"
+      ],
+      "linked_manual_test_cases": [
+        "TC-MOB-009"
+      ]
+    },
+    {
+      "id": "E01-REQ-10",
+      "priority": "P1",
+      "priority_basis": "inferred",
+      "coverage": "FULL",
+      "tests": [
+        "backend/src/domain/plan.test.ts:68",
+        "backend/src/api/routes.test.ts:38",
+        "mobile-app/__tests__/App.test.tsx:99"
+      ],
+      "linked_manual_test_cases": []
+    },
+    {
+      "id": "E01-REQ-11",
+      "priority": "P0",
+      "priority_basis": "inferred",
+      "coverage": "FULL",
+      "tests": [
+        "mobile-app/__tests__/App.test.tsx:68",
+        "mobile-app/__tests__/App.test.tsx:85",
+        "mobile-app/__tests__/App.test.tsx:99",
+        "mobile-app/__tests__/api.test.ts:13",
+        "mobile-app/__tests__/api.test.ts:19",
+        "bff/src/app.test.ts:116",
+        "backend/src/domain/plan.test.ts:54"
+      ],
+      "linked_manual_test_cases": [
+        "TC-MOB-004",
+        "TC-MOB-011",
+        "TC-MOB-012",
+        "TC-MOB-013",
+        "TC-MOB-014",
+        "TC-MOB-025"
+      ]
+    },
+    {
+      "id": "E01-REQ-12",
+      "priority": "P0",
+      "priority_basis": "inferred",
+      "coverage": "FULL",
+      "tests": [
+        "backend/src/api/routes.test.ts:66",
+        "mobile-app/__tests__/App.test.tsx:195",
+        "backend/src/api/routes.test.ts:76",
+        "mobile-app/__tests__/dates.test.ts:3"
+      ],
+      "linked_manual_test_cases": [
+        "TC-MOB-015",
+        "TC-MOB-016",
+        "TC-MOB-020",
+        "TC-MOB-027"
+      ]
+    },
+    {
+      "id": "E01-REQ-13",
+      "priority": "P1",
+      "priority_basis": "inferred",
+      "coverage": "FULL",
+      "tests": [
+        "mobile-app/__tests__/App.test.tsx:171",
+        "mobile-app/__tests__/App.test.tsx:184",
+        "backend/src/api/routes.test.ts:24",
+        "backend/src/api/routes.test.ts:85",
+        "backend/src/api/routes.test.ts:95",
+        "bff/src/app.test.ts:89"
+      ],
+      "linked_manual_test_cases": [
+        "TC-MOB-017",
+        "TC-MOB-018",
+        "TC-MOB-028"
+      ]
+    }
+  ]
+}
