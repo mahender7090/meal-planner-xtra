@@ -1,0 +1,24 @@
+{
+  "name": "meal-planner",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "workspaces": [
+    "backend/shared",
+    "backend/planning",
+    "backend/mocks",
+    "bff"
+  ],
+  "scripts": {
+    "start": "node --import tsx backend/start.mts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
