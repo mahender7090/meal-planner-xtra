@@ -1,4 +1,4 @@
-import Fastify, { type FastifyInstance } from "fastify";
+import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from "fastify";
 import {
   datesOfWeek,
   getJson,
@@ -7,13 +7,35 @@ import {
   type CatalogueEntry,
   type PlannedMeal,
 } from "@meal-planner/shared";
-import { InvalidMealError, readNewMeal } from "./meal-input.ts";
+import { InvalidMealError, readMealMove, readNewMeal } from "./meal-input.ts";
 import { DuplicateMealError, MealIdConflictError, type PlanStore } from "./store.ts";
 
 /** The address of the recipe catalogue and the longest time to wait for it. */
 export interface PlanningSettings {
   recipesUrl: string;
   timeoutMs: number;
+}
+
+/** The address of one planned meal. */
+interface MealRoute {
+  Params: { plannerId: string; week: string; mealId: string };
+}
+
+/**
+ * Tells the user that the database could not store a change.
+ *
+ * @param error The problem. A problem that the user can solve goes on to the error handler of the server.
+ * @param request The request of the BFF, used to log the problem.
+ * @param reply The answer to the BFF.
+ * @param subject The thing that is not saved, for example "meal".
+ * @returns The answer with status 500.
+ */
+function answerFailedSave(error: unknown, request: FastifyRequest, reply: FastifyReply, subject: string): FastifyReply {
+  if (error instanceof MealIdConflictError || error instanceof DuplicateMealError) {
+    throw error;
+  }
+  request.log.error(error);
+  return reply.code(500).send({ message: `The ${subject} is not saved because of a technical problem. Try again.` });
 }
 
 /**
@@ -60,7 +82,7 @@ export function buildPlanning(store: PlanStore, settings: PlanningSettings, logg
     },
   );
 
-  app.put<{ Params: { plannerId: string; week: string; mealId: string } }>(
+  app.put<MealRoute>(
     "/planners/:plannerId/weeks/:week/meals/:mealId",
     async (request, reply) => {
       const { plannerId, week, mealId } = request.params;
@@ -90,14 +112,32 @@ export function buildPlanning(store: PlanStore, settings: PlanningSettings, logg
       try {
         return store.saveMeal(meal);
       } catch (error) {
-        if (error instanceof MealIdConflictError || error instanceof DuplicateMealError) {
-          throw error;
-        }
-        request.log.error(error);
-        return reply.code(500).send({ message: "The meal is not saved because of a technical problem. Try again." });
+        return answerFailedSave(error, request, reply, "meal");
       }
     },
   );
+
+  app.patch<MealRoute>("/planners/:plannerId/weeks/:week/meals/:mealId", async (request, reply) => {
+    const { plannerId, week, mealId } = request.params;
+    const move = readMealMove(week, request.body);
+    try {
+      const moved = store.moveMeal(plannerId, week, mealId, move);
+      return moved ?? reply.code(404).send({ message: `This meal is not in the plan of week ${week}.` });
+    } catch (error) {
+      return answerFailedSave(error, request, reply, "change");
+    }
+  });
+
+  app.delete<MealRoute>("/planners/:plannerId/weeks/:week/meals/:mealId", async (request, reply) => {
+    const { plannerId, week, mealId } = request.params;
+    datesOfWeek(week);
+    try {
+      store.removeMeal(plannerId, week, mealId);
+      return { id: mealId };
+    } catch (error) {
+      return answerFailedSave(error, request, reply, "change");
+    }
+  });
 
   return app;
 }

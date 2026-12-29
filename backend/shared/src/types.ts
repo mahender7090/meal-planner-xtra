@@ -21,6 +21,12 @@ export interface PlannedMeal {
   state: MealState;
 }
 
+/** The new place of a planned meal. A part that is missing stays as it is. */
+export interface MealMove {
+  date?: string;
+  slot?: MealSlot;
+}
+
 /** A planned meal as the user app shows it, with the recipe name from the catalogue. */
 export interface WeekViewMeal {
   id: string;

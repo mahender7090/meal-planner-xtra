@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import Fastify, { type FastifyInstance, type FastifyRequest } from "fastify";
+import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from "fastify";
 import {
   callService,
   datesOfWeek,
@@ -66,6 +66,47 @@ async function plannerAddress(settings: BffSettings, options: CallOptions): Prom
   return `${settings.planningUrl}/planners/${encodeURIComponent(planner.id)}`;
 }
 
+/** The address of one planned meal in the open week. */
+interface MealRoute {
+  Params: { week: string; mealId: string };
+}
+
+/**
+ * Asks the planning service to add, move or remove one planned meal.
+ *
+ * @param settings The addresses of the services.
+ * @param request The request of the user app.
+ * @param reply The answer to the user app.
+ * @param method PUT to add a meal, PATCH to move it, or DELETE to remove it.
+ * @param content The checked fields of the request, or undefined when the request needs no content.
+ * @returns The answer of the planning service, or status 503 when that service gives no answer.
+ * @throws ServiceUnavailableError when the identity service gives no usable answer.
+ */
+async function changePlan(
+  settings: BffSettings,
+  request: FastifyRequest<MealRoute>,
+  reply: FastifyReply,
+  method: "PUT" | "PATCH" | "DELETE",
+  content?: Record<string, unknown>,
+): Promise<FastifyReply> {
+  const { week, mealId } = request.params;
+  const options = { correlationId: request.id, timeoutMs: settings.timeoutMs };
+  const planner = await plannerAddress(settings, options);
+  let answer: ServiceAnswer;
+  try {
+    const url = `${planner}/weeks/${encodeURIComponent(week)}/meals/${encodeURIComponent(mealId)}`;
+    answer = await callService(method, url, options, content);
+  } catch (error) {
+    request.log.error(error);
+    const subject = method === "PUT" ? "meal" : "change";
+    return reply.code(503).send({
+      message: `The meal planner did not answer, so it is not certain that the ${subject} is saved. Try again.`,
+    });
+  }
+  // The planning service writes its messages for the user, so the BFF passes them on.
+  return reply.code(answer.status).send(answer.body);
+}
+
 /**
  * Builds the BFF, the only server that the user app calls.
  *
@@ -121,25 +162,20 @@ export function buildBff(settings: BffSettings, logger = false): FastifyInstance
     return toRecipeDetails(answer.body as CatalogueRecipe);
   });
 
-  app.put<{ Params: { week: string; mealId: string } }>("/api/weeks/:week/meals/:mealId", async (request, reply) => {
-    const { week, mealId } = request.params;
-    const options = { correlationId: request.id, timeoutMs: settings.timeoutMs };
-    const planner = await plannerAddress(settings, options);
+  app.put<MealRoute>("/api/weeks/:week/meals/:mealId", async (request, reply) => {
     // Only these three fields go to the planning service, so the client cannot set a planner or a state.
     const { date, slot, recipeId } = (request.body ?? {}) as { date?: unknown; slot?: unknown; recipeId?: unknown };
-    let answer: ServiceAnswer;
-    try {
-      const url = `${planner}/weeks/${encodeURIComponent(week)}/meals/${encodeURIComponent(mealId)}`;
-      answer = await callService("PUT", url, options, { date, slot, recipeId });
-    } catch (error) {
-      request.log.error(error);
-      return reply.code(503).send({
-        message: "The meal planner did not answer, so it is not certain that the meal is saved. Try again.",
-      });
-    }
-    // The planning service writes its messages for the user, so the BFF passes them on.
-    return reply.code(answer.status).send(answer.body);
+    return changePlan(settings, request, reply, "PUT", { date, slot, recipeId });
   });
+
+  app.patch<MealRoute>("/api/weeks/:week/meals/:mealId", async (request, reply) => {
+    const { date, slot } = (request.body ?? {}) as { date?: unknown; slot?: unknown };
+    return changePlan(settings, request, reply, "PATCH", { date, slot });
+  });
+
+  app.delete<MealRoute>("/api/weeks/:week/meals/:mealId", async (request, reply) =>
+    changePlan(settings, request, reply, "DELETE"),
+  );
 
   return app;
 }

@@ -14,6 +14,8 @@ Press Ctrl+C to stop.
 | `GET /api/recipes` | Lists the recipes with their name and category |
 | `GET /api/recipes/{recipeId}` | Shows the yield, the ingredients and the preparation steps of one recipe |
 | `PUT /api/weeks/2027-W01/meals/{id}` | Adds a meal to a slot of a day |
+| `PATCH /api/weeks/2027-W01/meals/{id}` | Moves a meal to another day or slot of the same week |
+| `DELETE /api/weeks/2027-W01/meals/{id}` | Removes a meal |
 
 To add a meal, the user app makes a new id (a UUID in lower case) and sends a date, a slot (`breakfast`, `lunch` or `dinner`) and a recipe. If the user presses Save again, the user app sends the same id, and the plan keeps one meal. This example adds the risotto to dinner on Tuesday 5 January:
 

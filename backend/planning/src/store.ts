@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { datesOfWeek, type MealSlot, type MealState, type PlannedMeal } from "@meal-planner/shared";
+import { datesOfWeek, type MealMove, type MealSlot, type MealState, type PlannedMeal } from "@meal-planner/shared";
 
 /** The information that is necessary to save a new planned meal. */
 export interface NewMeal {
@@ -33,10 +33,11 @@ export class MealIdConflictError extends Error {
 /** Signals that the same recipe is already in the same slot of the same day. */
 export class DuplicateMealError extends Error {
   /**
-   * @param meal The meal that the user wants to add.
+   * @param place The date and the slot that already have this recipe.
+   * @param result The end of the sentence, which tells the user what this means for the plan.
    */
-  constructor(meal: NewMeal) {
-    super(`This recipe is already planned for ${meal.slot} on ${meal.date}, so it is not saved again.`);
+  constructor(place: { date: string; slot: MealSlot }, result: string) {
+    super(`This recipe is already planned for ${place.slot} on ${place.date}, so ${result}.`);
     this.name = "DuplicateMealError";
   }
 }
@@ -171,11 +172,76 @@ export class PlanStore {
     if (!datesOfWeek(meal.week).includes(meal.date)) {
       throw new RangeError(`The date ${meal.date} is not in week ${meal.week}.`);
     }
+    return this.#inTransaction(() => this.findSavedMeal(meal) ?? this.#insertMeal(meal));
+  }
+
+  /**
+   * Moves one planned meal to another day or slot of the same week. The meal
+   * keeps its id, its recipe and its state, and the other meals stay as they are.
+   *
+   * @param plannerId The id of the planner.
+   * @param week The ISO year-week of the plan.
+   * @param mealId The id of the meal.
+   * @param move The new date, the new slot, or both.
+   * @returns The moved meal, or undefined when this plan does not have the meal.
+   * @throws InvalidWeekError when the week does not exist.
+   * @throws RangeError when the new date is not in the week.
+   * @throws DuplicateMealError when the new slot of that day already has the same recipe.
+   */
+  moveMeal(plannerId: string, week: string, mealId: string, move: MealMove): PlannedMeal | undefined {
+    if (move.date !== undefined && !datesOfWeek(week).includes(move.date)) {
+      throw new RangeError(`The date ${move.date} is not in week ${week}.`);
+    }
+    return this.#inTransaction(() => {
+      const meals = this.mealsOfWeek(plannerId, week);
+      const meal = meals.find(({ id }) => id === mealId);
+      if (!meal) {
+        return undefined;
+      }
+      const moved: PlannedMeal = { ...meal, ...move };
+      const isTaken = meals.some(
+        ({ id, date, slot, recipeId }) =>
+          id !== mealId && date === moved.date && slot === moved.slot && recipeId === moved.recipeId,
+      );
+      if (isTaken) {
+        throw new DuplicateMealError(moved, "the meal is not moved");
+      }
+      this.#database
+        .prepare("UPDATE planned_meal SET date = ?, slot = ? WHERE id = ?")
+        .run(moved.date, moved.slot, mealId);
+      return moved;
+    });
+  }
+
+  /**
+   * Removes one planned meal. Nothing happens when this plan does not have the meal.
+   *
+   * @param plannerId The id of the planner.
+   * @param week The ISO year-week of the plan.
+   * @param mealId The id of the meal.
+   */
+  removeMeal(plannerId: string, week: string, mealId: string): void {
+    this.#database
+      .prepare(
+        `DELETE FROM planned_meal
+         WHERE id = ? AND plan_id = (SELECT id FROM plan WHERE planner_id = ? AND week = ?)`,
+      )
+      .run(mealId, plannerId, week);
+  }
+
+  /**
+   * Runs changes that must succeed together or fail together. No other
+   * program can write to the database at the same time.
+   *
+   * @param change The function that makes the changes.
+   * @returns The result of that function.
+   */
+  #inTransaction<Result>(change: () => Result): Result {
     this.#database.exec("BEGIN IMMEDIATE");
     try {
-      const saved = this.findSavedMeal(meal) ?? this.#insertMeal(meal);
+      const result = change();
       this.#database.exec("COMMIT");
-      return saved;
+      return result;
     } catch (error) {
       try {
         this.#database.exec("ROLLBACK");
@@ -205,7 +271,7 @@ export class PlanStore {
       )
       .run(meal.id, meal.date, meal.slot, meal.recipeId, meal.state, meal.plannerId, meal.week);
     if (result.changes === 0) {
-      throw new DuplicateMealError(meal);
+      throw new DuplicateMealError(meal, "it is not saved again");
     }
     return { id: meal.id, date: meal.date, slot: meal.slot, recipeId: meal.recipeId, state: meal.state };
   }
