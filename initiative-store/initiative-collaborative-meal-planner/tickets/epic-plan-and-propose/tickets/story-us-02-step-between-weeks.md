@@ -42,11 +42,54 @@ As Xtra app user (planner), I want to step to the previous and the next week, ea
 
 Verify: AC-MP-04: The user can step to the previous week and to the next week, and each step shows that week's days and meals. AC-MP-05: Weeks are identified by ISO year-week: 1, 2 and 3 January 2027 are shown in week 2026-W53, and 4 January 2027 opens week 2027-W01.
 
+## Test scripts
+
+These scripts are the same as in the tab Test Cases of the workbook. If you change one, change both.
+
+### TC-MP-04: The arrows open the previous and the next week
+
+- **Type:** Happy path
+- **Priority:** Must have
+- **Status:** Ready
+- **Test data:** Weeks 2026-W53, 2027-W01 and 2027-W02; Pompoenrisotto met pecorino (libelle-lekker-1991); Marmercake met chocoladeglazuur (libelle-lekker-14473); Hindestoofpot met vijgen en chocolade (libelle-lekker-79605)
+- **Notes:** Ready for a tester. The developer did these steps on the screens on 2026-12-29 with success. Automated tests: mobile-app/test/app.test.tsx.
+
+```gherkin
+Given Pompoenrisotto met pecorino is planned for dinner on Friday 1 January 2027
+And Marmercake met chocoladeglazuur is planned for lunch on Tuesday 5 January 2027
+And Hindestoofpot met vijgen en chocolade is planned for dinner on Wednesday 13 January 2027
+And the week of 4 to 10 January 2027 is open
+When I go to the next week
+Then I see the days from Monday 11 January to Sunday 17 January 2027
+And Wednesday 13 January lists Hindestoofpot met vijgen en chocolade under dinner
+When I go to the previous week two times
+Then I see the days from Monday 28 December 2026 to Sunday 3 January 2027
+And Friday 1 January lists Pompoenrisotto met pecorino under dinner
+```
+
+### TC-MP-05: The first days of January 2027 are in week 53 of 2026
+
+- **Type:** Edge
+- **Priority:** Must have
+- **Status:** Ready
+- **Test data:** Weeks 2026-W53 and 2027-W01
+- **Notes:** Ready for a tester. The developer did these steps on the screens on 2026-12-29 with success. The screen shows Week 53 and the dates, and not the code 2026-W53, as in the UX design. Automated tests: mobile-app/test/app.test.tsx and backend/shared/test/week.test.ts.
+
+```gherkin
+Given the week of 4 to 10 January 2027 is open
+Then the screen shows Week 1, and its first day is Monday 4 January
+When I go to the previous week
+Then the screen shows Week 53, from 28 December 2026 to 3 January 2027
+And its last three days are Friday 1 January, Saturday 2 January and Sunday 3 January
+```
+
 ## References
 
 - parent — initiative-store/initiative-collaborative-meal-planner/tickets/epic-plan-and-propose/epic-plan-and-propose.md
 - workbook — initiative-store/initiative-collaborative-meal-planner/Meal Planner - Business Requirements Traceability.xlsx, tabs User stories, Business requirement and Test Cases (US-02)
 - prd — initiative-store/initiative-collaborative-meal-planner/prd-collaborative-meal-planner/prd-collaborative-meal-planner.md, section Invariants
+- spec — initiative-store/spec-first-screens.md
+- result — initiative-store/spec-first-screens-result.md
 
 ## Notes
 
