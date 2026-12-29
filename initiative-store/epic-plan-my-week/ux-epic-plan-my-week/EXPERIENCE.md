@@ -1,6 +1,6 @@
 ---
 name: Plan my week
-status: draft
+status: final
 sources:
   - ../epic-plan-my-week.md
   - ../tickets/story-customer-plans-a-meal-and-finds-it-again.md

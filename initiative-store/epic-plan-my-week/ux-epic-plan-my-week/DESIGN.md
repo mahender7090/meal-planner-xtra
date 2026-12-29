@@ -1,7 +1,7 @@
 ---
 name: Xtra Meal Planner
 description: Mobile meal planner that follows the look of the Xtra app. Clean white surfaces on a cool grey page, one teal accent, bold dark titles.
-status: draft
+status: final
 sources:
   - Xtra app screenshot "My Weekly Schedule" (provided by Ranjith Kumar Nyalapally; not stored in this repository)
 colors:
@@ -50,6 +50,7 @@ spacing:
   '4': 16px
   '5': 24px
   '6': 32px
+updated: 2026-12-29
 ---
 
 ## Brand & Style

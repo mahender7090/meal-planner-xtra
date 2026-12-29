@@ -10,7 +10,7 @@ sources:
   - initiative-store/epic-plan-my-week/tickets/story-customer-plans-a-meal-and-finds-it-again.md
   - initiative-store/exercise/05-customer-journey.md
   - Xtra app screenshot "My Weekly Schedule" (provided by Ranjith Kumar Nyalapally; not stored in this repository)
-status: draft
+status: final
 created: "2026-12-29"
 updated: "2026-12-29"
 view: offer
