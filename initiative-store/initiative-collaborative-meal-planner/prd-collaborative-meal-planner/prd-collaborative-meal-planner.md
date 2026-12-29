@@ -202,7 +202,7 @@ Saved for this epic:
 
 | ID | Decision or question | Owner | Needed by |
 |---|---|---|---|
-| OQ-3 | Scope is settled: E04 is a basket stub. Now decide how: is sharing across devices real or simulated, given the brief's local storage and locked-down laptop? How does the stub work? Also the shared vote clock. | Architect (Winston) | Before E02 and E04 are written |
+| OQ-3 | **Settled by the architect (Anand, 2026-12-29).** Sharing is real in logic and local in deployment (one machine, localhost). The vote clock is the server's, so it is the same for everyone. The Voter is shown in a second browser profile or tab on a real link page. The basket is a mock in the exercise. See Decisions D1 and D3 and the basket hand-off proposal in [the solution design](../../solution-design-meal-planner/solution-design-meal-planner.md). | Architect | Done |
 | OQ-4 | Confirm the scope deviation (sharing, voting, shopping list and basket are out of scope or absent in the brief). | Facilitator | Before E02 is written |
 
 OQ-1 (suggestions, planner approves) and OQ-2 (household only) are settled: see INV-15 and Scope.
