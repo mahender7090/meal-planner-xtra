@@ -1,0 +1,83 @@
+{
+  "_readme": "Recipe-to-photo mapping for the Meal Planner design (REQ-19). Every catalogue recipe has a photo; the app shows it, and shows the photo-fallback tile (category and name) only when a photo is missing or fails to load. Photo files live outside the catalogue (INV-2): never add an image field to a recipe file. 'photo' paths are relative to initiative-store/epic-plan-my-week/ux-epic-meal-planner/ and 'recipeFile' paths to initiative-store/. Usage rights confirmed 2026-12-29 (reported by Sally); Sofia to record against OQ-6.",
+  "rightsStatus": "confirmed 2026-12-29 (reported by Sally); Sofia to record against OQ-6",
+  "photos": [
+    {
+      "recipeFile": "exercise/data/recipes/camembertkroketjes.recipe.jsonld",
+      "recipeId": "urn:xtra:mealplanner:fixture:libelle-lekker-90338",
+      "name": "Camembertkroketjes",
+      "photo": "assets/photos/camembertkroketjes.webp",
+      "originalImage": "https://img.static-rmg.be/a/food/image/q100/w480/h360/1102074/screenshot-2023-11-16-at-22-21-39.jpg"
+    },
+    {
+      "recipeFile": "exercise/data/recipes/gevulde-nestjes-van-geitenkaas-en-zalm.recipe.jsonld",
+      "recipeId": "urn:xtra:mealplanner:fixture:libelle-lekker-78623",
+      "name": "Gevulde nestjes van geitenkaas en zalm",
+      "photo": "assets/photos/gevulde-nestjes.webp",
+      "originalImage": "https://img.static-rmg.be/a/food/image/q100/w480/h360/1082528/gevulde-nestjes.jpg"
+    },
+    {
+      "recipeFile": "exercise/data/recipes/groentetaartje-met-drie-kazen-en-tomatenchutney.recipe.jsonld",
+      "recipeId": "urn:xtra:mealplanner:fixture:libelle-lekker-91546",
+      "name": "Groentetaartje met drie kazen en tomatenchutney",
+      "photo": "assets/photos/groentetaartje-met-drie-kazen-en-tomatenchutney.webp",
+      "originalImage": "https://img.static-rmg.be/a/food/image/q100/w480/h360/1103397/groentetaartje-met-drie-kazen-en-tomatenchutney.jpg"
+    },
+    {
+      "recipeFile": "exercise/data/recipes/hasselbackaardappelen-met-gegrilde-halloumi-en-een-wintersalade.recipe.jsonld",
+      "recipeId": "urn:xtra:mealplanner:fixture:libelle-lekker-89068",
+      "name": "Hasselbackaardappelen met gegrilde halloumi en een wintersalade",
+      "photo": "assets/photos/hasselbackaardappelen-met-gegrilde-halloumi-en-een-wintersalade.webp",
+      "originalImage": "https://img.static-rmg.be/a/food/image/q100/w480/h360/1100646/hasselbackaardappelen-met-gegrilde-halloumi-en-een-wintersalade.jpg"
+    },
+    {
+      "recipeFile": "exercise/data/recipes/hindestoofpot-met-vijgen-en-chocolade.recipe.jsonld",
+      "recipeId": "urn:xtra:mealplanner:fixture:libelle-lekker-79605",
+      "name": "Hindestoofpot met vijgen en chocolade",
+      "photo": "assets/photos/hindestoofpot-met-vijgen-en-chocolade.webp",
+      "originalImage": "https://img.static-rmg.be/a/food/image/q100/w480/h360/1085320/hindestoofpot-met-vijgen-en-chocolade.jpg"
+    },
+    {
+      "recipeFile": "exercise/data/recipes/lamsschenkel-met-kruidenrisotto.recipe.jsonld",
+      "recipeId": "urn:xtra:mealplanner:fixture:libelle-lekker-82250",
+      "name": "Lamsschenkel met kruidenrisotto",
+      "photo": "assets/photos/lamsschenkel-met-kruidenrisotto.webp",
+      "originalImage": "https://img.static-rmg.be/a/food/image/q100/w480/h360/1088477/lamsschenkel-met-kruidenrisotto.jpg"
+    },
+    {
+      "recipeFile": "exercise/data/recipes/marmercake-met-chocoladeglazuur.recipe.jsonld",
+      "recipeId": "urn:xtra:mealplanner:fixture:libelle-lekker-14473",
+      "name": "Marmercake met chocoladeglazuur",
+      "photo": "assets/photos/marmercake-met-chocoladeglazuur.webp",
+      "originalImage": "https://img.static-rmg.be/a/food/image/q100/w480/h360/13163/marmercake-met-chocoladeglazuur.jpg"
+    },
+    {
+      "recipeFile": "exercise/data/recipes/pompoenrisotto-met-pecorino.recipe.jsonld",
+      "recipeId": "urn:xtra:mealplanner:fixture:libelle-lekker-1991",
+      "name": "Pompoenrisotto met pecorino",
+      "photo": "assets/photos/pompoenrisotto-met-pecorino.webp",
+      "originalImage": "https://img.static-rmg.be/a/food/image/q100/w480/h360/3060/pompoenrisotto-met-pecorino.jpg"
+    },
+    {
+      "recipeFile": "exercise/data/recipes/rudolfjes.recipe.jsonld",
+      "recipeId": "urn:xtra:mealplanner:fixture:libelle-lekker-75380",
+      "name": "Rudolfjes",
+      "photo": "assets/photos/rudolfjes.webp",
+      "originalImage": "https://img.static-rmg.be/a/food/image/q100/w480/h360/1074210/rudolfies.jpg"
+    },
+    {
+      "recipeFile": "exercise/data/recipes/sint-jakobsvrucht-met-vichyssoise-van-waterkers.recipe.jsonld",
+      "recipeId": "urn:xtra:mealplanner:fixture:libelle-lekker-17304",
+      "name": "Sint-jakobsvrucht met vichyssoise van waterkers",
+      "photo": "assets/photos/sint-jakobsvrucht-met-vichyssoise-van-waterkers.webp",
+      "originalImage": "https://img.static-rmg.be/a/food/image/q100/w480/h360/16468/sint-jakobsvrucht-met-vichyssoise-van-waterkers.jpg"
+    },
+    {
+      "recipeFile": "exercise/data/recipes/sneeuwmuffins-met-witte-chocolade-en-kokos.recipe.jsonld",
+      "recipeId": "urn:xtra:mealplanner:fixture:libelle-lekker-87793",
+      "name": "Sneeuwmuffins met witte chocolade en kokos",
+      "photo": "assets/photos/sneeuwmuffins-met-witte-chocolade-en-kokos.webp",
+      "originalImage": "https://img.static-rmg.be/a/food/image/q100/w480/h360/1099274/sneeuwmuffins-met-witte-chocolade-en-kokos.jpg"
+    }
+  ]
+}

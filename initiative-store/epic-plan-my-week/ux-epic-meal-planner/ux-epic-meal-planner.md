@@ -80,7 +80,7 @@ Device review: [EXPERIENCE.md#device-support](EXPERIENCE.md#device-support). iOS
 | Three early directions (A agenda, B recipe-first, C week grid) | [.working/directions.html](.working/directions.html) | This page |
 | Xtra logo | [assets/xtra-logo.webp](assets/xtra-logo.webp) | [DESIGN.md](DESIGN.md#brand--style) |
 
-The prototype is a web page that shows the look and behaviour. It is not React Native code; [EXPERIENCE.md#react-native-implementation-notes](EXPERIENCE.md#react-native-implementation-notes) says how each part maps to React Native components (screens, navigation, building blocks and a theme). The recipe photos are saved in `assets/photos` and load from there, so the prototype works offline. The spine ([EXPERIENCE.md](EXPERIENCE.md)) wins over the prototype if they differ.  It does not yet show the "Cold load" skeleton or the failure message for a real storage failure (save, move or remove). Use "Reset plan" in the top bar to restore the sample week after trying move, remove and undo. The week switcher works; weeks other than the sample week start empty.
+The prototype is a web page that shows the look and behaviour. It is not React Native code; [EXPERIENCE.md#react-native-implementation-notes](EXPERIENCE.md#react-native-implementation-notes) says how each part maps to React Native components (screens, navigation, building blocks and a theme). The recipe photos are saved in `assets/photos` (mapped to recipes in `assets/photos/photo-map.json`) and load from there, so the prototype works offline. The spine ([EXPERIENCE.md](EXPERIENCE.md)) wins over the prototype if they differ.  It does not yet show the "Cold load" skeleton or the failure message for a real storage failure (save, move or remove). Use "Reset plan" in the top bar to restore the sample week after trying move, remove and undo. The week switcher works; weeks other than the sample week start empty.
 
 ## Requirement coverage check
 
@@ -102,10 +102,10 @@ Checked 2026-12-29 against `initiative-store/exercise/data/recipes/`:
 
 ## Open questions
 
-- **Recipe photos: sources and rights.** Photos are decided (included). Owner: Sofia (Product Owner) and Winston. The catalogue has no image field. Needs: the photo files, a mapping that does not change the catalogue (INV-2), and confirmation that Xtra may use Libelle Lekker's images. The story ticket and requirements REQ-03 and REQ-14 do not yet mention photos. Sofia decides whether to add a requirement.
+- **Recipe photos: sources and rights (resolved 2026-12-29).** The 11 photos are in `assets/photos`, mapped in `photo-map.json`, and the photo rights are confirmed (reported by Sally). Sofia to record this against OQ-6.
 - **Official Xtra brand tokens.** Owner: whoever holds the Xtra brand kit. Needed before build to replace eyeballed colours.
 - **Stack: React Native.** Owner: Winston. The UX team decided on a native app for iOS and Android. See [EXPERIENCE.md#react-native-implementation-notes](EXPERIENCE.md#react-native-implementation-notes). Winston chooses the build tooling, storage library and photo bundling.
 - **Wording in the brief and tickets assumes a browser.** Owner: Sofia. REQ-12 says "browser or app", the story check says "same address" and "normal window", and the exercise assumes a locked-down laptop where installs may be blocked. For a native app these should read "fully close the app and open it again", and the team needs a way to run the app (a simulator or test phones).
-- **Design assumptions A1 to A20.** Accepted by Sofia on 2026-12-29, except A11 (bundled photos, applies once photo files and rights are confirmed) and A14 and A16 (parked, not reviewed).
+- **Design assumptions A1 to A20.** Accepted by Sofia on 2026-12-29, except A11 (bundled photos; the files and rights are now confirmed) and A14 and A16 (parked, not reviewed).
 - **After Save (resolved 2026-12-29):** the app returns to the Week screen with the new card highlighted. Sofia decided this (story ticket, PO decision 5).
 
