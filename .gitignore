@@ -2,3 +2,8 @@ node_modules/
 .claude/settings.local.json
 .DS_Store
 Thumbs.db
+
+# build output and local run data
+bin/
+obj/
+backend/**/data/

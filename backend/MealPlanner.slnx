@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MealPlanner.Backend.Tests/MealPlanner.Backend.Tests.csproj" />
+  <Project Path="MealPlanner.Backend/MealPlanner.Backend.csproj" />
+</Solution>

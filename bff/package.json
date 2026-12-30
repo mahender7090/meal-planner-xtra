@@ -1,0 +1,24 @@
+{
+  "name": "meal-planner-bff",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "GraphQL BFF between the mobile app and the .NET backend (spine AD-1, AD-2, AD-10).",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "e2e": "node scripts/e2e.ts"
+  },
+  "dependencies": {
+    "graphql": "^17.2.0",
+    "graphql-yoga": "^6.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}
