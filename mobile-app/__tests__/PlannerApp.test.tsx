@@ -181,6 +181,19 @@ describe('plan a meal (E01-REQ-04 to 11)', () => {
     expect(day).toContain('Camembertkroketjes');
   });
 
+  it('TC-020: a double tap on Add saves once, closes the sheet and shows no warning', async () => {
+    const api = new FakeApi();
+    const ui = await mount(api);
+    await ui.press('add-meal-2027-01-05');
+    await ui.press(`recipe-${RISOTTO}`);
+    const add = ui.r.root.findAll(n => n.props.testID === 'sheet-add' && typeof n.props.onPress === 'function')[0];
+    await act(async () => { add.props.onPress(); await add.props.onPress(); });      // first save succeeds and the sheet closes; the second tap is the same handler again
+    expect(api.planCalls).toHaveLength(1);
+    expect(ui.find('sheet-message')).toHaveLength(0);
+    expect(ui.find('sheet-add')).toHaveLength(0);                                    // sheet closed, no warning reopened it
+    expect(text(ui.one('day-2027-01-05')).match(/Pompoenrisotto/g)).toHaveLength(1);
+  });
+
   it('keeps the sheet open with the already-planned message and shows one meal', async () => {
     const api = new FakeApi();
     const ui = await mount(api);
