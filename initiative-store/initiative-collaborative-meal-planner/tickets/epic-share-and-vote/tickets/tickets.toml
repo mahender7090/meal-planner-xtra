@@ -1,0 +1,169 @@
+# E02 Share and vote: one entry per user story in the requirements workbook (US-13 to US-24). Entry id = story number within this epic.
+
+[[entry]]
+id = 1
+type = "story"
+title = "US-13 Create a share link for one week"
+description = "As Xtra app user (planner), I want to create a share link for my week's plan that shares that one week only, so that my household can see it and vote without an account, and sees only the week I mean."
+verify = "AC-MP-26: The planner can create a share link for the open week's plan. AC-MP-27: The share link opens only that one ISO week's plan; the next week's plan is reached only through its own link."
+covers = ["REQ-7.1", "REQ-7.2"]
+invariants = ["INV-16", "INV-20"]
+after = ["1.11"]
+hitl = false
+risk = "medium"
+notes = ["Workbook priority: Must have. Test cases: TC-MP-26, TC-MP-27."]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "US-14 One-hour vote window on the server clock"
+description = "As Xtra app user (planner), I get one vote window of one hour to open for the whole plan when I share the link, timed by the server clock, so that everyone knows how long they have to vote and sees the same window."
+verify = "AC-MP-28: When the link is shared, one vote window of one hour opens for the whole plan, and no separate window opens for a day or a meal. AC-MP-29: The window opens and closes by the server clock: a voter whose device clock is wrong still sees voting close one hour after the link was shared."
+covers = ["REQ-7.3", "REQ-7.4"]
+invariants = ["INV-3"]
+after = [1]
+hitl = false
+risk = "medium"
+notes = ["Workbook priority: Must have. Test cases: TC-MP-28, TC-MP-29."]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "US-15 Vote without an account"
+description = "As Voter (household member with the link), I want to open the link without logging in, give my name and vote yes or no once per recipe and day, so that my preference counts without an account."
+verify = "AC-MP-30: A person with the link and no Xtra account can open it and vote yes or no on a proposed meal without logging in. AC-MP-31: A voter gives a name before voting, and the vote is shown with that name. AC-MP-32: A second vote by the same voter on the same recipe and day does not add a vote: that voter has one vote for that recipe and day. AC-MP-33: Each vote is kept as its own record tied to one plan, one day, one recipe @id and one voter name, so the same recipe proposed on two days has two separate sets of votes."
+covers = ["REQ-8.1", "REQ-8.2", "REQ-8.3", "REQ-8.7"]
+invariants = ["INV-2", "INV-5", "INV-16", "INV-21"]
+after = [2]
+hitl = false
+risk = "medium"
+notes = ["Workbook priority: Must have. Test cases: TC-MP-30, TC-MP-31, TC-MP-32, TC-MP-33."]
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "US-16 Change a vote until the window closes"
+description = "As Voter (household member with the link), I want to change my vote until the vote window closes, so that I can change my mind."
+verify = "AC-MP-34: While the vote window is open, a voter can change their vote and the tally shows the changed vote only."
+covers = ["REQ-8.4"]
+invariants = ["INV-2"]
+after = [3]
+hitl = false
+risk = "low"
+notes = ["Workbook priority: Should have. Test cases: TC-MP-34."]
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "US-17 Late votes and voter limits"
+description = "As Voter (household member with the link), I want to be told that voting has closed when I vote after the window, and to be able to vote only, not add, suggest or productise, so that I do not think a late vote counted, and a link holder cannot change the plan."
+verify = "AC-MP-35: When a voter votes after the window has closed, the vote is not counted and the voter is told that voting has closed. AC-MP-36: A person with the link and no account cannot add, suggest or productise; only voting is offered."
+covers = ["REQ-8.5", "REQ-8.6"]
+invariants = ["INV-3", "INV-5"]
+after = [3]
+hitl = false
+risk = "medium"
+notes = ["Workbook priority: Must have. Test cases: TC-MP-35, TC-MP-36."]
+refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "US-18 See every vote and the tally"
+description = "As Planner and voter, I want to see every vote on a day's proposed meals by voter name, and the tally for each meal, so that we all see what the household prefers."
+verify = "AC-MP-37: Everyone who has the link can see every vote on a day's proposed meals, each shown with the voter's name. AC-MP-38: For each proposed meal the tally shows the yes votes, the no votes and the score."
+covers = ["REQ-9.1", "REQ-9.2"]
+invariants = ["INV-4", "INV-14", "INV-16"]
+after = [3]
+hitl = false
+risk = "low"
+notes = ["Workbook priority: Must have. Test cases: TC-MP-37, TC-MP-38."]
+refine = true
+
+[[entry]]
+id = 7
+type = "story"
+title = "US-19 Rank meals and show ties"
+description = "As Xtra app user (planner), I get meals to be ranked by yes votes minus no votes, and two meals with the same score shown as tied, so that I see what is most popular and know when the votes did not decide."
+verify = "AC-MP-39: Proposed meals are listed by yes votes minus no votes, highest first. AC-MP-40: Two meals with the same score are shown as tied, and the choice is left to the planner."
+covers = ["REQ-10.1", "REQ-10.2"]
+invariants = ["INV-14"]
+after = [6]
+hitl = false
+risk = "low"
+notes = ["Workbook priority: Must have. Test cases: TC-MP-39, TC-MP-40."]
+refine = true
+
+[[entry]]
+id = 8
+type = "story"
+title = "US-20 Close voting early or choose alone"
+description = "As Xtra app user (planner), I want to close voting early by deciding, and to choose a meal alone when nobody votes within the window, so that I do not have to wait the full hour and silence never blocks the plan."
+verify = "AC-MP-41: When the planner decides before the hour is over, the vote window closes at once and later votes are not counted. AC-MP-42: If nobody votes within the vote window, the planner can choose a meal without votes and the plan is not blocked."
+covers = ["REQ-10.4", "REQ-10.5"]
+invariants = ["INV-3"]
+after = [2]
+hitl = false
+risk = "medium"
+notes = ["Workbook priority: Must have. Test cases: TC-MP-41, TC-MP-42."]
+refine = true
+
+[[entry]]
+id = 9
+type = "story"
+title = "US-21 Votes follow removed and moved meals"
+description = "As Xtra app user (planner), I get votes to be discarded, with voters told why, when I remove a proposed meal while voting is open, and kept when I move it to another day, so that voters never see votes for a meal that is gone, and a change of day keeps their input."
+verify = "AC-MP-43: If the planner removes a proposed meal while voting is open, its votes are discarded and the voters are told why. AC-MP-44: If the planner moves a proposed meal to another day while voting is open, its votes are kept."
+covers = ["REQ-6.3", "REQ-6.4"]
+invariants = ["INV-17"]
+after = [3]
+hitl = false
+risk = "medium"
+notes = ["Workbook priority: Should have. Test cases: TC-MP-43, TC-MP-44."]
+refine = true
+
+[[entry]]
+id = 10
+type = "story"
+title = "US-22 Suggest a meal into someone's plan"
+description = "As Xtra app user (not the planner), I want to suggest a meal into someone else's plan, appearing only after the planner approves it, so that I can help a household member plan."
+verify = "AC-MP-45: A logged-in Xtra user who is not the planner can suggest a catalogue meal into someone else's plan. AC-MP-46: A suggested meal does not appear in the plan until the planner approves it."
+covers = ["REQ-11.1", "REQ-11.2"]
+invariants = ["INV-15"]
+after = [1]
+hitl = false
+risk = "low"
+notes = ["Workbook priority: Should have. Test cases: TC-MP-45, TC-MP-46."]
+refine = true
+
+[[entry]]
+id = 11
+type = "story"
+title = "US-23 Approve or leave a suggestion"
+description = "As Xtra app user (planner), I want to approve a suggestion or leave it unapproved, so that only meals I accept enter my plan."
+verify = "AC-MP-47: The planner can approve a suggestion and it then appears in the plan; a suggestion the planner does not approve never appears."
+covers = ["REQ-11.3"]
+invariants = ["INV-15"]
+after = [10]
+hitl = false
+risk = "low"
+notes = ["Workbook priority: Should have. Test cases: TC-MP-47."]
+refine = true
+
+[[entry]]
+id = 12
+type = "story"
+title = "US-24 Link expiry, switch-off and privacy"
+description = "As Xtra app user (planner), I get the share link to be impossible to guess, to expire after 7 days and to be turned off by me, so that only the people I share with can see my plan and votes."
+verify = "AC-MP-48: Links created for two plans show no predictable pattern, and a link with one character changed opens nothing. AC-MP-49: A share link opens the plan for 7 days after it is created, and after that it opens nothing. AC-MP-50: After the planner turns the link off, opening it shows no plan and accepts no votes."
+covers = ["REQ-12.1", "REQ-12.2", "REQ-12.3"]
+invariants = ["INV-16"]
+after = [1]
+hitl = false
+risk = "medium"
+notes = ["Workbook priority: Should have. Test cases: TC-MP-48, TC-MP-49, TC-MP-50."]
+refine = true

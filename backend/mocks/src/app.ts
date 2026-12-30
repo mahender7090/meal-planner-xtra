@@ -1,5 +1,5 @@
 import Fastify, { type FastifyInstance } from "fastify";
-import type { CatalogueRecipe } from "./recipes.ts";
+import type { CatalogueEntry } from "@meal-planner/shared";
 
 /** The one simulated customer of the exercise. */
 const PLANNER = { id: "planner-1", name: "Planner" };
@@ -13,10 +13,14 @@ const PLANNER = { id: "planner-1", name: "Planner" };
  * @param logger True to write a log line for each request.
  * @returns The server, which does not listen yet.
  */
-export function buildMocks(recipes: CatalogueRecipe[], logger = false): FastifyInstance {
+export function buildMocks(recipes: CatalogueEntry[], logger = false): FastifyInstance {
   const app = Fastify({ logger, requestIdHeader: "x-correlation-id" });
   app.get("/health", async () => ({ status: "ok" }));
   app.get("/identity/me", async () => PLANNER);
   app.get("/recipes", async () => recipes);
+  app.get<{ Params: { recipeId: string } }>("/recipes/:recipeId", async (request, reply) => {
+    const recipe = recipes.find((candidate) => candidate["@id"] === request.params.recipeId);
+    return recipe ?? reply.code(404).send({ message: "This recipe is not in the catalogue." });
+  });
   return app;
 }

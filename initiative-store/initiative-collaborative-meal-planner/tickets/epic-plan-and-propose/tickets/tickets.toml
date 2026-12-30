@@ -1,0 +1,172 @@
+# E01 Plan and propose: one entry per user story in the requirements workbook (US-01 to US-12). Entry id = story number within this epic.
+
+[[entry]]
+id = 1
+type = "story"
+title = "US-01 See the week and what is planned"
+description = "As Xtra app user (planner), I want to open the planner on the week that contains today and see its seven days, Monday to Sunday, each with its planned meals, empty days shown as empty, so that I see at a glance what is planned and what still needs a meal."
+verify = "AC-MP-01: The week view shows exactly seven days, Monday to Sunday, of the open week, and each day lists its planned meals. AC-MP-02: On first open the planner shows the week that contains today, read from the device clock in the Europe/Brussels time zone (for example, on Thursday 7 January 2027 it opens week 2027-W01, 4 to 10 January). AC-MP-03: A day with no planned meal is shown as an empty day, and a plan with one meal on one day can be saved."
+covers = ["REQ-1.1", "REQ-1.2", "REQ-1.5"]
+invariants = ["INV-7", "INV-9", "INV-19"]
+after = []
+hitl = false
+risk = "low"
+references = ["spec — initiative-store/spec-us-01-week-view-backend.md"]
+notes = ["Workbook priority: Must have. Test cases: TC-MP-01, TC-MP-02, TC-MP-03."]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "US-02 Step between weeks"
+description = "As Xtra app user (planner), I want to step to the previous and the next week, each week identified by its ISO year-week, so that I can reach any week, including the demo week of 4 January 2027, and New Year weeks land correctly."
+verify = "AC-MP-04: The user can step to the previous week and to the next week, and each step shows that week's days and meals. AC-MP-05: Weeks are identified by ISO year-week: 1, 2 and 3 January 2027 are shown in week 2026-W53, and 4 January 2027 opens week 2027-W01."
+covers = ["REQ-1.3", "REQ-1.4"]
+invariants = ["INV-7", "INV-19", "INV-20"]
+after = [1]
+hitl = false
+risk = "low"
+notes = ["Workbook priority: Must have. Test cases: TC-MP-04, TC-MP-05."]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "US-03 Browse recipes and add a meal"
+description = "As Xtra app user (planner), I want to browse the supplied recipes and add one to a date inside the open week, so that the meal is planned for that day."
+verify = "AC-MP-06: The recipe list shows the 11 recipes of the catalogue by name and category and no recipe from outside it (the pending Christmas buche is not listed). AC-MP-07: When the user picks Pompoenrisotto met pecorino for Tuesday 5 January 2027 in week 2027-W01, the week view shows that meal on Tuesday 5 January."
+covers = ["REQ-2.1", "REQ-2.2"]
+invariants = ["INV-7", "INV-8"]
+after = [1]
+hitl = false
+risk = "low"
+references = ["spec — initiative-store/spec-us-03-add-meal-backend.md"]
+notes = ["Workbook priority: Must have. Test cases: TC-MP-06, TC-MP-07."]
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "US-04 Refuse an invalid meal and say why"
+description = "As Xtra app user (planner), I want to be told when the recipe is not in the catalogue or the date is outside the week, and nothing to be saved, so that I know why the meal was not added."
+verify = "AC-MP-08: If the selected recipe is not in the catalogue, the planner saves nothing and tells the user why. AC-MP-09: If the chosen date is outside the open week (for example Monday 11 January 2027 in week 2027-W01), the planner saves nothing, tells the user why and leaves the week unchanged."
+covers = ["REQ-2.3"]
+invariants = ["INV-8"]
+after = [3]
+hitl = false
+risk = "low"
+references = ["spec — initiative-store/spec-us-03-add-meal-backend.md"]
+notes = ["Workbook priority: Must have. Test cases: TC-MP-08, TC-MP-09."]
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "US-05 Meal slots and repeated recipes"
+description = "As Xtra app user (planner), I want to plan the same recipe on different days, or on the same day in different meal slots but not twice in the same slot, to put every meal in a slot (breakfast, lunch or dinner), and to put several different recipes in one slot, so that I can repeat a meal I like and plan a starter, a main and a dessert."
+verify = "AC-MP-10: The same recipe can be planned on Tuesday and on Thursday of one week; the week view shows two separate planned meals, each with its own identity, and the recipe record is unchanged. AC-MP-11: One day can hold several meals, for example a starter, a main and a dessert, and the week view lists all of them on that day. AC-MP-67: Each planned meal belongs to one of three meal slots of its day (breakfast, lunch or dinner), and the week view shows a day's meals grouped by slot. AC-MP-68: The same recipe (for example Pompoenrisotto met pecorino) can be planned on the same day in two different meal slots, for example breakfast and lunch, and the week view shows two separate planned meals. AC-MP-69: Adding the same recipe twice to the same meal slot of the same day saves nothing, tells the user, and leaves one entry. AC-MP-70: Pressing Save twice on the same meal creates no second entry. AC-MP-74: A meal cannot be saved without a slot: the user must choose breakfast, lunch or dinner, and the add-meal screen offers exactly these three slots. AC-MP-75: One slot can hold several different recipes, for example a dinner with a starter, a main and a dessert, and the week view shows all of them under that slot."
+covers = ["REQ-2.4", "REQ-2.5", "REQ-2.6", "REQ-2.7"]
+invariants = ["INV-10", "INV-13", "INV-23", "INV-28"]
+after = [3]
+hitl = false
+risk = "medium"
+notes = ["Workbook priority: Must have. Test cases: TC-MP-10, TC-MP-11, TC-MP-67, TC-MP-68, TC-MP-69, TC-MP-70, TC-MP-74, TC-MP-75."]
+refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "US-06 Planned meals survive a restart"
+description = "As Xtra app user (planner), I want to close the browser or app, reopen it in a normal window and see my saved meals on their saved dates, so that I can come back later and find my decisions."
+verify = "AC-MP-12: After a meal is saved and the same week is reopened, the meal appears on its saved date. AC-MP-13: After the browser or app is fully closed and reopened in a normal window at the same address, the saved meals are still on their saved dates."
+covers = ["REQ-3.1", "REQ-3.2"]
+invariants = ["INV-11", "INV-19"]
+after = [3]
+hitl = false
+risk = "low"
+notes = ["Workbook priority: Must have. Test cases: TC-MP-12, TC-MP-13."]
+refine = true
+
+[[entry]]
+id = 7
+type = "story"
+title = "US-07 Tell the user when saving fails"
+description = "As Xtra app user (planner), I want to be told when saving fails, and the meal not to be shown as saved, so that I never believe a meal is planned when it is not."
+verify = "AC-MP-14: If saving fails, the planner does not show the meal as saved, tells the user the save failed and keeps the last saved plan."
+covers = ["REQ-3.3"]
+invariants = ["INV-11"]
+after = [3]
+hitl = false
+risk = "low"
+notes = ["Workbook priority: Must have. Test cases: TC-MP-14."]
+refine = true
+
+[[entry]]
+id = 8
+type = "story"
+title = "US-08 See recipe details"
+description = "As Xtra app user (planner), I want to open a planned meal and see the recipe name, category, yield, ingredients and preparation steps, read from the catalogue when shown, so that I know what it takes to cook it."
+verify = "AC-MP-15: Opening a planned meal shows the recipe's name, category and yield exactly as in the catalogue (for Pompoenrisotto met pecorino: Hoofdgerecht, 4 personen). AC-MP-16: Opening a planned meal shows all ingredients and all preparation steps of the recipe in order (for Pompoenrisotto met pecorino: 13 ingredients and 3 steps). AC-MP-17: The details are read from the catalogue when shown, and the saved plan holds only the recipe @id, with no ingredient list or steps."
+covers = ["REQ-4.1", "REQ-4.2", "REQ-4.3"]
+invariants = []
+after = [3]
+hitl = false
+risk = "low"
+notes = ["Workbook priority: Must have. Test cases: TC-MP-15, TC-MP-16, TC-MP-17."]
+refine = true
+
+[[entry]]
+id = 9
+type = "story"
+title = "US-09 English screens, Dutch recipes"
+description = "As Xtra app user (planner), I get screen text in English while recipe names and content stay as in the Dutch catalogue, so that the app is consistent and the recipes are not altered."
+verify = "AC-MP-18: Screen labels are in English, and recipe names, ingredients and steps are shown unchanged in Dutch."
+covers = ["REQ-4.4"]
+invariants = ["INV-19"]
+after = [1]
+hitl = false
+risk = "low"
+notes = ["Workbook priority: Should have. Test cases: TC-MP-18."]
+refine = true
+
+[[entry]]
+id = 10
+type = "story"
+title = "US-10 Move or remove a planned meal"
+description = "As Xtra app user (planner), I want to move a planned meal to another day of the same week or remove it, changing only that entry, so that I can change my mind without damaging the rest of my plan."
+verify = "AC-MP-19: A planned meal can be moved to another day of the same week and then shows only on the new day. AC-MP-20: A planned meal can be removed and then no longer shows in the week. AC-MP-21: Moving or removing one meal leaves the recipe record and every other planned meal unchanged."
+covers = ["REQ-5.1", "REQ-5.2", "REQ-5.3"]
+invariants = ["INV-7", "INV-12"]
+after = [3]
+hitl = false
+risk = "low"
+notes = ["Workbook priority: Should have. Test cases: TC-MP-19, TC-MP-20, TC-MP-21."]
+refine = true
+
+[[entry]]
+id = 11
+type = "story"
+title = "US-11 Propose candidate meals for a day"
+description = "As Xtra app user (planner), I want to propose several candidate meals for one day from the catalogue, kept apart from the meal I have chosen, so that my household has real options to vote on and I know what is still open."
+verify = "AC-MP-22: The planner can propose several catalogue recipes for one day as candidates, and cannot propose a recipe that is not in the catalogue. AC-MP-23: A proposed meal is shown apart from a chosen meal, and choosing a meal marks it as chosen."
+covers = ["REQ-6.1", "REQ-6.2"]
+invariants = ["INV-8", "INV-13"]
+after = [3]
+hitl = false
+risk = "low"
+notes = ["Workbook priority: Must have. Test cases: TC-MP-22, TC-MP-23."]
+refine = true
+
+[[entry]]
+id = 12
+type = "story"
+title = "US-12 Decide the final meal and add more"
+description = "As Xtra app user (planner), I want to choose the final meal for a day whatever the votes are, and to add more meals to that day myself, so that I keep the final decision and can fill a day with more than one meal."
+verify = "AC-MP-24: The planner can choose any meal for a day whatever its votes are, including a meal with a lower score than another. AC-MP-25: After a day's vote picks one winner, the planner can add more meals to the same day."
+covers = ["REQ-10.3", "REQ-10.6"]
+invariants = ["INV-1", "INV-13"]
+after = [11]
+hitl = false
+risk = "low"
+notes = ["Workbook priority: Must have. Test cases: TC-MP-24, TC-MP-25."]
+refine = true

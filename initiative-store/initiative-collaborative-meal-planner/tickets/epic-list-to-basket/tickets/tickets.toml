@@ -1,0 +1,43 @@
+# E04 List to basket stub and end-to-end tests: one entry per user story in the requirements workbook (US-31 to US-33). Entry id = story number within this epic.
+
+[[entry]]
+id = 1
+type = "story"
+title = "US-31 Keep the list or send it to the basket stub"
+description = "As Xtra app user (planner), I want to keep the list for a physical store, or send it with product lines and quantities to the Collect and Go basket stub; the basket quantity is the number of packs, rounded up, so that I can shop the way I prefer."
+verify = "AC-MP-63: The planner can keep the list as a list for a physical store without sending it anywhere. AC-MP-64: The planner can send the list, with product lines and quantities, to the basket stub and sees that the stub received them. AC-MP-72: Each mock product carries a pack size and unit, and the basket line quantity is the number of packs needed, rounded up: needing 600 g of a product sold in 500 g packs gives 2 packs. AC-MP-73: An item whose unit does not match the product's pack unit stays on the list as unmatched and is not sent to the basket."
+covers = ["REQ-16.1", "REQ-16.2", "REQ-15.5"]
+invariants = ["INV-27"]
+after = ["3.5"]
+hitl = false
+risk = "medium"
+notes = ["Workbook priority: Should have. Test cases: TC-MP-63, TC-MP-64, TC-MP-72, TC-MP-73."]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "US-32 Solo journey end to end"
+description = "As Product Owner, I get one full solo run to pass: plan, productise, list, keep or send to the basket stub, so that I know the solo journey works as a whole."
+verify = "AC-MP-65: One full solo run passes: create a plan, add 3 meals on different days, set the number of people, get the scaled list, then keep it or send it to the basket stub."
+covers = ["REQ-17.1"]
+invariants = []
+after = [1]
+hitl = false
+risk = "low"
+notes = ["Workbook priority: Should have. Test cases: TC-MP-65."]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "US-33 Household journey end to end"
+description = "As Product Owner, I get one full household run to pass: plan, propose, share, vote, decide, productise, send to the basket stub, so that I know the shared journey works as a whole."
+verify = "AC-MP-66: One full household run passes: create a plan, propose meals, share the link, two voters vote, the planner decides, then productises and sends the list to the basket stub."
+covers = ["REQ-17.2"]
+invariants = []
+after = [2, "epic-share-and-vote"]
+hitl = false
+risk = "medium"
+notes = ["Workbook priority: Should have. Test cases: TC-MP-66."]
+refine = true
