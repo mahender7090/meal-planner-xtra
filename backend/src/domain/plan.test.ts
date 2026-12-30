@@ -13,7 +13,7 @@ function setup() {
       return { meal, created: true };
     },
   };
-  const planner = createPlanner(store, { has: (id) => id === "r1" || id === "r2" }, () => `id-${++n}`);
+  const planner = createPlanner(store, { has: (id) => id === "r1" || id === "r2" || id === "r3" }, () => `id-${++n}`);
   return { planner, meals };
 }
 const input = { week: "2026-W53", date: "2026-12-28", recipeId: "r1", idempotencyKey: "k1" };
@@ -80,4 +80,17 @@ test("rejects missing key, bad week and impossible date", () => {
 
 test("an empty week is valid (INV-3)", () => {
   assert.deepEqual(setup().planner.getWeek("2027-W02").plannedMeals, []);
+});
+
+test("a day holds several different recipes with no cap (REQ-05)", () => {
+  const { planner, meals } = setup();
+  const day = "2027-01-03"; // Sunday, last day of 2026-W53
+  const ids = ["r1", "r2", "r3", "r1", "r2"].map((recipeId, i) =>
+    planner.schedule({ ...input, date: day, recipeId, idempotencyKey: `course-${i}` }).meal.id);
+  assert.equal(new Set(ids).size, 5); // each is its own planned meal (INV-4)
+  assert.equal(meals.length, 5);
+  assert.deepEqual(
+    planner.getWeek("2026-W53").plannedMeals.filter((m) => m.date === day).map((m) => m.recipeId),
+    ["r1", "r2", "r3", "r1", "r2"],
+  );
 });

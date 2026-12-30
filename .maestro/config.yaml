@@ -1,0 +1,6 @@
+# Maestro workspace config. Flows live in this folder, one journey per file.
+# Reusable sequences live in subflows/ and are not counted as tests.
+flows:
+  - "*"
+# CI picks a risk-appropriate subset with --include-tags, for example P0 on the PR gate.
+# Run:  maestro test .maestro/ -e MAESTRO_APP_ID=<bundle id>

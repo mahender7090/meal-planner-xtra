@@ -1,0 +1,11 @@
+# Reusable: open the add sheet for a recipe. Pass RECIPE_NAME with `env`.
+# Example:
+#   - runFlow:
+#       file: subflows/open-add-sheet.yaml
+#       env:
+#         RECIPE_NAME: "Pompoenrisotto met pecorino"
+appId: ${MAESTRO_APP_ID}
+---
+- tapOn: "Add meal"
+- tapOn: "${RECIPE_NAME}.*"
+- assertVisible: "Choose a day"
