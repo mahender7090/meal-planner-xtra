@@ -498,9 +498,9 @@ const TITLES={week:'My meal plan',add:'Add a meal',detail:'Recipe details'};
 function decorate(){document.querySelectorAll('.banner').forEach(b=>{const d=b.querySelector('div');if(d&&!d.querySelector('.sr'))d.insertAdjacentHTML('afterbegin','<span class="sr">'+(b.classList.contains('error')?'Error. ':'Notice. ')+'</span>');});document.title=TITLES[ui.screen]+' – Meal planner (prototype)';}
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let navBusy=false;
-function go(screen){
+function go(screen,keep){
   if(navBusy) return;
-  const run=()=>{navBusy=false;ui.screen=screen;ui.toast=null;ui.fx=screen==='week'?'back':'open';render(false);window.scrollTo(0,0);const h=document.getElementById('sheetTitle')||document.getElementById('pageTitle');if(h)h.focus({preventScroll:true});};
+  const run=()=>{navBusy=false;ui.screen=screen;if(!keep)ui.toast=null;ui.fx=screen==='week'?'back':'open';render(false);window.scrollTo(0,0);const h=document.getElementById('sheetTitle')||document.getElementById('pageTitle');if(h)h.focus({preventScroll:true});};
   const leaving=!isDesk()&&ui.screen!=='week'&&screen==='week'&&!REDUCED&&app.querySelector('.sheet');
   if(leaving){navBusy=true;app.querySelectorAll('.sheet,.scrim').forEach(e=>{e.classList.remove('in');e.classList.add('out');});setTimeout(run,210);}
   else run();
@@ -529,7 +529,7 @@ app.addEventListener('click',e=>{
       if($('#failSave').checked){ui.addState='failed';render();say('We could not save this meal. Nothing was added.');return;}
       if(plan.some(m=>m.day===ui.day&&m.slot===ui.slot&&m.rid===ui.pick)){ui.addState='selected';render();return;}
       plan.push({id:'m'+Date.now(),day:ui.day,slot:ui.slot,rid:ui.pick,state:ui.as});
-      ui.weekState='populated';ui.sel=ui.day;ui.toast=`Added ${BY_ID[ui.pick].name} to ${SLOT_NAME[ui.slot].toLowerCase()} on ${dayLabel(ui.day)}.`;ui.pick=null;go('week');say(ui.toast);
+      ui.weekState='populated';ui.sel=ui.day;ui.toast=`Added ${BY_ID[ui.pick].name} to ${SLOT_NAME[ui.slot].toLowerCase()} on ${dayLabel(ui.day)}.`;ui.pick=null;go('week',true);say(ui.toast);
       setTimeout(()=>{ui.toast=null;if(ui.screen==='week')render()},2600);
     },900);
   }
